@@ -1,0 +1,4349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chengdu Trip Infographic | ที่พัก ทัวร์ และรถเช่า เฉิงตู</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f4;
+      --surface: #ffffff;
+      --surface-soft: #f8faf8;
+      --surface-warm: #fffbf5;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #dfe5e0;
+      --border-strong: #94a3b8;
+      --jade-950: #052e2b;
+      --jade-900: #0a3f38;
+      --jade-800: #0f564c;
+      --jade-700: #0f766e;
+      --jade-600: #0d9488;
+      --jade-100: #ccfbf1;
+      --jade-50: #f0fdfa;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --rose-600: #dc2626;
+      --rose-100: #fee2e2;
+      --indigo-600: #4f46e5;
+      --indigo-50: #eef2ff;
+      --radius-lg: 1.125rem;
+      --radius-md: 0.75rem;
+      --radius-sm: 0.5rem;
+      --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
+      --shadow-md: 0 10px 25px -10px rgb(15 23 42 / 0.14);
+      --shadow-lg: 0 22px 45px -15px rgb(15 23 42 / 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', 'Thonburi', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-block-size: 100dvb;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    :focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
+    }
+
+    /* ============ Header & Hero ============ */
+    .site-header {
+      background:
+        radial-gradient(circle at 85% 20%, rgb(20 184 166 / 0.28), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgb(245 158 11 / 0.16), transparent 40%),
+        linear-gradient(135deg, var(--jade-950) 0%, var(--jade-900) 52%, #134e4a 100%);
+      color: #ffffff;
+      border-block-end: 1px solid rgb(255 255 255 / 0.12);
+    }
+
+    .header-inner {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding: 1.5rem 1.25rem 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      padding-block-end: 1.25rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.12);
+      border: 1px solid rgb(255 255 255 / 0.2);
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-block-end: 0.65rem;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .site-subtitle {
+      margin: 0.4rem 0 0;
+      color: rgb(226 232 240 / 0.9);
+      font-size: 0.92rem;
+      max-inline-size: 62ch;
+    }
+
+    /* ============ Accessible Single-Row Tabs ============ */
+    .tabs-bar-wrap {
+      position: relative;
+      margin-inline: -0.25rem;
+    }
+
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    .tablist {
+      display: flex;
+      align-items: stretch;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+      --fade-size: 2rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: reveal-fade-start linear both, hide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+
+    .tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    @keyframes reveal-fade-start {
+      to { --fade-start: var(--fade-size); }
+    }
+
+    @keyframes hide-fade-end {
+      from { --fade-end: var(--fade-size); }
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 48px;
+      padding: 0.75rem 1.15rem;
+      background: transparent;
+      border: 0;
+      border-radius: 0.75rem 0.75rem 0 0;
+      color: rgb(226 232 240 / 0.85);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgb(255 255 255 / 0.08);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: #ffffff;
+      background: rgb(255 255 255 / 0.12);
+    }
+
+    /* Non-color selection indicator per WCAG 1.4.1 & modern-web-guidance */
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 4px solid #5eead4;
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.55rem;
+      block-size: 1.35rem;
+      padding-inline: 0.45rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.16);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: #5eead4;
+      color: #042f2e;
+    }
+
+    /* ============ Main Shell & Panels ============ */
+    .main-shell {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    /* Place all tabpanels in same grid cell without padding/bg on panel itself */
+    .tab-panel {
+      grid-area: 1 / 1;
+      min-inline-size: 0;
+    }
+
+    .tab-panel[hidden] {
+      pointer-events: none;
+    }
+
+    .tab-panel:not([hidden]) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ============ Shared Buttons & Badges ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-block-size: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--jade-700);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgb(15 118 110 / 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--jade-800);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .btn-amber {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .btn-amber:hover {
+      background: #fef3c7;
+    }
+
+    .btn-danger-soft {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      min-block-size: 38px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ============ Infographic KPI Strip ============ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      position: relative;
+      overflow: clip;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 4px;
+      background: var(--kpi-accent, var(--jade-600));
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .kpi-value {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.65rem;
+      margin-block-start: 0.15rem;
+    }
+
+    .kpi-action-btn {
+      margin-inline-start: auto;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--jade-700);
+      cursor: pointer;
+    }
+
+    .kpi-action-btn:hover {
+      background: var(--jade-50);
+      border-color: var(--jade-600);
+    }
+
+    /* ============ Price Ladder Infographic Panel ============ */
+    .infographic-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-block-end: 1rem;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      margin: 0.2rem 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-subtle);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-dot::before {
+      content: "";
+      inline-size: 0.65rem;
+      block-size: 0.65rem;
+      border-radius: 999px;
+      background: var(--dot-color, var(--jade-600));
+    }
+
+    .ladder-list {
+      display: grid;
+      gap: 0.55rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ladder-item {
+      display: grid;
+      grid-template-columns: minmax(150px, 240px) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .ladder-item:hover {
+      background: var(--surface-soft);
+    }
+
+    @media (max-width: 640px) {
+      .ladder-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .ladder-track {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .ladder-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ladder-track {
+      position: relative;
+      block-size: 0.75rem;
+      background: #e9eef0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ladder-range {
+      position: absolute;
+      inset-block: 0;
+      border-radius: 999px;
+      min-inline-size: 10px;
+      background: var(--bar-color, var(--jade-600));
+    }
+
+    .ladder-price {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .details-toggle {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .details-toggle > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .details-toggle > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-toggle > summary::after {
+      content: "▾ แสดง/ซ่อนกราฟราคา";
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--jade-700);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--jade-50);
+      border: 1px solid var(--jade-100);
+    }
+
+    .details-toggle[open] > summary::after {
+      content: "▴ ซ่อนกราฟราคา";
+    }
+
+    .details-body {
+      padding: 0 1.25rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+      padding-block-start: 1rem;
+    }
+
+    /* ============ Search & Filter Toolbar ============ */
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.85rem;
+    }
+
+    .search-field-wrap {
+      flex: 1 1 280px;
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .control-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      inset-inline-start: 0.85rem;
+      color: var(--ink-subtle);
+      pointer-events: none;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      inline-size: 100%;
+      min-block-size: 48px;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: max(1rem, 1em);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-with-icon {
+      padding-inline-start: 2.55rem;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--jade-700);
+      box-shadow: 0 0 0 3px rgb(15 118 110 / 0.15);
+      outline: none;
+    }
+
+    .sort-wrap {
+      flex: 0 1 220px;
+      min-inline-size: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .tag-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      align-items: center;
+      gap: 0.45rem;
+      padding-block-start: 0.25rem;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-block-size: 36px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      background: #eef2f0;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--pill-bg, var(--jade-800));
+      color: var(--pill-fg, #ffffff);
+      border-color: var(--pill-border, var(--jade-800));
+      box-shadow: 0 2px 6px rgb(15 23 42 / 0.12);
+    }
+
+    .pill-dot {
+      inline-size: 0.55rem;
+      block-size: 0.55rem;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.85;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* ============ Accommodation Cards Grid ============ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .hotel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .hotel-card.is-starred {
+      border-color: #f59e0b;
+      box-shadow: 0 4px 16px rgb(245 158 11 / 0.15);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    .media-placeholder {
+      inline-size: 100%;
+      block-size: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgb(13 148 136 / 0.15), transparent 50%),
+        linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      color: var(--ink-muted);
+    }
+
+    .media-placeholder-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+      max-inline-size: 28ch;
+    }
+
+    .media-top-overlay {
+      position: absolute;
+      inset-block-start: 0.7rem;
+      inset-inline: 0.7rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .media-badges-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      pointer-events: auto;
+    }
+
+    .index-badge {
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgb(15 23 42 / 0.78);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .status-badge {
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .status-full {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .status-tbd {
+      background: #475569;
+      color: #ffffff;
+    }
+
+    .status-custom {
+      background: #0d9488;
+      color: #ffffff;
+    }
+
+    .star-btn {
+      pointer-events: auto;
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 999px;
+      border: 1px solid rgb(255 255 255 / 0.4);
+      background: rgb(15 23 42 / 0.55);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.06);
+      background: rgb(15 23 42 / 0.8);
+    }
+
+    .star-btn[aria-pressed="true"] {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #fef3c7;
+    }
+
+    .media-bottom-overlay {
+      position: absolute;
+      inset-block-end: 0.65rem;
+      inset-inline: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .media-pill-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgb(255 255 255 / 0.35);
+      background: rgb(15 23 42 / 0.76);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .media-pill-btn:hover {
+      background: rgb(15 23 42 / 0.92);
+    }
+
+    .card-body {
+      padding: 1.1rem 1.15rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .source-chip {
+      flex: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.4rem;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .inline-tag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--ink-subtle);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .inline-tag-btn:hover {
+      border-color: var(--jade-700);
+      color: var(--jade-700);
+      background: var(--jade-50);
+    }
+
+    .location-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .location-text {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      overflow-wrap: anywhere;
+    }
+
+    .gmap-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.45rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .gmap-link:hover {
+      background: #dbeafe;
+    }
+
+    .price-box {
+      margin-block-start: auto;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--jade-50);
+      border: 1px solid var(--jade-100);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .price-box.is-full {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .price-box.is-tbd {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .price-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .price-amount {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--jade-800);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-box.is-full .price-amount {
+      color: #b91c1c;
+      font-size: 0.95rem;
+    }
+
+    .price-box.is-tbd .price-amount {
+      color: var(--ink-subtle);
+      font-size: 0.95rem;
+    }
+
+    .price-unit {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    .price-gauge {
+      block-size: 6px;
+      border-radius: 999px;
+      background: rgb(15 118 110 / 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-gauge-fill {
+      position: absolute;
+      inset-block: 0;
+      border-radius: 999px;
+      background: var(--jade-600);
+      min-inline-size: 8px;
+    }
+
+    .price-note {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .card-footer {
+      padding: 0.75rem 1.15rem 1rem;
+      border-block-start: 1px solid #eef2ef;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .card-footer .booking-btn {
+      flex: 1 1 auto;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ============ Tab 2 (Tours) & Tab 3 (Car Rentals) ============ */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 1.15rem;
+    }
+
+    .featured-tour-card {
+      background: var(--surface);
+      border: 2px solid #6366f1;
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .route-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .route-step {
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-inline-start: 4px solid #6366f1;
+    }
+
+    .route-day {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #4338ca;
+      text-transform: uppercase;
+      margin-block-end: 0.25rem;
+    }
+
+    .route-desc {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table.data-table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: start;
+      background: var(--surface);
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.7rem 0.85rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.data-table thead th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .vendor-card {
+      background: var(--surface);
+      border: 2px solid var(--vendor-border, var(--border));
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .vendor-badge {
+      align-self: flex-start;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--vendor-badge-bg, var(--jade-700));
+      color: #ffffff;
+    }
+
+    .vendor-price-box {
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--vendor-soft, var(--surface-soft));
+      border: 1px solid var(--border);
+    }
+
+    .vendor-price-big {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--vendor-accent, var(--ink));
+      line-height: 1.15;
+    }
+
+    .vendor-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .sim-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .sim-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .sim-bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .sim-bar-track {
+      block-size: 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .sim-bar-fill {
+      block-size: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      inline-size: 1.2rem;
+      block-size: 1.2rem;
+      margin-block-start: 0.1rem;
+      accent-color: var(--jade-700);
+      flex: none;
+    }
+
+    /* ============ Native Modal Dialogs ============ */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      max-inline-size: min(680px, calc(100dvw - 1.5rem));
+      inline-size: 100%;
+      max-block-size: min(88dvh, 920px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-lg);
+      margin: auto;
+    }
+
+    dialog.dialog-wide {
+      max-inline-size: min(860px, calc(100dvw - 1.5rem));
+    }
+
+    dialog.dialog-compact {
+      max-inline-size: min(460px, calc(100dvw - 1.5rem));
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    dialog > form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-block-size: 0;
+      overflow: hidden;
+    }
+
+    /* Mandatory scroll containment on modal & backdrop */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: rgb(15 23 42 / 0.56);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-header {
+      flex: none;
+      padding: 1rem 1.25rem;
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface-soft);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .dialog-close-btn {
+      min-inline-size: 40px;
+      min-block-size: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .dialog-close-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .dialog-body {
+      padding: 1.2rem 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .dialog-footer {
+      flex: none;
+      padding: 0.9rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* ============ Accessible Forms & Validation ============ */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.3rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field > label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .req-mark {
+      color: var(--rose-600);
+    }
+
+    .hint {
+      display: block;
+      color: var(--ink-subtle);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .error-msg {
+      display: none;
+      color: #b91c1c;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--rose-600);
+      background-color: #fef2f2;
+    }
+
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: block;
+    }
+
+    .fieldset-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .fieldset-box > legend {
+      padding-inline: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tag-checkbox-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag-choice-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      min-block-size: 36px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag-choice-label input {
+      accent-color: var(--jade-700);
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .image-preview-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .image-preview-thumb {
+      inline-size: 104px;
+      block-size: 70px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: #e2e8f0;
+      flex: none;
+    }
+
+    .inline-create-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .color-swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .swatch-radio {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .swatch-radio input {
+      position: absolute;
+      opacity: 0;
+      inline-size: 1px;
+      block-size: 1px;
+    }
+
+    .swatch-dot {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+    }
+
+    .swatch-radio input:checked + .swatch-dot {
+      box-shadow: 0 0 0 2.5px #0f172a;
+      transform: scale(1.08);
+    }
+
+    .swatch-radio input:focus-visible + .swatch-dot {
+      outline: 2px solid #0b57d0;
+      outline-offset: 2px;
+    }
+
+    .tag-manage-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .tag-manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .lightbox-img {
+      inline-size: 100%;
+      max-block-size: 62dvh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+    }
+
+    .site-footer {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding: 0 1.25rem 2.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
+    }
+
+    /* Toast status notification */
+    .toast-status {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-end: 1.25rem;
+      z-index: 50;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-inline-size: min(360px, calc(100dvw - 2.5rem));
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">
+            <span aria-hidden="true">🐼</span>
+            <span>Chengdu &amp; Western Sichuan Trip Infographic</span>
+          </div>
+          <h1 class="site-title">ศูนย์รวมวางแผนทริปเฉิงตู: ที่พัก ทัวร์ และรถเช่า</h1>
+          <p class="site-subtitle">
+            สรุปข้อมูลจากเอกสาร <code>ที่พักเฉิงตู.docx</code> และตารางเปรียบเทียบบริการเดินทาง — ค้นหา กรอง Tag ปักหมุด Google Maps และเพิ่มรายการใหม่ได้ทันที
+          </p>
+        </div>
+      </div>
+
+      <!-- Accessible Single-Row Tablist -->
+      <div class="tabs-bar-wrap">
+        <div id="main-tablist" class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="หมวดหมู่ข้อมูลทริปเฉิงตู">
+          <button type="button" role="tab" id="tab-accommodations" class="tab-btn" aria-selected="true" focusgroupstart data-panel="panel-accommodations">
+            <span aria-hidden="true">🏨</span>
+            <span>ที่พักเฉิงตู &amp; รอบเมือง</span>
+            <span class="tab-count" id="count-tab-accommodations">20</span>
+          </button>
+          <button type="button" role="tab" id="tab-tours" class="tab-btn" aria-selected="false" data-panel="panel-tours">
+            <span aria-hidden="true">🏔️</span>
+            <span>ข้อมูลทัวร์</span>
+            <span class="tab-count" id="count-tab-tours">1</span>
+          </button>
+          <button type="button" role="tab" id="tab-rentals" class="tab-btn" aria-selected="false" data-panel="panel-rentals">
+            <span aria-hidden="true">🚐</span>
+            <span>ข้อมูลรถเช่า &amp; คำนวณงบ</span>
+            <span class="tab-count" id="count-tab-rentals">5</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+
+    <!-- ==================== TAB 1: ACCOMMODATIONS ==================== -->
+    <section id="panel-accommodations" class="tab-panel" role="tabpanel" aria-labelledby="tab-accommodations">
+      <div class="panel-inner">
+
+        <!-- Infographic KPI Strip -->
+        <div class="kpi-grid" aria-label="สรุปภาพรวมที่พัก">
+          <article class="kpi-card" style="--kpi-accent: #0d9488;">
+            <div class="kpi-label">
+              <span>จำนวนที่พักทั้งหมด</span>
+              <span aria-hidden="true">🏨</span>
+            </div>
+            <div class="kpi-value" id="kpi-total-hotels">20 แห่ง</div>
+            <div class="kpi-sub" id="kpi-zone-breakdown"></div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: #0284c7;">
+            <div class="kpi-label">
+              <span>ช่วงราคาที่สำรวจ (ต่อคืน)</span>
+              <span aria-hidden="true">💴</span>
+            </div>
+            <div class="kpi-value" id="kpi-price-range">568 – 2,200 ฿</div>
+            <div class="kpi-sub" id="kpi-price-avg">ราคาเฉลี่ยกลาง ~1,100 ฿/คืน</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: #16a34a;">
+            <div class="kpi-label">
+              <span>ตัวเลือกคุ้มค่า (&lt; 900 ฿)</span>
+              <button type="button" class="kpi-action-btn" id="btn-filter-budget">กรองดูเลย</button>
+            </div>
+            <div class="kpi-value" id="kpi-budget-count">6 แห่ง</div>
+            <div class="kpi-sub" id="kpi-lowest-hotel">เริ่มต้น Nicesoe Hotel (568 ฿)</div>
+          </article>
+
+          <article class="kpi-card" style="--kpi-accent: #f59e0b;">
+            <div class="kpi-label">
+              <span>รายการที่พักติดดาว</span>
+              <button type="button" class="kpi-action-btn" id="btn-filter-starred">ดูเฉพาะ ⭐</button>
+            </div>
+            <div class="kpi-value" id="kpi-starred-count">0 แห่ง</div>
+            <div class="kpi-sub">คลิกปุ่มดาว ⭐ บนการ์ดเพื่อ Shortlist</div>
+          </article>
+        </div>
+
+        <!-- Infographic Price Ladder Chart -->
+        <details class="details-toggle" open>
+          <summary>
+            <span>📊 กราฟเปรียบเทียบช่วงราคาที่พัก (Min – Max บาท/คืน)</span>
+          </summary>
+          <div class="details-body">
+            <div class="panel-header">
+              <div>
+                <p class="section-desc">เรียงจากราคาเริ่มต้นต่ำสุดไปสูงสุด — คลิกแถบที่พักเพื่อค้นหาและเลื่อนดูการ์ดนั้นได้ทันที</p>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot" style="--dot-color: #0d9488;">เมืองเฉิงตู</span>
+                <span class="legend-dot" style="--dot-color: #4f46e5;">สี่ดรุณี</span>
+                <span class="legend-dot" style="--dot-color: #d97706;">ปี้เผิงโกว / อื่นๆ</span>
+              </div>
+            </div>
+            <ul class="ladder-list" id="price-ladder-list"></ul>
+            <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--ink-subtle); margin-block-start: 0.65rem; padding-inline-start: clamp(0px, 20vw, 240px);">
+              <span>0 ฿</span>
+              <span id="ladder-mid-label">~1,100 ฿</span>
+              <span id="ladder-max-label">2,200 ฿</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- Search & Tag Filter Bar -->
+        <search class="toolbar-card" aria-label="ค้นหาและกรองรายการที่พัก">
+          <div class="toolbar-top">
+            <div class="search-field-wrap">
+              <label class="control-label" for="hotel-search-input">ค้นหาชื่อที่พัก / Location / Tag</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  type="search"
+                  id="hotel-search-input"
+                  class="text-input input-with-icon"
+                  placeholder="พิมพ์ชื่อโรงแรม เช่น Nicesoe, Taikoo Li, IFS, สี่ดรุณี..."
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                >
+              </div>
+            </div>
+
+            <div class="sort-wrap">
+              <label class="control-label" for="hotel-sort-select">เรียงลำดับ</label>
+              <select id="hotel-sort-select" class="select-input">
+                <option value="default">ลำดับตามเอกสารต้นฉบับ</option>
+                <option value="price-asc">ราคาต่ำ → สูง</option>
+                <option value="price-desc">ราคาสูง → ต่ำ</option>
+                <option value="starred">ติดดาว ⭐ ขึ้นก่อน</option>
+                <option value="name-asc">ชื่อที่พัก A → Z</option>
+              </select>
+            </div>
+
+            <div class="toolbar-actions">
+              <button type="button" id="btn-manage-tags" class="btn btn-secondary">
+                <span aria-hidden="true">🏷️</span> จัดการ Tag / Label
+              </button>
+              <button type="button" id="btn-add-hotel" class="btn btn-primary">
+                <span aria-hidden="true">+</span> เพิ่มที่พัก
+              </button>
+            </div>
+          </div>
+
+          <div id="hotel-tag-filters" class="tag-filter-row" role="group" aria-label="กรองตาม Tag และ Label"></div>
+        </search>
+
+        <div class="results-meta">
+          <div id="hotel-results-count">แสดง 20 จาก 20 ที่พัก</div>
+          <button type="button" id="btn-clear-filters" class="btn btn-secondary btn-sm" hidden>ล้างตัวกรองทั้งหมด</button>
+        </div>
+
+        <!-- Accommodation Cards Grid -->
+        <div id="hotel-cards-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TOURS ==================== -->
+    <section id="panel-tours" class="tab-panel" role="tabpanel" aria-labelledby="tab-tours" hidden="until-found">
+      <div class="panel-inner">
+        <div class="infographic-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-heading">🏔️ ข้อมูลทัวร์และแพ็กเกจเที่ยวรอบเฉิงตู</h2>
+              <p class="section-desc">รวบรวมแพ็กเกจทัวร์ส่วนตัว (Private Tour) พร้อมรองรับการเพิ่มข้อมูลทัวร์เปรียบเทียบเอง</p>
+            </div>
+            <button type="button" id="btn-add-tour" class="btn btn-primary">
+              <span aria-hidden="true">+</span> เพิ่มข้อมูลทัวร์
+            </button>
+          </div>
+
+          <search class="search-field-wrap" style="max-inline-size: 460px;">
+            <label class="control-label" for="tour-search-input">ค้นหาชื่อทัวร์ / เส้นทาง / จุดเด่น</label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="tour-search-input" class="text-input input-with-icon" placeholder="ค้นหา เช่น tangjaipaijean, สี่ดรุณี, รร. 4 เพชร..." autocorrect="off" spellcheck="false">
+            </div>
+          </search>
+        </div>
+
+        <div id="tours-list" class="panel-inner"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CAR RENTALS ==================== -->
+    <section id="panel-rentals" class="tab-panel" role="tabpanel" aria-labelledby="tab-rentals" hidden="until-found">
+      <div class="panel-inner">
+
+        <!-- Header & Add Car Rental -->
+        <div class="infographic-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-heading">🚐 เปรียบเทียบรถเช่าพร้อมคนขับ เที่ยวอุทยานเฉิงตู</h2>
+              <p class="section-desc">ข้อมูลผู้ให้บริการรถเช่า สี่ดรุณี • ปี้เผิงโกว • ตูเจียงเยี่ยน • ซีหลิง พร้อมตัวคำนวณต้นทุนต่อคน</p>
+            </div>
+            <button type="button" id="btn-add-rental" class="btn btn-primary">
+              <span aria-hidden="true">+</span> เพิ่มข้อมูลรถเช่า
+            </button>
+          </div>
+
+          <search class="search-field-wrap" style="max-inline-size: 460px;">
+            <label class="control-label" for="rental-search-input">ค้นหาผู้ให้บริการรถเช่า / เส้นทาง</label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="rental-search-input" class="text-input input-with-icon" placeholder="ค้นหา เช่น 101 ways, หมาล่าติดล้อ, MNB, ซีหลิง..." autocorrect="off" spellcheck="false">
+            </div>
+          </search>
+        </div>
+
+        <!-- Real-time Simulator + Bar Chart -->
+        <div class="infographic-panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="section-heading">🧮 เครื่องมือจำลองคำนวณงบรถเช่าแบบ Real-time</h3>
+              <p class="section-desc">ปรับจำนวนผู้เดินทาง จำนวนวัน และอัตราแลกเปลี่ยน เพื่อเปรียบเทียบราคารวมและค่าใช้จ่ายต่อคน</p>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="field">
+              <label for="sim-pax">จำนวนผู้เดินทาง (คน)</label>
+              <input type="number" id="sim-pax" class="text-input" value="6" min="1" max="20">
+            </div>
+            <div class="field">
+              <label for="sim-days">จำนวนวันเช่า (วัน)</label>
+              <input type="number" id="sim-days" class="text-input" value="3" min="1" max="14">
+            </div>
+            <div class="field">
+              <label for="sim-rate">อัตราแลกเปลี่ยน (บาท / 1 หยวน)</label>
+              <input type="number" id="sim-rate" class="text-input" value="5.0" step="0.1" min="3.5" max="7.0">
+            </div>
+          </div>
+
+          <div id="sim-bars-container" class="sim-bars" style="margin-block-start: 1.2rem;"></div>
+        </div>
+
+        <!-- Car Rental Cards -->
+        <div id="rental-cards-grid" class="two-col-grid"></div>
+
+        <!-- Comparison Matrix Table -->
+        <div class="infographic-panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="section-heading">📋 ตารางเปรียบเทียบเงื่อนไขรถเช่าแบบละเอียด</h3>
+              <p class="section-desc">เช็กความครอบคลุมเรื่องน้ำมัน ค่าทางด่วน ที่จอดรถ และที่พักคนขับก่อนตัดสินใจจอง</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ผู้ให้บริการ</th>
+                  <th>ประเภทรถ</th>
+                  <th>ราคาเริ่มต้น</th>
+                  <th>เส้นทางหลัก</th>
+                  <th>เวลาใช้งาน</th>
+                  <th>น้ำมัน / จอดรถ</th>
+                  <th>ทางด่วน</th>
+                  <th>อาหาร / ที่พักคนขับ</th>
+                </tr>
+              </thead>
+              <tbody id="rental-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pre-Booking Checklist -->
+        <div class="infographic-panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="section-heading">✅ Checklist ก่อนโอนมัดจำรถเช่า</h3>
+              <p class="section-desc">ติ๊กตรวจสอบรายการสำคัญก่อนทำสัญญา (บันทึกสถานะอัตโนมัติในเบราว์เซอร์)</p>
+            </div>
+          </div>
+          <div id="rental-checklist" class="checklist-grid"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Chengdu Trip Infographic Planner • ข้อมูลเริ่มต้นจาก <code>ที่พักเฉิงตู.docx</code>, <code>6.html</code> และ <code>agent.md</code> • แก้ไขและบันทึกข้อมูลเพิ่มเติมในเครื่องอัตโนมัติ
+  </footer>
+
+  <!-- ==================== MODAL 1: ADD / EDIT HOTEL ==================== -->
+  <dialog id="hotel-dialog" closedby="any" aria-labelledby="hotel-dialog-title">
+    <div class="dialog-header">
+      <h2 id="hotel-dialog-title" class="dialog-title">เพิ่มที่พักใหม่</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="hotel-dialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <form id="hotel-form" novalidate>
+      <div class="dialog-body">
+        <input type="hidden" id="hotel-id-field" name="id">
+
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="hotel-name-input">ชื่อที่พัก <span class="req-mark" aria-hidden="true">*</span></label>
+            <span id="hotel-name-hint" class="hint">กรอกชื่อภาษาไทยหรืออังกฤษ เช่น Atour Hotel Chunxi Road</span>
+            <input type="text" id="hotel-name-input" name="name" class="text-input" required autofocus aria-describedby="hotel-name-hint" data-error="hotel-name-error">
+            <div id="hotel-name-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> กรุณากรอกชื่อที่พัก
+            </div>
+          </div>
+
+          <div class="field field-full">
+            <label for="hotel-location-input">Location / ทำเลที่ตั้ง <span class="req-mark" aria-hidden="true">*</span></label>
+            <span id="hotel-location-hint" class="hint">ระบุย่าน ระยะทางจากจุดสำคัญ หรือชื่อสถานที่เพื่อใช้ปักหมุด Google Maps</span>
+            <input type="text" id="hotel-location-input" name="location" class="text-input" required placeholder="เช่น ตรงข้ามตึก IFS / ใกล้สถานี Chunxi Road" aria-describedby="hotel-location-hint" data-error="hotel-location-error">
+            <div id="hotel-location-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> กรุณากรอก Location หรือทำเลที่พัก
+            </div>
+          </div>
+
+          <div class="field field-full">
+            <label for="hotel-map-url-input">ลิงก์ Google Maps (ไม่บังคับ)</label>
+            <span id="hotel-map-url-hint" class="hint">วางลิงก์จาก Google Maps ได้เลย (หากเว้นว่าง ระบบจะสร้างลิงก์เปิด Google Maps ให้จากชื่อและ Location อัตโนมัติ)</span>
+            <input type="url" id="hotel-map-url-input" name="mapUrl" class="text-input" placeholder="https://maps.google.com/... หรือ https://maps.app.goo.gl/..." autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="hotel-map-url-hint" data-error="hotel-map-url-error">
+            <div id="hotel-map-url-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> กรุณากรอก URL ที่ขึ้นต้นด้วย http:// หรือ https://
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hotel-price-min-input">ราคา Min (บาท/คืน)</label>
+            <span id="hotel-price-min-hint" class="hint">เว้นว่างได้หากยังไม่ทราบราคา</span>
+            <input type="number" id="hotel-price-min-input" name="priceMin" class="text-input" min="0" step="1" inputmode="numeric" placeholder="เช่น 850" aria-describedby="hotel-price-min-hint" data-error="hotel-price-min-error">
+            <div id="hotel-price-min-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> กรุณากรอกราคาต่ำสุดเป็นตัวเลข 0 ขึ้นไป
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hotel-price-max-input">ราคา Max (บาท/คืน)</label>
+            <span id="hotel-price-max-hint" class="hint">หากมีราคาเดียวใส่เท่ากับ Min หรือเว้นว่าง</span>
+            <input type="number" id="hotel-price-max-input" name="priceMax" class="text-input" min="0" step="1" inputmode="numeric" placeholder="เช่น 1200" aria-describedby="hotel-price-max-hint" data-error="hotel-price-max-error">
+            <div id="hotel-price-max-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> ราคา Max ต้องมากกว่าหรือเท่ากับราคา Min
+            </div>
+          </div>
+
+          <div class="field field-full">
+            <label for="hotel-price-note-input">รายละเอียดห้อง / สถานะราคา</label>
+            <input type="text" id="hotel-price-note-input" name="priceNote" class="text-input" placeholder="เช่น Standard King Room : 850฿ หรือ Update [Trip เต็ม]">
+          </div>
+
+          <div class="field field-full">
+            <label for="hotel-booking-url-input">ลิงก์จองที่พัก (Trip.com / Agoda / เว็บอื่นๆ)</label>
+            <input type="url" id="hotel-booking-url-input" name="bookingUrl" class="text-input" placeholder="https://th.trip.com/hotels/..." autocorrect="off" autocapitalize="none" spellcheck="false" data-error="hotel-booking-url-error">
+            <div id="hotel-booking-url-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> กรุณากรอกลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="fieldset-box">
+          <legend>รูปภาพที่พัก (แนบไฟล์ หรือ แนบลิงก์รูปภาพจาก Trip.com)</legend>
+          <div class="field">
+            <label for="hotel-image-url-input">ลิงก์รูปภาพ (Image URL)</label>
+            <span id="hotel-image-url-hint" class="hint">คลิกขวาที่รูปห้องบน Trip.com → Copy Image Address แล้วนำมาวางที่นี่</span>
+            <input type="url" id="hotel-image-url-input" name="imageUrl" class="text-input" placeholder="https://ak-d.tripcdn.com/images/..." autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="hotel-image-url-hint" data-error="hotel-image-url-error">
+            <div id="hotel-image-url-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> กรุณากรอก URL รูปภาพที่ถูกต้อง
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hotel-image-file-input">หรืออัปโหลดไฟล์รูปภาพจากเครื่อง</label>
+            <input type="file" id="hotel-image-file-input" accept="image/*" class="text-input" style="padding: 0.55rem;">
+          </div>
+
+          <div class="image-preview-box" id="hotel-image-preview-box" hidden>
+            <img id="hotel-image-preview-img" class="image-preview-thumb" alt="ตัวอย่างรูปที่พัก">
+            <div style="flex: 1 1 auto; min-inline-size: 0;">
+              <div style="font-size: 0.82rem; font-weight: 700;">ตัวอย่างรูปภาพที่จะแสดงในการ์ด</div>
+              <div class="hint" id="hotel-image-preview-note">พร้อมบันทึก</div>
+            </div>
+            <button type="button" id="btn-clear-hotel-image" class="btn btn-danger-soft btn-sm">ลบรูป</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset-box">
+          <legend>Tag / Label ที่พัก</legend>
+          <div id="hotel-form-tags" class="tag-checkbox-grid"></div>
+          <div class="inline-create-tag-row">
+            <label class="visually-hidden" for="inline-new-tag-name">เพิ่ม Tag ใหม่</label>
+            <input type="text" id="inline-new-tag-name" class="text-input" style="flex: 1 1 180px; min-block-size: 40px;" placeholder="พิมพ์ชื่อ Tag ใหม่ เช่น ใกล้รถไฟฟ้า">
+            <button type="button" id="btn-inline-add-tag" class="btn btn-secondary btn-sm">+ สร้าง &amp; ติด Tag นี้</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="hotel-dialog">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary" id="hotel-submit-btn">บันทึกที่พัก</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== MODAL 2: QUICK TAG HOTEL ==================== -->
+  <dialog id="quick-tag-dialog" class="dialog-compact" closedby="any" aria-labelledby="quick-tag-title">
+    <div class="dialog-header">
+      <h2 id="quick-tag-title" class="dialog-title">ติด Tag / Label</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="quick-tag-dialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div id="quick-tag-hotel-name" style="font-weight: 700; font-size: 0.92rem; color: var(--jade-800);"></div>
+      <div id="quick-tag-list" class="tag-checkbox-grid"></div>
+      <form id="quick-tag-create-form" class="inline-create-tag-row" style="padding-block-start: 0.5rem; border-block-start: 1px solid var(--border);">
+        <label class="visually-hidden" for="quick-new-tag-input">ชื่อ Tag ใหม่</label>
+        <input type="text" id="quick-new-tag-input" class="text-input" style="flex: 1 1 160px; min-block-size: 40px;" placeholder="เพิ่ม Tag ใหม่..." required>
+        <button type="submit" class="btn btn-primary btn-sm">+ เพิ่ม</button>
+      </form>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-primary" data-close-dialog="quick-tag-dialog">เสร็จสิ้น</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 3: TAG MANAGER ==================== -->
+  <dialog id="tag-manager-dialog" class="dialog-compact" closedby="any" aria-labelledby="tag-manager-title">
+    <div class="dialog-header">
+      <h2 id="tag-manager-title" class="dialog-title">🏷️ จัดการ Tag / Label</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="tag-manager-dialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <div class="dialog-body">
+      <form id="create-tag-form" novalidate class="fieldset-box">
+        <legend>สร้าง Tag / Label ใหม่</legend>
+        <div class="field">
+          <label for="new-tag-label-input">ชื่อ Tag <span class="req-mark" aria-hidden="true">*</span></label>
+          <input type="text" id="new-tag-label-input" class="text-input" required placeholder="เช่น ใกล้ IFS, ห้องใหญ่, ตัวเลือกหลัก" data-error="new-tag-error">
+          <div id="new-tag-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> กรุณากรอกชื่อ Tag ที่ยังไม่ซ้ำ
+          </div>
+        </div>
+        <div class="field">
+          <span class="control-label">เลือกสี Tag</span>
+          <div id="tag-color-swatches" class="color-swatch-row"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">+ เพิ่ม Tag</button>
+      </form>
+
+      <div>
+        <h3 style="margin: 0 0 0.55rem; font-size: 0.9rem; font-weight: 800;">รายการ Tag ทั้งหมด</h3>
+        <ul id="tag-manage-list" class="tag-manage-list"></ul>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="tag-manager-dialog">ปิด</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 4: MAP & PHOTO LIGHTBOX ==================== -->
+  <dialog id="media-dialog" class="dialog-wide" closedby="any" aria-labelledby="media-dialog-title">
+    <div class="dialog-header">
+      <h2 id="media-dialog-title" class="dialog-title">ภาพแผนที่และที่พัก</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="media-dialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <div class="dialog-body">
+      <img id="media-dialog-img" class="lightbox-img" alt="">
+      <div id="media-dialog-caption" style="font-size: 0.88rem; color: var(--ink-muted);"></div>
+    </div>
+    <div class="dialog-footer">
+      <a id="media-dialog-gmap-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        📍 เปิดตำแหน่งใน Google Maps
+      </a>
+      <button type="button" class="btn btn-secondary" data-close-dialog="media-dialog">ปิด</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 5: ADD / EDIT TOUR ==================== -->
+  <dialog id="tour-dialog" closedby="any" aria-labelledby="tour-dialog-title">
+    <div class="dialog-header">
+      <h2 id="tour-dialog-title" class="dialog-title">เพิ่มข้อมูลทัวร์</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="tour-dialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <form id="tour-form" novalidate>
+      <div class="dialog-body">
+        <input type="hidden" id="tour-id-field" name="id">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="tour-name-input">ชื่อทัวร์ / ผู้จัด <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="tour-name-input" name="name" class="text-input" required autofocus placeholder="เช่น Private Tour สี่ดรุณี - ปี้เผิงโกว 2 วัน 1 คืน" data-error="tour-name-error">
+            <div id="tour-name-error" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณากรอกชื่อทัวร์</div>
+          </div>
+          <div class="field">
+            <label for="tour-duration-input">ระยะเวลา</label>
+            <input type="text" id="tour-duration-input" name="duration" class="text-input" placeholder="เช่น 2 วัน 1 คืน">
+          </div>
+          <div class="field">
+            <label for="tour-price-input">ราคาต่อคน / ช่วงราคา</label>
+            <input type="text" id="tour-price-input" name="priceText" class="text-input" placeholder="เช่น 7,300 - 8,500 บ./คน">
+          </div>
+          <div class="field field-full">
+            <label for="tour-route-input">เส้นทางเที่ยวหลัก</label>
+            <input type="text" id="tour-route-input" name="route" class="text-input" placeholder="เช่น เฉิงตู -> สี่ดรุณี -> ปี้เผิงโกว -> ตูเจียงเยี่ยน">
+          </div>
+          <div class="field field-full">
+            <label for="tour-includes-input">สิ่งที่รวมในแพ็กเกจ (คั่นด้วยลูกน้ำ ,)</label>
+            <textarea id="tour-includes-input" name="includes" class="textarea-input" rows="2" placeholder="เช่น ที่พัก 4 เพชร, ตั๋วเข้าอุทยาน, รถอุทยาน, ล่าม WeChat 24 ชม."></textarea>
+          </div>
+          <div class="field field-full">
+            <label for="tour-excludes-input">สิ่งที่ไม่รวม / หมายเหตุ</label>
+            <input type="text" id="tour-excludes-input" name="excludes" class="text-input" placeholder="เช่น ไม่รวมอาหารกลางวัน-เย็น และทิป">
+          </div>
+          <div class="field field-full">
+            <label for="tour-link-input">ลิงก์ติดต่อ / เพจทัวร์</label>
+            <input type="url" id="tour-link-input" name="link" class="text-input" placeholder="https://..." autocorrect="off" spellcheck="false" data-error="tour-link-error">
+            <div id="tour-link-error" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณากรอก URL ให้ถูกต้อง</div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="tour-dialog">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกข้อมูลทัวร์</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== MODAL 6: ADD / EDIT CAR RENTAL ==================== -->
+  <dialog id="rental-dialog" closedby="any" aria-labelledby="rental-dialog-title">
+    <div class="dialog-header">
+      <h2 id="rental-dialog-title" class="dialog-title">เพิ่มข้อมูลรถเช่า</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="rental-dialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <form id="rental-form" novalidate>
+      <div class="dialog-body">
+        <input type="hidden" id="rental-id-field" name="id">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="rental-name-input">ชื่อผู้ให้บริการ / เพจ <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="rental-name-input" name="name" class="text-input" required autofocus placeholder="เช่น เฉิงตู Private Van" data-error="rental-name-error">
+            <div id="rental-name-error" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณากรอกชื่อผู้ให้บริการรถเช่า</div>
+          </div>
+          <div class="field">
+            <label for="rental-vehicle-input">ประเภทรถ / จำนวนที่นั่ง</label>
+            <input type="text" id="rental-vehicle-input" name="vehicle" class="text-input" placeholder="เช่น รถตู้ 9 ที่นั่ง">
+          </div>
+          <div class="field">
+            <label for="rental-currency-select">สกุลเงินที่คิด</label>
+            <select id="rental-currency-select" name="currency" class="select-input">
+              <option value="THB">บาท (THB)</option>
+              <option value="CNY">หยวน (CNY)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rental-rate-input">ราคาต่อวัน (ตัวเลขสำหรับคำนวณ) <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="number" id="rental-rate-input" name="dailyRate" class="text-input" required min="1" step="any" inputmode="decimal" placeholder="เช่น 6500 หรือ 1350" data-error="rental-rate-error">
+            <div id="rental-rate-error" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณากรอกราคาต่อวันเป็นตัวเลข</div>
+          </div>
+          <div class="field">
+            <label for="rental-hours-input">เวลาใช้งาน/วัน &amp; OT</label>
+            <input type="text" id="rental-hours-input" name="hours" class="text-input" placeholder="เช่น 10-12 ชม./วัน">
+          </div>
+          <div class="field field-full">
+            <label for="rental-route-input">เส้นทางหลัก</label>
+            <input type="text" id="rental-route-input" name="route" class="text-input" placeholder="เช่น สี่ดรุณี + ปี้เผิงโกว + ตูเจียงเยี่ยน">
+          </div>
+          <div class="field">
+            <label for="rental-fuel-select">น้ำมัน &amp; ที่จอดรถ</label>
+            <select id="rental-fuel-select" name="fuelIncluded" class="select-input">
+              <option value="รวมแล้ว">รวมแล้ว</option>
+              <option value="ไม่รวม">ไม่รวม</option>
+              <option value="ไม่ระบุ">ไม่ระบุ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rental-toll-select">ค่าทางด่วน</label>
+            <select id="rental-toll-select" name="tollIncluded" class="select-input">
+              <option value="รวมแล้ว">รวมแล้ว</option>
+              <option value="ไม่รวม">ไม่รวม</option>
+              <option value="ไม่ระบุ">ไม่ระบุ</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="rental-driver-select">อาหาร &amp; ที่พักคนขับ</label>
+            <select id="rental-driver-select" name="driverIncluded" class="select-input">
+              <option value="รวมอาหาร+ที่พักคนขับ">รวมอาหาร+ที่พักคนขับ</option>
+              <option value="ไม่รวม">ไม่รวม</option>
+              <option value="ไม่ระบุ">ไม่ระบุ</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="rental-notes-input">จุดเด่น / ข้อควรระวัง</label>
+            <textarea id="rental-notes-input" name="notes" class="textarea-input" rows="2" placeholder="เช่น แถมออกซิเจน + น้ำแร่ หรือ ไม่รวมทิป"></textarea>
+          </div>
+          <div class="field field-full">
+            <label for="rental-link-input">ลิงก์ติดต่อ / เพจ</label>
+            <input type="url" id="rental-link-input" name="link" class="text-input" placeholder="https://..." autocorrect="off" spellcheck="false" data-error="rental-link-error">
+            <div id="rental-link-error" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณากรอก URL ให้ถูกต้อง</div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="rental-dialog">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกข้อมูลรถเช่า</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== MODAL 7: CONFIRMATION ==================== -->
+  <dialog id="confirm-dialog" class="dialog-compact" closedby="any" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-header">
+      <h2 id="confirm-dialog-title" class="dialog-title">ยืนยันการดำเนินการ</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="confirm-dialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <form method="dialog">
+      <div class="dialog-body">
+        <p id="confirm-dialog-message" style="margin: 0; font-size: 0.94rem; color: var(--ink-muted);"></p>
+      </div>
+      <div class="dialog-footer">
+        <button type="submit" value="cancel" class="btn btn-secondary" autofocus>ยกเลิก</button>
+        <button type="submit" value="confirm" class="btn btn-danger-soft" id="confirm-dialog-ok-btn">ยืนยัน</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-status" class="toast-status" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'chengdu_trip_infographic_v1';
+
+      const TAG_COLOR_PALETTE = [
+        { id: 'jade', label: 'เขียวมรกต', bg: '#ccfbf1', fg: '#115e59', border: '#99f6e4', solid: '#0d9488' },
+        { id: 'indigo', label: 'น้ำเงินคราม', bg: '#e0e7ff', fg: '#3730a3', border: '#c7d2fe', solid: '#4f46e5' },
+        { id: 'amber', label: 'ส้มอำพัน', bg: '#fef3c7', fg: '#92400e', border: '#fde68a', solid: '#d97706' },
+        { id: 'emerald', label: 'เขียวใบไม้', bg: '#dcfce7', fg: '#166534', border: '#bbf7d0', solid: '#16a34a' },
+        { id: 'sky', label: 'ฟ้าสดใส', bg: '#e0f2fe', fg: '#075985', border: '#bae6fd', solid: '#0284c7' },
+        { id: 'rose', label: 'แดงกุหลาบ', bg: '#fee2e2', fg: '#991b1b', border: '#fecaca', solid: '#dc2626' },
+        { id: 'purple', label: 'ม่วงลาเวนเดอร์', bg: '#f3e8ff', fg: '#6b21a8', border: '#e9d5ff', solid: '#9333ea' },
+        { id: 'slate', label: 'เทาสุขุม', bg: '#f1f5f9', fg: '#334155', border: '#cbd5e1', solid: '#475569' }
+      ];
+
+      const DEFAULT_TAGS = [
+        { id: 'เมืองเฉิงตู', name: 'เมืองเฉิงตู', colorId: 'jade', system: true },
+        { id: 'สี่ดรุณี', name: 'สี่ดรุณี', colorId: 'indigo', system: true },
+        { id: 'ปี้เผิงโกว', name: 'ปี้เผิงโกว', colorId: 'amber', system: true },
+        { id: 'ราคาคุ้มค่า', name: 'ราคาคุ้มค่า (< 900฿)', colorId: 'emerald', system: false },
+        { id: 'มีออกซิเจน', name: 'มีออกซิเจน', colorId: 'sky', system: false },
+        { id: 'Trip เต็ม', name: 'Trip เต็ม', colorId: 'rose', system: false },
+        { id: 'รอเช็กราคา', name: 'รอเช็กราคา', colorId: 'slate', system: false }
+      ];
+
+      const DEFAULT_HOTELS = [
+        {
+          id: 'h1',
+          order: 1,
+          name: 'Chupin Hotel (Taikouli Branch, Chunxi Road, Chengdu)',
+          location: 'ใกล้สถานี Tianfu Square (East Exit) / Shudu Ave เชื่อมถนนชุนซี',
+          mapQuery: 'Chupin Hotel Taikouli Branch Chunxi Road Chengdu',
+          mapUrl: '',
+          priceMin: 960,
+          priceMax: 980,
+          priceNote: 'Superior Room : 960฿ | Executive Smart Room (Double Bed) : 980฿',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/detail/?cityEnName=Chengdu&cityId=28&hotelId=99940462&checkIn=2027-01-14&checkOut=2027-01-18&adult=2&children=0&crn=1&ages=&curr=THB&barcurr=THB&hotelType=normal&display=exavg&locale=en-TH',
+          photos: ['assets/images/image2.jpg'],
+          mapImage: 'assets/images/image12.jpg',
+          tags: ['เมืองเฉิงตู'],
+          starred: false
+        },
+        {
+          id: 'h2',
+          order: 2,
+          name: 'The Hidden House(Chengdu Taikoo Li & Hejiangting)',
+          location: 'ริมแม่น้ำหนาน/ฝู ย่าน Hejiangting ใกล้สถานี Dongmen Bridge (Exit A)',
+          mapQuery: 'The Hidden House Chengdu Taikoo Li Hejiangting',
+          mapUrl: '',
+          priceMin: 1453,
+          priceMax: 1453,
+          priceNote: '1,453 ฿/คืน (ย่าน Taikoo Li & Hejiangting)',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/chengdu-hotel-detail-15847695/yinqitang-hotel-chengdu-taikoo-li/?checkIn=2027-01-14&checkOut=2027-01-18&crn=1&adult=2&children=0&detailFilters=29%7C1%7E29%7E1%7C2',
+          photos: ['assets/images/image15.jpg'],
+          mapImage: 'assets/images/image5.jpg',
+          tags: ['เมืองเฉิงตู'],
+          starred: false
+        },
+        {
+          id: 'h3',
+          order: 3,
+          name: 'Taikoo Li Boutique Hotel Apartment (Chengdu Chunxi Road Branch)',
+          location: 'ถนน Lower Dongdajie St ระหว่างสถานี Chunxi Road (Exit E2) กับ Dongmen Bridge',
+          mapQuery: 'Taikoo Li Boutique Hotel Apartment Chengdu Chunxi Road',
+          mapUrl: '',
+          priceMin: 783,
+          priceMax: 835,
+          priceNote: 'Standard King Room : 783฿ | High‑Rise View King Room : 835฿',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/chengdu-hotel-detail-6479696/taikoo-li-apartment/?locale=en-TH',
+          photos: ['assets/images/image11.jpg', 'assets/images/image9.jpg'],
+          mapImage: 'assets/images/image10.jpg',
+          tags: ['เมืองเฉิงตู', 'ราคาคุ้มค่า'],
+          starred: false
+        },
+        {
+          id: 'h4',
+          order: 4,
+          name: 'โรงแรม ไหลจู่ ซิงเฉิน (ถนนชุนซี เฉิงตู)',
+          location: 'ติดสถานีรถไฟใต้ดิน Chunxi Road ตรงข้ามตึก IFS Tower 2',
+          mapQuery: 'Nicesoe Hotel Chengdu Chunxi Road 63053711',
+          mapUrl: '',
+          priceMin: 1485,
+          priceMax: 1634,
+          priceNote: 'Exquisite Quiet Double Bed Room : 1,485 – 1,634฿',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/chengdu-hotel-detail-63053711/nicesoe-hotel/?locale=th-TH',
+          photos: ['assets/images/image8.jpg'],
+          mapImage: 'assets/images/image3.jpg',
+          tags: ['เมืองเฉิงตู'],
+          starred: false
+        },
+        {
+          id: 'h5',
+          order: 5,
+          name: 'Anlige New Chinese Apartment (Chengdu Taikoo Li Chunxi Road Branch)',
+          location: 'สถานี Chunxi Road (Exit E2) ตรงข้าม Big Panda Screen & Taikoo Li',
+          mapQuery: 'Anlige New Chinese Apartment Chengdu Taikoo Li Chunxi Road',
+          mapUrl: '',
+          priceMin: null,
+          priceMax: null,
+          priceNote: 'Update 26/09/2026 [Trip เต็ม]',
+          status: 'full',
+          bookingUrl: 'https://th.trip.com/hotels/detail/?cityEnName=Chengdu&cityId=28&hotelId=80209259&checkIn=2027-01-14&checkOut=2027-01-18&adult=2&children=0&crn=1&curr=THB&locale=en-TH',
+          photos: ['assets/images/image13.jpg'],
+          mapImage: 'assets/images/image1.jpg',
+          tags: ['เมืองเฉิงตู', 'Trip เต็ม'],
+          starred: false
+        },
+        {
+          id: 'h6',
+          order: 6,
+          name: 'โรงแรมจุนคุน สาขา ไทกูหลี่ ถนนชุนซี เฉิงตู',
+          location: 'ถนน Hongxing Rd 4th Section ใกล้สถานี Chunxi Road และ Dongsheng Plaza',
+          mapQuery: 'Yi Jia City Hotel Chengdu Chunxi Taikoo Li',
+          mapUrl: '',
+          priceMin: null,
+          priceMax: null,
+          priceNote: 'Update 26/09/2026 [Trip เต็ม]',
+          status: 'full',
+          bookingUrl: 'https://th.trip.com/hotels/chengdu-hotel-detail-1211494/yi-jia-city-hotel-chengdu-chunxi-taikoo-li/?locale=th-TH',
+          photos: ['assets/images/image7.jpg'],
+          mapImage: 'assets/images/image4.jpg',
+          tags: ['เมืองเฉิงตู', 'Trip เต็ม'],
+          starred: false
+        },
+        {
+          id: 'h7',
+          order: 7,
+          name: 'Homeinn Plus Hotel',
+          location: 'ห่างจาก IFS ประมาณ 3 Km',
+          mapQuery: 'Homeinn Plus Hotel Chengdu IFS',
+          mapUrl: '',
+          priceMin: 1214,
+          priceMax: 1214,
+          priceNote: '1,214 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/detail/?cityEnName=Chengdu&cityId=28&hotelId=123390542&checkIn=2027-01-14&checkOut=2027-01-18&adult=2&children=0&crn=1&curr=THB&locale=en-TH',
+          photos: ['assets/images/image6.jpg'],
+          mapImage: null,
+          tags: ['เมืองเฉิงตู'],
+          starred: false
+        },
+        {
+          id: 'h8',
+          order: 8,
+          name: 'Chilling Time Hotel (Chunxi Road IFS Branch Chengdu)',
+          location: 'ถนน Zongfu Rd ใกล้สถานี Chunxi Road และ Jinjiang Sichuan Opera',
+          mapQuery: 'Chilling Time Hotel Chunxi Road IFS Branch Chengdu',
+          mapUrl: '',
+          priceMin: 1029,
+          priceMax: 1300,
+          priceNote: '1,029 – 1,300 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/detail/?cityEnName=Chengdu&cityId=28&hotelId=67848050&checkIn=2027-01-14&checkOut=2027-01-18&adult=2&children=0&crn=1&curr=THB&locale=en-TH',
+          photos: ['assets/images/image20.jpg'],
+          mapImage: 'assets/images/image17.jpg',
+          tags: ['เมืองเฉิงตู'],
+          starred: false
+        },
+        {
+          id: 'h9',
+          order: 9,
+          name: 'R Royal hotel chengdu',
+          location: 'ย่านใจกลางเมืองเฉิงตู (Chengdu)',
+          mapQuery: 'R Royal hotel chengdu',
+          mapUrl: '',
+          priceMin: 1646,
+          priceMax: 2200,
+          priceNote: '1,646 – 2,200 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/chengdu-hotel-detail-105211975/r-royalss-hotel/',
+          photos: [],
+          mapImage: null,
+          tags: ['เมืองเฉิงตู'],
+          starred: false
+        },
+        {
+          id: 'h10',
+          order: 10,
+          name: 'ibis Chengdu Chunxi Road Hotel',
+          location: 'ย่าน Chunxi Road เมืองเฉิงตู',
+          mapQuery: 'ibis Chengdu Chunxi Road Hotel',
+          mapUrl: '',
+          priceMin: null,
+          priceMax: null,
+          priceNote: 'รอเช็กราคาในระบบ',
+          status: 'tbd',
+          bookingUrl: '',
+          photos: [],
+          mapImage: null,
+          tags: ['เมืองเฉิงตู', 'รอเช็กราคา'],
+          starred: false
+        },
+        {
+          id: 'h11',
+          order: 11,
+          name: 'Atour Hotel (Chengdu Chunxi Road Taikoo Li)',
+          location: 'ย่าน Chunxi Road / Taikoo Li เมืองเฉิงตู',
+          mapQuery: 'Atour Hotel Chengdu Chunxi Road Taikoo Li',
+          mapUrl: '',
+          priceMin: null,
+          priceMax: null,
+          priceNote: 'รอเช็กราคาในระบบ',
+          status: 'tbd',
+          bookingUrl: '',
+          photos: [],
+          mapImage: null,
+          tags: ['เมืองเฉิงตู', 'รอเช็กราคา'],
+          starred: false
+        },
+        {
+          id: 'h12',
+          order: 12,
+          name: 'Lavande Hotel (Chengdu Chunxi Road Pedestrian Street)',
+          location: 'ถนนคนเดิน Chunxi Road เมืองเฉิงตู',
+          mapQuery: 'Lavande Hotel Chengdu Chunxi Road Pedestrian Street',
+          mapUrl: '',
+          priceMin: null,
+          priceMax: null,
+          priceNote: 'รอเช็กราคาในระบบ',
+          status: 'tbd',
+          bookingUrl: '',
+          photos: [],
+          mapImage: null,
+          tags: ['เมืองเฉิงตู', 'รอเช็กราคา'],
+          starred: false
+        },
+        {
+          id: 'h13',
+          order: 13,
+          name: 'Chengdu Youyue High-Rise Apartment - Chunxi Road',
+          location: 'ย่าน Duyuanjie ใกล้ Tianfu Square & เดินเชื่อม Chunxi Road (Agoda 9.1)',
+          mapQuery: 'Chengdu Youyue High-Rise Apartment Chunxi Road Tianfu Square',
+          mapUrl: '',
+          priceMin: 947,
+          priceMax: 1200,
+          priceNote: 'Deluxe King Room : 947 – 1,200฿',
+          status: 'available',
+          bookingUrl: 'https://www.agoda.com/th-th/chengdu-youyue-high-rise-apartment-chunxi-road-tianfu-square-branch/hotel/chengdu-cn.html?checkIn=2027-01-14&currencyCode=THB&los=4',
+          photos: ['assets/images/image23.jpg'],
+          mapImage: 'assets/images/image22.jpg',
+          tags: ['เมืองเฉิงตู'],
+          starred: false
+        },
+        {
+          id: 'h14',
+          order: 14,
+          name: 'ANYEE XINLIANG HOTEL (CHENGDU CHUNXI ROAD TAIKOO LI)',
+          location: 'ถนน Nanxin St / Dongdajie ระหว่าง Tianfu Square กับ IFS / Taikoo Li (Agoda 10.0)',
+          mapQuery: 'ANYEE XINLIANG HOTEL Chengdu Chunxi Road Taikoo Li',
+          mapUrl: '',
+          priceMin: 777,
+          priceMax: 888,
+          priceNote: '777 – 888 ฿/คืน (รีวิว Agoda 10.0)',
+          status: 'available',
+          bookingUrl: 'https://www.agoda.com/th-th/chengdu-xinliang-hotel-chunxi-road-taikoo-li-branch-h71478467/hotel/chengdu-cn.html?checkIn=2027-01-14&currencyCode=THB&los=4',
+          photos: ['assets/images/image21.jpg'],
+          mapImage: 'assets/images/image14.jpg',
+          tags: ['เมืองเฉิงตู', 'ราคาคุ้มค่า'],
+          starred: false
+        },
+        {
+          id: 'h15',
+          order: 15,
+          name: 'Nicesoe Hotel (Chengdu Chunxi Road Taikoo Li)',
+          location: 'ตรงข้ามตึก IFS (Chunxi Road / Taikoo Li)',
+          mapQuery: 'Nicesoe Hotel Chengdu Chunxi Road Taikoo Li 7333875',
+          mapUrl: '',
+          priceMin: 568,
+          priceMax: 611,
+          priceNote: '568 – 611 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/chengdu-hotel-detail-7333875/nicesoe-hotel/',
+          photos: ['assets/images/image26.jpg'],
+          mapImage: null,
+          tags: ['เมืองเฉิงตู', 'ราคาคุ้มค่า'],
+          starred: false
+        },
+        {
+          id: 'h16',
+          order: 16,
+          name: 'City Cottage Hotel (Chunxi Road Tai Koo Li)',
+          location: 'ฝั่งใต้ Chunxi Road ใกล้จอ 3D Naked-Eye Billboard & วัดต้าฉือ',
+          mapQuery: 'City Cottage Hotel Chunxi Road Tai Koo Li Chengdu',
+          mapUrl: '',
+          priceMin: 678,
+          priceMax: 915,
+          priceNote: '678 – 915 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/detail/?cityEnName=Chengdu&cityId=28&hotelId=6111515&checkIn=2027-01-13&checkOut=2027-01-14&adult=2&children=0&crn=1&curr=THB&locale=en-TH',
+          photos: ['assets/images/image25.jpg'],
+          mapImage: 'assets/images/image19.jpg',
+          tags: ['เมืองเฉิงตู', 'ราคาคุ้มค่า'],
+          starred: false
+        },
+        {
+          id: 'h17',
+          order: 17,
+          name: 'Urban Convenience Hotel (Li County Bipenggou Scenic Area Li Xiaolu Branch)',
+          location: 'เส้นทางอุทยานปี้เผิงโกว (Bipenggou Scenic Area / Li Xiaolu) ใกล้ Moon Bay',
+          mapQuery: 'Urban Convenience Hotel Li County Bipenggou Scenic Area',
+          mapUrl: '',
+          priceMin: 1333,
+          priceMax: 1500,
+          priceNote: '1,333 – 1,500 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/li-county-hotel-detail-101936141/urban-convenience-hotel/?locale=en-TH',
+          photos: [],
+          mapImage: 'assets/images/image18.jpg',
+          tags: ['ปี้เผิงโกว'],
+          starred: false
+        },
+        {
+          id: 'h18',
+          order: 18,
+          name: 'Guishan Muyun | The Oxygen-Supplying Hote·Most Popular Among Southeast Asians',
+          location: 'ห่างจากอุทยานสี่ดรุณี 4-5 Km (Xiaojin)',
+          mapQuery: 'Guishan Muyun Oxygen-Supplying Hotel Xiaojin Four Girls Mountain',
+          mapUrl: '',
+          priceMin: 1100,
+          priceMax: 1500,
+          priceNote: '1,100 – 1,500 ฿/คืน (มีระบบออกซิเจนในห้อง)',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/xiaojin-hotel-detail-123683312/guishan-muyun-the-oxygen-supplying-hotemost-popular-among-southeast-asians/',
+          photos: ['assets/images/image24.jpg'],
+          mapImage: null,
+          tags: ['สี่ดรุณี', 'มีออกซิเจน'],
+          starred: false
+        },
+        {
+          id: 'h19',
+          order: 19,
+          name: 'Chang Ping Inn(Four Girls Mountain Scenic Area)',
+          location: 'ใกล้สี่ดรุณี (Four Girls Mountain Scenic Area)',
+          mapQuery: 'Chang Ping Inn Four Girls Mountain Scenic Area Xiaojin',
+          mapUrl: '',
+          priceMin: 760,
+          priceMax: 781,
+          priceNote: '760 – 781 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/detail/?cityEnName=Xiaojin&cityId=21609&hotelId=1807871&checkIn=2027-01-13&checkOut=2027-01-14&adult=2&children=0&crn=1&curr=THB&locale=en-TH',
+          photos: ['assets/images/image27.jpg'],
+          mapImage: null,
+          tags: ['สี่ดรุณี', 'ราคาคุ้มค่า'],
+          starred: false
+        },
+        {
+          id: 'h20',
+          order: 20,
+          name: 'Mist Island Mountain Lodge Viewing Guesthouse',
+          location: 'ย่านอุทยานสี่ดรุณี (Four Girls Mountain, Xiaojin)',
+          mapQuery: 'Mist Island Mountain Lodge Viewing Guesthouse Xiaojin',
+          mapUrl: '',
+          priceMin: 802,
+          priceMax: 802,
+          priceNote: '802 ฿/คืน',
+          status: 'available',
+          bookingUrl: 'https://th.trip.com/hotels/detail/?cityEnName=Xiaojin&cityId=21609&hotelId=127943288&checkIn=2027-01-13&checkOut=2027-01-14&adult=2&children=0&crn=1&curr=THB&locale=en-TH',
+          photos: ['assets/images/image16.jpg'],
+          mapImage: null,
+          tags: ['สี่ดรุณี', 'ราคาคุ้มค่า'],
+          starred: false
+        }
+      ];
+
+      const DEFAULT_TOURS = [
+        {
+          id: 'tour-tangjaipaijean',
+          featured: true,
+          name: 'tangjaipaijean — Private Tour Package (All-Inclusive)',
+          duration: '2 วัน 1 คืน',
+          priceText: '7,300 – 8,500 บ./คน (สำหรับกลุ่ม 4–8 คน)',
+          route: 'เฉิงตู → สันจมูกแมว → ซวงเฉียวโกว (สี่ดรุณี) → ปี้เผิงโกว → ตูเจียงเยี่ยน → แพนด้าเซลฟี่ / สะพานหนานเจียว',
+          steps: [
+            { day: 'Day 0 (เสริมรับสนามบิน)', desc: 'รถ 5 ที่นั่ง 1,200 บ. / 7 ที่นั่ง 1,700 บ. / 9 ที่นั่ง 1,900 บ.' },
+            { day: 'Day 1 (สี่ดรุณี + ที่พัก 4 เพชร)', desc: 'เฉิงตู → สันจมูกแมว → ซวงเฉียวโกว (สี่ดรุณี) → พัก รร. Qinghe Ruijin Private Soup Hot Spring 4 เพชร (หรือเทียบเท่า)' },
+            { day: 'Day 2 (ปี้เผิงโกว + ตูเจียงเยี่ยน)', desc: 'ปี้เผิงโกว (รวมรถอุทยาน) → ตูเจียงเยี่ยน → แพนด้าเซลฟี่ / สะพานหนานเจียว → ส่งกลับเฉิงตู' }
+          ],
+          tiers: [
+            { vehicle: 'รถ Tank (คนขับถ่ายภาพมุมโดรนได้)', rates: '1 คน: 22,000 บ. | 2 คน: 13,500 บ. | 3 คน: 10,800 บ. | 4 คน: 9,500 บ.' },
+            { vehicle: 'รถ 5 ที่นั่ง', rates: '1 คน: 15,500 บ. | 2 คน: 10,300 บ. | 3 คน: 8,700 บ.' },
+            { vehicle: 'รถ 7 ที่นั่ง', rates: '3 คน: 9,600 บ. | 4 คน: 8,500 บ. | 5 คน: 7,800 บ. | 6 คน: 7,400 บ.' },
+            { vehicle: 'รถ 9 ที่นั่ง', rates: '5 คน: 8,500 บ. | 6 คน: 8,000 บ. | 7 คน: 7,600 บ. | 8 คน: 7,300 บ.' }
+          ],
+          includes: [
+            'ที่พักระดับ 4 เพชร 1 คืน พร้อมอาหารเช้า (พักห้องคู่ • พักเดี่ยวเพิ่ม 1,375 บ./ท่าน)',
+            'ค่าบัตรเข้าอุทยานสี่ดรุณีและปี้เผิงโกว พร้อมตั๋วรถบัสอุทยาน',
+            'คนขับรถท้องถิ่นชำนาญทาง ช่วยพาซื้อตั๋วเข้าอุทยาน',
+            'เจ้าหน้าที่ออนไลน์แปลและประสานงานภาษาจีนในกลุ่ม WeChat ตลอด 24 ชม.',
+            'ประกันอุบัติเหตุการเดินทาง'
+          ],
+          excludes: 'ไม่รวมไกด์เดินนำเที่ยว, ค่าอาหารกลางวัน-เย็น และค่าใช้จ่ายส่วนตัว',
+          link: ''
+        }
+      ];
+
+      const DEFAULT_RENTALS = [
+        {
+          id: 'r-101ways',
+          name: '101 ways to china',
+          badge: 'อันดับ 1 คุ้มสุดเงินบาท',
+          color: '#0d9488',
+          soft: '#f0fdfa',
+          vehicle: 'รถตู้ 9 ที่นั่ง',
+          currency: 'THB',
+          dailyRate: 6500,
+          packageLabel: '19,500 บ. / 3 วัน 2 คืน (เฉลี่ย 6,500 บ./วัน)',
+          route: 'สี่ดรุณี + ปี้เผิงโกว + ตูเจียงเยี่ยน',
+          hours: 'สอบถามชั่วโมงทำงานเพิ่มเติม',
+          fuelIncluded: 'รวมแล้ว',
+          tollIncluded: 'รวมแล้ว',
+          driverIncluded: 'รวมอาหาร+ที่พักคนขับ',
+          notes: 'ราคาเงินบาทคงที่ เงื่อนไขโปร่งใส ประหยัดกว่า MNB/Beetrip 6,000 บาทในทริป 3 วัน',
+          link: ''
+        },
+        {
+          id: 'r-mala',
+          name: 'เฉิงตูเสฉวน หมาล่าติดล้อ',
+          badge: 'อันดับ 1 คุ้มค่าหยวน (12 ชม.)',
+          color: '#16a34a',
+          soft: '#f0fdf4',
+          vehicle: 'รถตู้ 9 ที่นั่ง (สูงสุด 8 คน)',
+          currency: 'CNY',
+          dailyRate: 1350,
+          packageLabel: '1,350 หยวน/วัน (ขั้นต่ำ 2 วัน = 2,700 หยวน)',
+          route: 'สี่ดรุณี + ปี้เผิงโกว',
+          hours: '12 ชม./วัน (07:00–19:00, OT 100 หยวน/ชม.)',
+          fuelIncluded: 'รวมแล้ว',
+          tollIncluded: 'ไม่ระบุ',
+          driverIncluded: 'รวมอาหาร+ที่พักคนขับ',
+          notes: 'ระบุสเปกกระเป๋าชัด 7 ใบ (29"×2, 25"×2, 20"×3) + แถมฟรี Oxygen กระป๋อง & น้ำแร่คนละ 1 ชุด',
+          link: ''
+        },
+        {
+          id: 'r-mnb',
+          name: 'MNB Global Group',
+          badge: 'เพจ FB ไทย (รวมครบ)',
+          color: '#0284c7',
+          soft: '#f0f9ff',
+          vehicle: 'รถตู้ 9 ที่นั่ง (กลุ่ม 6 คน)',
+          currency: 'THB',
+          dailyRate: 8500,
+          packageLabel: '25,500 บ. / 3 วัน 2 คืน (เฉลี่ย 8,500 บ./วัน)',
+          route: 'สี่ดรุณี + ปี้เผิงโกว',
+          hours: 'สอบถามเพิ่มเติม',
+          fuelIncluded: 'รวมแล้ว',
+          tollIncluded: 'รวมแล้ว',
+          driverIncluded: 'รวมอาหาร+ที่พักคนขับ',
+          notes: 'ราคาเท่า Beetrip แต่เงื่อนไขรวมค่าน้ำมัน ทางด่วน และที่พักคนขับครบถ้วนกว่า',
+          link: ''
+        },
+        {
+          id: 'r-yuyu',
+          name: 'อยู่ๆก็อยากไปจีน',
+          badge: 'เพิ่มรูทเขาหิมะซีหลิง + ทิป',
+          color: '#d97706',
+          soft: '#fffbeb',
+          vehicle: 'รถตู้ 9 ที่นั่ง',
+          currency: 'CNY',
+          dailyRate: 2066.67,
+          packageLabel: '6,200 หยวน / 3 วัน 2 คืน (รวมซีหลิง)',
+          route: 'สี่ดรุณี + ปี้เผิงโกว + เขาหิมะซีหลิง',
+          hours: '10 ชม./วัน (OT 100 หยวน/ชม.)',
+          fuelIncluded: 'รวมแล้ว',
+          tollIncluded: 'รวมแล้ว',
+          driverIncluded: 'รวมอาหาร+ที่พัก+ทิปคนขับ',
+          notes: 'เหมาะกับผู้ที่ต้องการเพิ่มรูทเขาหิมะซีหลิง รวมทิปคนขับและค่าทางด่วนครบ 100%',
+          link: ''
+        },
+        {
+          id: 'r-beetrip',
+          name: 'Beetrip',
+          badge: 'ข้อควรระวัง (เงื่อนไขไม่ครบ)',
+          color: '#64748b',
+          soft: '#f8fafc',
+          vehicle: 'รถตู้ 9 ที่นั่ง',
+          currency: 'THB',
+          dailyRate: 8500,
+          packageLabel: '8,500 บ./วัน (วันเดียว 10,500 บ.)',
+          route: 'สี่ดรุณี + ปี้เผิงโกว',
+          hours: 'ไม่ระบุ',
+          fuelIncluded: 'ไม่ระบุ',
+          tollIncluded: 'ไม่ระบุ',
+          driverIncluded: 'ไม่ระบุ',
+          notes: '⚠️ ราคาสูงเท่า MNB แต่ยังไม่ระบุค่าน้ำมัน ค่าทางด่วน ค่าจอดรถ และที่พักคนขับ',
+          link: ''
+        }
+      ];
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', text: 'เวลางานและค่าล่วงเวลา (OT): ยืนยันเวลาเริ่ม-สิ้นสุด (เช่น 12 ชม./วัน เกินคิด ชม.ละเท่าใด)', done: false },
+        { id: 'c2', text: 'ขนาดกระเป๋าและสัมภาระ: ยืนยันจำนวนกระเป๋า 28–29 นิ้ว ของสมาชิกทั้งหมด', done: false },
+        { id: 'c3', text: 'เงื่อนไขจุดรับ-ส่ง: ยืนยันรับ-ส่งที่โรงแรมในเมืองเฉิงตูหรือสนามบิน', done: false },
+        { id: 'c4', text: 'ค่าทางด่วนและค่าผ่านทาง: ให้ผู้ให้บริการระบุในใบเสนอราคาเป็นลายลักษณ์อักษร', done: false },
+        { id: 'c5', text: 'การเตรียมตัวด้านความสูง: พกยาแก้แพ้ที่สูง (Diamox), ออกซิเจนกระป๋อง และดื่มน้ำมากๆ', done: false }
+      ];
+
+      // ============ State Management ============
+      function cloneDefaultState() {
+        return {
+          hotels: JSON.parse(JSON.stringify(DEFAULT_HOTELS)),
+          tags: JSON.parse(JSON.stringify(DEFAULT_TAGS)),
+          tours: JSON.parse(JSON.stringify(DEFAULT_TOURS)),
+          rentals: JSON.parse(JSON.stringify(DEFAULT_RENTALS)),
+          checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
+          sim: { pax: 6, days: 3, rate: 5.0 }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = cloneDefaultState();
+          return {
+            hotels: Array.isArray(parsed.hotels) ? parsed.hotels : def.hotels,
+            tags: Array.isArray(parsed.tags) ? parsed.tags : def.tags,
+            tours: Array.isArray(parsed.tours) ? parsed.tours : def.tours,
+            rentals: Array.isArray(parsed.rentals) ? parsed.rentals : def.rentals,
+            checklist: Array.isArray(parsed.checklist) ? parsed.checklist : def.checklist,
+            sim: parsed.sim && typeof parsed.sim === 'object' ? { ...def.sim, ...parsed.sim } : def.sim
+          };
+        } catch {
+          return cloneDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let hotelSearchQuery = '';
+      let activeTagFilter = 'ALL'; // 'ALL' | 'STARRED' | 'BUDGET' | tag.id
+      let hotelSortBy = 'default';
+      let tourSearchQuery = '';
+      let rentalSearchQuery = '';
+      let pendingHotelPhotoDataUrl = '';
+      let activeQuickTagHotelId = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('พื้นที่จัดเก็บเต็ม — รูปอัปโหลดอาจมีขนาดใหญ่เกินไป ลองใช้ลิงก์รูปแทน');
+        }
+      }
+
+      // ============ Security & URL Helpers ============
+      function safeExternalUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        try {
+          const u = new URL(trimmed);
+          if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+        } catch {
+          return '';
+        }
+        return '';
+      }
+
+      function safeImageSrc(src) {
+        if (!src || typeof src !== 'string') return '';
+        const trimmed = src.trim();
+        if (trimmed.startsWith('assets/images/')) return trimmed;
+        if (trimmed.startsWith('data:image/')) return trimmed;
+        return safeExternalUrl(trimmed);
+      }
+
+      function buildGoogleMapsUrl(hotel) {
+        const custom = safeExternalUrl(hotel.mapUrl);
+        if (custom) return custom;
+        const query = (hotel.mapQuery || `${hotel.name} ${hotel.location || ''} Sichuan China`).trim();
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+      }
+
+      function getBookingSourceLabel(url) {
+        if (!url) return 'ไม่มีลิงก์';
+        if (url.includes('trip.com')) return 'Trip.com';
+        if (url.includes('agoda.com')) return 'Agoda';
+        return 'เว็บไซต์';
+      }
+
+      function getTagColor(colorId) {
+        return TAG_COLOR_PALETTE.find(c => c.id === colorId) || TAG_COLOR_PALETTE[0];
+      }
+
+      function getTagObj(tagId) {
+        return state.tags.find(t => t.id === tagId) || { id: tagId, name: tagId, colorId: 'slate' };
+      }
+
+      function createEl(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = text;
+        return el;
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const toast = document.getElementById('toast-status');
+        toast.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+      }
+
+      // ============ Accessible Tab Management ============
+      const tablist = document.getElementById('main-tablist');
+      const tabButtons = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const tabPanels = tabButtons.map(btn => document.getElementById(btn.dataset.panel));
+
+      function selectTab(selectedBtn, moveFocus = false) {
+        for (const tab of tabButtons) {
+          const isSelected = tab === selectedBtn;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.toggleAttribute('focusgroupstart', isSelected);
+          if (!('focusGroup' in HTMLElement.prototype)) {
+            tab.tabIndex = isSelected ? 0 : -1;
+          }
+          const panel = document.getElementById(tab.dataset.panel);
+          if (panel) {
+            if (isSelected) {
+              panel.hidden = false;
+            } else {
+              panel.hidden = 'until-found';
+            }
+          }
+        }
+        selectedBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (moveFocus) selectedBtn.focus();
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectTab(btn));
+        // Keyboard arrow fallback for browsers without native focusgroup
+        btn.addEventListener('keydown', (e) => {
+          if ('focusGroup' in HTMLElement.prototype) return;
+          let targetIdx = null;
+          if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabButtons.length;
+          else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (e.key === 'Home') targetIdx = 0;
+          else if (e.key === 'End') targetIdx = tabButtons.length - 1;
+          if (targetIdx !== null) {
+            e.preventDefault();
+            selectTab(tabButtons[targetIdx], true);
+          }
+        });
+      });
+
+      // Handle browser find-in-page revealing hidden="until-found" panels
+      tabPanels.forEach((panel, idx) => {
+        panel.addEventListener('beforematch', () => {
+          selectTab(tabButtons[idx]);
+        });
+      });
+
+      // Initialize roving tabindex fallback if focusgroup unsupported
+      if (!('focusGroup' in HTMLElement.prototype)) {
+        tabButtons.forEach((btn, i) => { btn.tabIndex = i === 0 ? 0 : -1; });
+      }
+
+      // ============ Dialog Light-Dismiss Fallback & ReturnValue Reset ============
+      function setupDialogs() {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+
+        for (const dialog of document.querySelectorAll('dialog')) {
+          dialog.addEventListener('close', () => {
+            dialog.returnValue = '';
+          });
+
+          if (!('closedBy' in HTMLDialogElement.prototype) && dialog.getAttribute('closedby') === 'any') {
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (e) => {
+              pressedOutside = outside(e, dialog);
+            });
+            dialog.addEventListener('pointerup', (e) => {
+              if (pressedOutside && outside(e, dialog)) {
+                dialog.close();
+              }
+            });
+          }
+        }
+
+        document.querySelectorAll('[data-close-dialog]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dlg = document.getElementById(btn.dataset.closeDialog);
+            if (dlg && dlg.open) dlg.close();
+          });
+        });
+      }
+
+      // ============ Validation & Accessible ARIA Sync ============
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.className = 'visually-hidden';
+      document.body.append(announcer);
+      let announceTimer;
+      let announcedField;
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset?.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const spokenText = (node) => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach(n => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      };
+
+      const announceError = (el) => {
+        const error = document.getElementById(el.dataset?.error);
+        if (!error) return;
+        const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+        clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announcedField = el;
+        announceTimer = setTimeout(() => { announcer.textContent = label + spokenText(error); }, 450);
+      };
+
+      const dirtyWeakMap = new WeakMap();
+      const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+      const flaggedSet = new WeakSet();
+      const announcedSet = new WeakSet();
+
+      function syncFieldAria(el, announce = false, forceInvalidState = null) {
+        if (!el.matches?.('input, select, textarea')) return;
+        let isInvalid = false;
+        if (forceInvalidState !== null) {
+          isInvalid = forceInvalidState;
+        } else if (supportsUserInvalid) {
+          isInvalid = el.matches(':user-invalid');
+        } else {
+          const st = dirtyWeakMap.get(el);
+          isInvalid = Boolean(st?.hasBlurred && !el.validity.valid);
+        }
+
+        if (forceInvalidState === true) {
+          el.classList.add('user-invalid-fallback');
+        } else if (el.classList.contains('user-invalid-fallback')) {
+          isInvalid = !el.validity.valid;
+          el.classList.toggle('user-invalid-fallback', isInvalid);
+        } else if (!supportsUserInvalid && dirtyWeakMap.get(el)?.hasBlurred) {
+          el.classList.toggle('user-invalid-fallback', isInvalid);
+        }
+
+        if (isInvalid) {
+          if (announce && !announcedSet.has(el)) {
+            announceError(el);
+            announcedSet.add(el);
+          }
+          el.setAttribute('aria-invalid', 'true');
+          linkError(el, true);
+          flaggedSet.add(el);
+        } else if (flaggedSet.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+          el.setAttribute('aria-invalid', 'false');
+          el.classList.remove('user-invalid-fallback');
+          linkError(el, false);
+          flaggedSet.delete(el);
+          announcedSet.delete(el);
+          if (announcedField === el) {
+            clearTimeout(announceTimer);
+            announcer.textContent = '';
+          }
+        }
+      }
+
+      function resetFormValidation(form) {
+        form.reset();
+        for (const el of form.elements) {
+          if (!el.matches?.('input, select, textarea')) continue;
+          el.setCustomValidity('');
+          el.classList.remove('user-invalid-fallback');
+          dirtyWeakMap.delete(el);
+          flaggedSet.delete(el);
+          announcedSet.delete(el);
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+        }
+      }
+
+      document.querySelectorAll('form input, form select, form textarea').forEach(el => {
+        el.setAttribute('aria-invalid', 'false');
+      });
+
+      document.addEventListener('blur', (e) => {
+        const el = e.target;
+        if (!el.matches?.('form input, form select, form textarea')) return;
+        const st = dirtyWeakMap.get(el) || { hasInteracted: false, hasBlurred: false };
+        st.hasBlurred = true;
+        dirtyWeakMap.set(el, st);
+        syncFieldAria(el, true);
+      }, true);
+
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el.matches?.('form input, form select, form textarea')) return;
+        const st = dirtyWeakMap.get(el) || { hasInteracted: false, hasBlurred: false };
+        st.hasInteracted = true;
+        dirtyWeakMap.set(el, st);
+        el.setCustomValidity('');
+        if (el.hasAttribute('aria-invalid')) syncFieldAria(el, false);
+      });
+
+      document.addEventListener('invalid', (e) => {
+        const el = e.target;
+        dirtyWeakMap.set(el, { hasInteracted: true, hasBlurred: true });
+        announcedSet.add(el);
+        syncFieldAria(el, false, true);
+      }, true);
+
+      // ============ Confirmation Modal Helper ============
+      const confirmDialog = document.getElementById('confirm-dialog');
+      function askConfirmation(message, okLabel = 'ยืนยัน') {
+        return new Promise((resolve) => {
+          document.getElementById('confirm-dialog-message').textContent = message;
+          document.getElementById('confirm-dialog-ok-btn').textContent = okLabel;
+          const onClose = () => {
+            const val = confirmDialog.returnValue;
+            confirmDialog.removeEventListener('close', onClose);
+            resolve(val === 'confirm');
+          };
+          confirmDialog.addEventListener('close', onClose);
+          confirmDialog.showModal();
+        });
+      }
+
+      // ============ TAB 1: ACCOMMODATIONS RENDERING ============
+      function getHotelMidPrice(h) {
+        if (typeof h.priceMin === 'number' && typeof h.priceMax === 'number') {
+          return (h.priceMin + h.priceMax) / 2;
+        }
+        if (typeof h.priceMin === 'number') return h.priceMin;
+        if (typeof h.priceMax === 'number') return h.priceMax;
+        return null;
+      }
+
+      function renderAccommodations() {
+        document.getElementById('count-tab-accommodations').textContent = String(state.hotels.length);
+
+        // Compute KPIs
+        const pricedHotels = state.hotels.filter(h => typeof h.priceMin === 'number');
+        const allMins = pricedHotels.map(h => h.priceMin);
+        const allMaxs = pricedHotels.map(h => (typeof h.priceMax === 'number' ? h.priceMax : h.priceMin));
+        const globalMin = allMins.length ? Math.min(...allMins) : 0;
+        const globalMax = allMaxs.length ? Math.max(...allMaxs) : 2200;
+        const avgMid = pricedHotels.length
+          ? Math.round(pricedHotels.reduce((sum, h) => sum + getHotelMidPrice(h), 0) / pricedHotels.length)
+          : 0;
+        const budgetHotels = pricedHotels.filter(h => h.priceMin < 900);
+        const lowestHotel = pricedHotels.slice().sort((a, b) => a.priceMin - b.priceMin)[0];
+        const starredCount = state.hotels.filter(h => h.starred).length;
+
+        document.getElementById('kpi-total-hotels').textContent = `${state.hotels.length} แห่ง`;
+        const zoneCounts = ['เมืองเฉิงตู', 'สี่ดรุณี', 'ปี้เผิงโกว'].map(tid => {
+          const cnt = state.hotels.filter(h => h.tags.includes(tid)).length;
+          return `${tid} ${cnt}`;
+        });
+        document.getElementById('kpi-zone-breakdown').textContent = zoneCounts.join(' • ');
+
+        document.getElementById('kpi-price-range').textContent = allMins.length
+          ? `${globalMin.toLocaleString()} – ${globalMax.toLocaleString()} ฿`
+          : 'ยังไม่มีข้อมูลราคา';
+        document.getElementById('kpi-price-avg').textContent = avgMid
+          ? `ราคาเฉลี่ยกลาง ~${avgMid.toLocaleString()} ฿/คืน (มีราคา ${pricedHotels.length} แห่ง)`
+          : 'เพิ่มราคาที่พักเพื่อคำนวณค่าเฉลี่ย';
+
+        document.getElementById('kpi-budget-count').textContent = `${budgetHotels.length} แห่ง`;
+        document.getElementById('kpi-lowest-hotel').textContent = lowestHotel
+          ? `ถูกสุด: ${lowestHotel.name.split('(')[0].trim()} (${lowestHotel.priceMin.toLocaleString()} ฿)`
+          : 'ยังไม่มีรายการที่ระบุราคา';
+
+        document.getElementById('kpi-starred-count').textContent = `${starredCount} แห่ง`;
+
+        // Render Price Ladder Infographic
+        const ladderList = document.getElementById('price-ladder-list');
+        ladderList.replaceChildren();
+        const sortedForLadder = pricedHotels.slice().sort((a, b) => a.priceMin - b.priceMin);
+        const scaleMax = Math.max(globalMax, 1000);
+        const midLabelEl = document.getElementById('ladder-mid-label');
+        const maxLabelEl = document.getElementById('ladder-max-label');
+        if (midLabelEl) midLabelEl.textContent = `${Math.round(scaleMax / 2).toLocaleString()} ฿`;
+        if (maxLabelEl) maxLabelEl.textContent = `${scaleMax.toLocaleString()} ฿`;
+        for (const h of sortedForLadder) {
+          const minP = h.priceMin;
+          const maxP = typeof h.priceMax === 'number' ? Math.max(h.priceMax, minP) : minP;
+          const leftPct = Math.max(0, (minP / scaleMax) * 100);
+          const widthPct = Math.max(3, ((maxP - minP) / scaleMax) * 100);
+
+          let barColor = '#d97706';
+          if (h.tags.includes('เมืองเฉิงตู')) barColor = '#0d9488';
+          else if (h.tags.includes('สี่ดรุณี')) barColor = '#4f46e5';
+
+          const li = createEl('li', 'ladder-item');
+          li.setAttribute('tabindex', '0');
+          li.setAttribute('role', 'button');
+          li.setAttribute('aria-label', `ไปยัง ${h.name} ราคา ${minP === maxP ? minP : `${minP}-${maxP}`} บาท`);
+          const nameEl = createEl('span', 'ladder-name', h.name);
+          const trackEl = createEl('div', 'ladder-track');
+          const rangeEl = createEl('div', 'ladder-range');
+          rangeEl.style.insetInlineStart = `${leftPct.toFixed(1)}%`;
+          rangeEl.style.inlineSize = `${widthPct.toFixed(1)}%`;
+          rangeEl.style.setProperty('--bar-color', barColor);
+          trackEl.append(rangeEl);
+
+          const priceText = minP === maxP ? `${minP.toLocaleString()} ฿` : `${minP.toLocaleString()}–${maxP.toLocaleString()} ฿`;
+          const priceEl = createEl('span', 'ladder-price', priceText);
+          li.append(nameEl, trackEl, priceEl);
+
+          const jumpToHotel = () => {
+            activeTagFilter = 'ALL';
+            hotelSearchQuery = '';
+            document.getElementById('hotel-search-input').value = '';
+            renderAccommodations();
+            const card = document.getElementById(`hotel-card-${h.id}`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.style.outline = '3px solid #0d9488';
+              setTimeout(() => { card.style.outline = ''; }, 1600);
+            }
+          };
+          li.addEventListener('click', jumpToHotel);
+          li.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              jumpToHotel();
+            }
+          });
+          ladderList.append(li);
+        }
+
+        // Render Tag Filters
+        const filtersContainer = document.getElementById('hotel-tag-filters');
+        filtersContainer.replaceChildren();
+
+        const makeFilterPill = (id, label, count, colorObj = null) => {
+          const btn = createEl('button', 'filter-pill');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(activeTagFilter === id));
+          if (colorObj) {
+            btn.style.setProperty('--pill-bg', colorObj.solid);
+            btn.style.setProperty('--pill-border', colorObj.solid);
+            btn.style.setProperty('--pill-fg', '#ffffff');
+            const dot = createEl('span', 'pill-dot');
+            if (activeTagFilter !== id) dot.style.background = colorObj.solid;
+            btn.append(dot);
+          }
+          btn.append(document.createTextNode(`${label} (${count})`));
+          btn.addEventListener('click', () => {
+            activeTagFilter = id;
+            renderAccommodations();
+          });
+          return btn;
+        };
+
+        filtersContainer.append(
+          makeFilterPill('ALL', 'ทั้งหมด', state.hotels.length),
+          makeFilterPill('STARRED', '⭐ ติดดาว', starredCount, TAG_COLOR_PALETTE[2]),
+          makeFilterPill('BUDGET', 'คุ้มค่า < 900฿', budgetHotels.length, TAG_COLOR_PALETTE[3])
+        );
+
+        for (const tag of state.tags) {
+          const cnt = state.hotels.filter(h => h.tags.includes(tag.id)).length;
+          const color = getTagColor(tag.colorId);
+          filtersContainer.append(makeFilterPill(tag.id, tag.name, cnt, color));
+        }
+
+        // Filter & Sort Hotels
+        const q = hotelSearchQuery.trim().toLowerCase();
+        let filtered = state.hotels.filter(h => {
+          if (activeTagFilter === 'STARRED' && !h.starred) return false;
+          if (activeTagFilter === 'BUDGET' && !(typeof h.priceMin === 'number' && h.priceMin < 900)) return false;
+          if (!['ALL', 'STARRED', 'BUDGET'].includes(activeTagFilter) && !h.tags.includes(activeTagFilter)) return false;
+
+          if (!q) return true;
+          const tagNames = h.tags.map(tid => getTagObj(tid).name).join(' ');
+          const hay = `${h.name} ${h.location} ${h.priceNote} ${tagNames}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (hotelSortBy !== 'default') {
+          filtered.sort((a, b) => {
+            if (hotelSortBy === 'price-asc') {
+              const pa = typeof a.priceMin === 'number' ? a.priceMin : 999999;
+              const pb = typeof b.priceMin === 'number' ? b.priceMin : 999999;
+              return pa - pb;
+            }
+            if (hotelSortBy === 'price-desc') {
+              const pa = typeof a.priceMax === 'number' ? a.priceMax : (typeof a.priceMin === 'number' ? a.priceMin : -1);
+              const pb = typeof b.priceMax === 'number' ? b.priceMax : (typeof b.priceMin === 'number' ? b.priceMin : -1);
+              return pb - pa;
+            }
+            if (hotelSortBy === 'starred') {
+              if (a.starred !== b.starred) return a.starred ? -1 : 1;
+              return (a.order || 999) - (b.order || 999);
+            }
+            if (hotelSortBy === 'name-asc') {
+              return a.name.localeCompare(b.name, 'th');
+            }
+            return 0;
+          });
+        }
+
+        document.getElementById('hotel-results-count').textContent =
+          `แสดง ${filtered.length} จาก ${state.hotels.length} ที่พัก`;
+        document.getElementById('btn-clear-filters').hidden = (activeTagFilter === 'ALL' && !q);
+
+        // Render Cards Grid
+        const grid = document.getElementById('hotel-cards-grid');
+        grid.replaceChildren();
+
+        if (!filtered.length) {
+          const empty = createEl('div', 'empty-state');
+          empty.style.gridColumn = '1 / -1';
+          empty.append(
+            createEl('div', '', '🔍 ไม่พบที่พักที่ตรงกับคำค้นหาหรือ Tag ที่เลือก'),
+            createEl('p', 'section-desc', 'ลองเปลี่ยนคำค้นหา ล้างตัวกรอง หรือเพิ่มที่พักใหม่ลงในรายการ')
+          );
+          const resetFilterBtn = createEl('button', 'btn btn-secondary btn-sm', 'แสดงที่พักทั้งหมด');
+          resetFilterBtn.type = 'button';
+          resetFilterBtn.addEventListener('click', () => {
+            activeTagFilter = 'ALL';
+            hotelSearchQuery = '';
+            document.getElementById('hotel-search-input').value = '';
+            renderAccommodations();
+          });
+          empty.append(resetFilterBtn);
+          grid.append(empty);
+          return;
+        }
+
+        filtered.forEach((h, idx) => {
+          const card = buildHotelCard(h, idx, scaleMax);
+          grid.append(card);
+        });
+      }
+
+      function buildHotelCard(h, renderIdx, scaleMax) {
+        const card = createEl('article', `hotel-card${h.starred ? ' is-starred' : ''}`);
+        card.id = `hotel-card-${h.id}`;
+
+        // Media Header
+        const media = createEl('div', 'card-media');
+        const validPhotos = (h.photos || []).map(safeImageSrc).filter(Boolean);
+        let currentPhotoIdx = 0;
+
+        if (validPhotos.length) {
+          const img = createEl('img');
+          img.src = validPhotos[0];
+          img.alt = `รูปห้องพัก ${h.name}`;
+          img.width = 640;
+          img.height = 400;
+          if (renderIdx > 2) img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            img.replaceWith(buildPlaceholderMedia(h));
+          });
+          img.addEventListener('click', () => {
+            openMediaLightbox(validPhotos[currentPhotoIdx], `${h.name} — ภาพห้องพัก`, h);
+          });
+          media.append(img);
+
+          if (validPhotos.length > 1) {
+            const switchBtn = createEl('button', 'media-pill-btn', `🖼️ รูป 1/${validPhotos.length}`);
+            switchBtn.type = 'button';
+            switchBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              currentPhotoIdx = (currentPhotoIdx + 1) % validPhotos.length;
+              img.src = validPhotos[currentPhotoIdx];
+              switchBtn.textContent = `🖼️ รูป ${currentPhotoIdx + 1}/${validPhotos.length}`;
+            });
+            const bottomOv = createEl('div', 'media-bottom-overlay');
+            bottomOv.append(switchBtn);
+            if (safeImageSrc(h.mapImage)) {
+              const mapImgBtn = createEl('button', 'media-pill-btn', '🗺️ ภาพแผนที่');
+              mapImgBtn.type = 'button';
+              mapImgBtn.addEventListener('click', () => openMediaLightbox(safeImageSrc(h.mapImage), `แผนที่ตั้ง: ${h.name}`, h));
+              bottomOv.append(mapImgBtn);
+            }
+            media.append(bottomOv);
+          } else if (safeImageSrc(h.mapImage)) {
+            const bottomOv = createEl('div', 'media-bottom-overlay');
+            bottomOv.append(createEl('span'));
+            const mapImgBtn = createEl('button', 'media-pill-btn', '🗺️ ดูภาพแผนที่');
+            mapImgBtn.type = 'button';
+            mapImgBtn.addEventListener('click', () => openMediaLightbox(safeImageSrc(h.mapImage), `แผนที่ตั้ง: ${h.name}`, h));
+            bottomOv.append(mapImgBtn);
+            media.append(bottomOv);
+          }
+        } else {
+          media.append(buildPlaceholderMedia(h));
+          if (safeImageSrc(h.mapImage)) {
+            const bottomOv = createEl('div', 'media-bottom-overlay');
+            bottomOv.append(createEl('span'));
+            const mapImgBtn = createEl('button', 'media-pill-btn', '🗺️ ดูภาพแผนที่');
+            mapImgBtn.type = 'button';
+            mapImgBtn.addEventListener('click', () => openMediaLightbox(safeImageSrc(h.mapImage), `แผนที่ตั้ง: ${h.name}`, h));
+            bottomOv.append(mapImgBtn);
+            media.append(bottomOv);
+          }
+        }
+
+        // Top Overlay (Index + Status + Star)
+        const topOv = createEl('div', 'media-top-overlay');
+        const leftBadges = createEl('div', 'media-badges-left');
+        const numLabel = `#${String(h.order || renderIdx + 1).padStart(2, '0')}`;
+        leftBadges.append(createEl('span', 'index-badge', numLabel));
+
+        if (h.status === 'full') leftBadges.append(createEl('span', 'status-badge status-full', 'Trip เต็ม'));
+        else if (h.status === 'tbd') leftBadges.append(createEl('span', 'status-badge status-tbd', 'รอเช็กราคา'));
+        else if (h.isCustom) leftBadges.append(createEl('span', 'status-badge status-custom', 'เพิ่มเอง'));
+
+        const starBtn = createEl('button', 'star-btn', h.starred ? '★' : '☆');
+        starBtn.type = 'button';
+        starBtn.setAttribute('aria-pressed', String(Boolean(h.starred)));
+        starBtn.setAttribute('aria-label', h.starred ? `เอาดาวออกจาก ${h.name}` : `ติดดาวให้ ${h.name}`);
+        starBtn.addEventListener('click', () => {
+          h.starred = !h.starred;
+          saveState();
+          renderAccommodations();
+        });
+
+        topOv.append(leftBadges, starBtn);
+        media.append(topOv);
+        card.append(media);
+
+        // Body
+        const body = createEl('div', 'card-body');
+
+        const titleRow = createEl('div', 'card-title-row');
+        const h3 = createEl('h3', 'card-title', h.name);
+        const sourceChip = createEl('span', 'source-chip', getBookingSourceLabel(h.bookingUrl));
+        titleRow.append(h3, sourceChip);
+        body.append(titleRow);
+
+        // Tags Row + Inline "+ Tag" button
+        const tagsRow = createEl('div', 'card-tags');
+        for (const tid of h.tags) {
+          const tagObj = getTagObj(tid);
+          const color = getTagColor(tagObj.colorId);
+          const badge = createEl('span', 'tag-badge', tagObj.name);
+          badge.style.backgroundColor = color.bg;
+          badge.style.color = color.fg;
+          badge.style.borderColor = color.border;
+          tagsRow.append(badge);
+        }
+        const addTagInlineBtn = createEl('button', 'inline-tag-btn', '+ Tag');
+        addTagInlineBtn.type = 'button';
+        addTagInlineBtn.setAttribute('aria-label', `จัดการ Tag ของ ${h.name}`);
+        addTagInlineBtn.addEventListener('click', () => openQuickTagDialog(h.id));
+        tagsRow.append(addTagInlineBtn);
+        body.append(tagsRow);
+
+        // Location + Google Maps Direct Link
+        const locBox = createEl('div', 'location-box');
+        const locText = createEl('div', 'location-text');
+        locText.append(
+          createEl('span', '', '📍'),
+          createEl('span', '', h.location || 'ระบุตำแหน่งในเฉิงตู')
+        );
+        const gmapLink = createEl('a', 'gmap-link', '🗺️ เปิดใน Google Maps ↗');
+        gmapLink.href = buildGoogleMapsUrl(h);
+        gmapLink.target = '_blank';
+        gmapLink.rel = 'noopener noreferrer';
+        locBox.append(locText, gmapLink);
+        body.append(locBox);
+
+        // Price Infographic Box
+        const hasPrice = typeof h.priceMin === 'number';
+        const priceBox = createEl('div', `price-box${h.status === 'full' ? ' is-full' : (!hasPrice ? ' is-tbd' : '')}`);
+        const priceMain = createEl('div', 'price-main-row');
+        let priceDisplay = 'ยังไม่ระบุราคา';
+        if (hasPrice) {
+          const maxVal = typeof h.priceMax === 'number' ? h.priceMax : h.priceMin;
+          priceDisplay = h.priceMin === maxVal
+            ? `${h.priceMin.toLocaleString()} ฿`
+            : `${h.priceMin.toLocaleString()} – ${maxVal.toLocaleString()} ฿`;
+        } else if (h.status === 'full') {
+          priceDisplay = 'Trip เต็ม (รออัปเดต)';
+        }
+        priceMain.append(createEl('span', 'price-amount', priceDisplay));
+        if (hasPrice) priceMain.append(createEl('span', 'price-unit', 'ต่อคืน (THB)'));
+        priceBox.append(priceMain);
+
+        if (hasPrice) {
+          const maxVal = typeof h.priceMax === 'number' ? Math.max(h.priceMax, h.priceMin) : h.priceMin;
+          const pct = Math.min(100, Math.max(8, (maxVal / scaleMax) * 100));
+          const gauge = createEl('div', 'price-gauge');
+          const fill = createEl('div', 'price-gauge-fill');
+          fill.style.inlineSize = `${pct.toFixed(1)}%`;
+          gauge.append(fill);
+          priceBox.append(gauge);
+        }
+
+        if (h.priceNote) {
+          priceBox.append(createEl('div', 'price-note', h.priceNote));
+        }
+        body.append(priceBox);
+        card.append(body);
+
+        // Footer
+        const footer = createEl('div', 'card-footer');
+        const safeBookUrl = safeExternalUrl(h.bookingUrl);
+        if (safeBookUrl) {
+          const bookBtn = createEl('a', 'btn btn-secondary btn-sm booking-btn', `🔗 ดูบน ${getBookingSourceLabel(safeBookUrl)} ↗`);
+          bookBtn.href = safeBookUrl;
+          bookBtn.target = '_blank';
+          bookBtn.rel = 'noopener noreferrer';
+          footer.append(bookBtn);
+        } else {
+          const addPicHintBtn = createEl('button', 'btn btn-secondary btn-sm booking-btn', '+ เพิ่มรูป / ลิงก์ / ราคา');
+          addPicHintBtn.type = 'button';
+          addPicHintBtn.addEventListener('click', () => openHotelDialog(h));
+          footer.append(addPicHintBtn);
+        }
+
+        const editBtn = createEl('button', 'btn btn-secondary btn-sm', '✏️ แก้ไข');
+        editBtn.type = 'button';
+        editBtn.addEventListener('click', () => openHotelDialog(h));
+
+        const delBtn = createEl('button', 'btn btn-danger-soft btn-sm', '🗑️');
+        delBtn.type = 'button';
+        delBtn.setAttribute('aria-label', `ลบที่พัก ${h.name}`);
+        delBtn.addEventListener('click', async () => {
+          const ok = await askConfirmation(`ต้องการลบที่พัก "${h.name}" ออกจากรายการหรือไม่?`, 'ลบที่พัก');
+          if (ok) {
+            state.hotels = state.hotels.filter(item => item.id !== h.id);
+            saveState();
+            renderAccommodations();
+            showToast('ลบที่พักเรียบร้อยแล้ว');
+          }
+        });
+
+        footer.append(editBtn, delBtn);
+        card.append(footer);
+        return card;
+      }
+
+      function buildPlaceholderMedia(h) {
+        const box = createEl('div', 'media-placeholder');
+        const icon = createEl('div', '', '🏨');
+        icon.style.fontSize = '2rem';
+        const title = createEl('div', 'media-placeholder-title', h.name);
+        const btn = createEl('button', 'btn btn-secondary btn-sm', '+ แนบรูปภาพ');
+        btn.type = 'button';
+        btn.addEventListener('click', () => openHotelDialog(h));
+        box.append(icon, title, btn);
+        return box;
+      }
+
+      // ============ Hotel Add / Edit Modal ============
+      const hotelDialog = document.getElementById('hotel-dialog');
+      const hotelForm = document.getElementById('hotel-form');
+
+      function renderHotelFormTags(selectedTags) {
+        const wrap = document.getElementById('hotel-form-tags');
+        wrap.replaceChildren();
+        for (const tag of state.tags) {
+          const color = getTagColor(tag.colorId);
+          const lbl = createEl('label', 'tag-choice-label');
+          const cb = createEl('input');
+          cb.type = 'checkbox';
+          cb.name = 'hotelTags';
+          cb.value = tag.id;
+          cb.checked = selectedTags.includes(tag.id);
+          const dot = createEl('span', 'pill-dot');
+          dot.style.background = color.solid;
+          lbl.append(cb, dot, document.createTextNode(tag.name));
+          wrap.append(lbl);
+        }
+      }
+
+      function updateHotelImagePreview(src, note = 'พร้อมบันทึก') {
+        const box = document.getElementById('hotel-image-preview-box');
+        const img = document.getElementById('hotel-image-preview-img');
+        const noteEl = document.getElementById('hotel-image-preview-note');
+        const valid = safeImageSrc(src);
+        if (!valid) {
+          box.hidden = true;
+          img.removeAttribute('src');
+          return;
+        }
+        img.src = valid;
+        noteEl.textContent = note;
+        box.hidden = false;
+      }
+
+      function openHotelDialog(hotel = null) {
+        resetFormValidation(hotelForm);
+        pendingHotelPhotoDataUrl = '';
+        document.getElementById('hotel-dialog-title').textContent = hotel ? 'แก้ไขข้อมูลที่พัก' : 'เพิ่มที่พักใหม่';
+        document.getElementById('hotel-id-field').value = hotel ? hotel.id : '';
+        document.getElementById('hotel-name-input').value = hotel ? hotel.name : '';
+        document.getElementById('hotel-location-input').value = hotel ? hotel.location : '';
+        document.getElementById('hotel-map-url-input').value = hotel ? (hotel.mapUrl || '') : '';
+        document.getElementById('hotel-price-min-input').value = (hotel && typeof hotel.priceMin === 'number') ? hotel.priceMin : '';
+        document.getElementById('hotel-price-max-input').value = (hotel && typeof hotel.priceMax === 'number') ? hotel.priceMax : '';
+        document.getElementById('hotel-price-note-input').value = hotel ? (hotel.priceNote || '') : '';
+        document.getElementById('hotel-booking-url-input').value = hotel ? (hotel.bookingUrl || '') : '';
+
+        const firstPhoto = hotel?.photos?.[0] || '';
+        if (firstPhoto.startsWith('data:image/') || firstPhoto.startsWith('assets/images/')) {
+          pendingHotelPhotoDataUrl = firstPhoto;
+          document.getElementById('hotel-image-url-input').value = '';
+          updateHotelImagePreview(firstPhoto, 'รูปภาพที่แนบไว้เดิม');
+        } else {
+          document.getElementById('hotel-image-url-input').value = firstPhoto;
+          updateHotelImagePreview(firstPhoto, 'รูปภาพจากลิงก์ URL');
+        }
+
+        renderHotelFormTags(hotel ? hotel.tags : ['เมืองเฉิงตู']);
+        hotelDialog.showModal();
+      }
+
+      document.getElementById('hotel-image-url-input').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          pendingHotelPhotoDataUrl = '';
+          updateHotelImagePreview(val, 'ตัวอย่างรูปจากลิงก์');
+        } else if (!pendingHotelPhotoDataUrl) {
+          updateHotelImagePreview('');
+        }
+      });
+
+      document.getElementById('hotel-image-file-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 960;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            pendingHotelPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            document.getElementById('hotel-image-url-input').value = '';
+            updateHotelImagePreview(pendingHotelPhotoDataUrl, `อัปโหลดไฟล์ "${file.name}" เรียบร้อย`);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btn-clear-hotel-image').addEventListener('click', () => {
+        pendingHotelPhotoDataUrl = '';
+        document.getElementById('hotel-image-url-input').value = '';
+        document.getElementById('hotel-image-file-input').value = '';
+        updateHotelImagePreview('');
+      });
+
+      document.getElementById('btn-inline-add-tag').addEventListener('click', () => {
+        const input = document.getElementById('inline-new-tag-name');
+        const rawName = input.value.trim();
+        if (!rawName) return;
+        let existing = state.tags.find(t => t.name.toLowerCase() === rawName.toLowerCase() || t.id.toLowerCase() === rawName.toLowerCase());
+        if (!existing) {
+          const color = TAG_COLOR_PALETTE[state.tags.length % TAG_COLOR_PALETTE.length];
+          existing = { id: `tag-${Date.now()}`, name: rawName, colorId: color.id, system: false };
+          state.tags.push(existing);
+          saveState();
+        }
+        const checkedIds = Array.from(hotelForm.querySelectorAll('input[name="hotelTags"]:checked')).map(cb => cb.value);
+        if (!checkedIds.includes(existing.id)) checkedIds.push(existing.id);
+        renderHotelFormTags(checkedIds);
+        input.value = '';
+      });
+
+      hotelForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const minInput = document.getElementById('hotel-price-min-input');
+        const maxInput = document.getElementById('hotel-price-max-input');
+        const minVal = minInput.value.trim() !== '' ? Number(minInput.value) : null;
+        const maxVal = maxInput.value.trim() !== '' ? Number(maxInput.value) : null;
+
+        if (minVal !== null && maxVal !== null && maxVal < minVal) {
+          maxInput.setCustomValidity('ราคา Max ต้องมากกว่าหรือเท่ากับราคา Min');
+        } else {
+          maxInput.setCustomValidity('');
+        }
+
+        if (!hotelForm.checkValidity()) {
+          const firstInvalid = hotelForm.querySelector(':invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        const editId = document.getElementById('hotel-id-field').value;
+        const name = document.getElementById('hotel-name-input').value.trim();
+        const location = document.getElementById('hotel-location-input').value.trim();
+        const mapUrl = document.getElementById('hotel-map-url-input').value.trim();
+        const priceNote = document.getElementById('hotel-price-note-input').value.trim();
+        const bookingUrl = document.getElementById('hotel-booking-url-input').value.trim();
+        const imgUrl = document.getElementById('hotel-image-url-input').value.trim();
+        const selectedTags = Array.from(hotelForm.querySelectorAll('input[name="hotelTags"]:checked')).map(cb => cb.value);
+
+        const finalMin = minVal !== null ? minVal : maxVal;
+        const finalMax = maxVal !== null ? maxVal : minVal;
+
+        const chosenPhoto = pendingHotelPhotoDataUrl || imgUrl;
+
+        if (editId) {
+          const target = state.hotels.find(h => h.id === editId);
+          if (target) {
+            target.name = name;
+            target.location = location;
+            target.mapQuery = `${name} ${location}`;
+            target.mapUrl = mapUrl;
+            target.priceMin = finalMin;
+            target.priceMax = finalMax;
+            target.priceNote = priceNote;
+            target.bookingUrl = bookingUrl;
+            target.tags = selectedTags;
+            target.status = target.tags.includes('Trip เต็ม') ? 'full' : (finalMin === null ? 'tbd' : 'available');
+            if (chosenPhoto) {
+              const rest = (target.photos || []).slice(1);
+              target.photos = [chosenPhoto, ...rest.filter(p => p !== chosenPhoto)];
+            } else {
+              target.photos = [];
+            }
+          }
+          showToast('อัปเดตข้อมูลที่พักเรียบร้อย');
+        } else {
+          const maxOrder = state.hotels.reduce((m, item) => Math.max(m, item.order || 0), 0);
+          state.hotels.unshift({
+            id: `h-${Date.now()}`,
+            order: maxOrder + 1,
+            name,
+            location,
+            mapQuery: `${name} ${location}`,
+            mapUrl,
+            priceMin: finalMin,
+            priceMax: finalMax,
+            priceNote: priceNote || (finalMin !== null ? `${finalMin.toLocaleString()}${finalMax !== finalMin ? ` – ${finalMax.toLocaleString()}` : ''} ฿/คืน` : 'รอเช็กราคา'),
+            status: selectedTags.includes('Trip เต็ม') ? 'full' : (finalMin === null ? 'tbd' : 'available'),
+            bookingUrl,
+            photos: chosenPhoto ? [chosenPhoto] : [],
+            mapImage: null,
+            tags: selectedTags,
+            starred: false,
+            isCustom: true
+          });
+          showToast('เพิ่มที่พักใหม่เรียบร้อย');
+        }
+
+        saveState();
+        renderAccommodations();
+        hotelDialog.close();
+      });
+
+      // ============ Quick Tag Dialog ============
+      const quickTagDialog = document.getElementById('quick-tag-dialog');
+
+      function renderQuickTagList() {
+        const hotel = state.hotels.find(h => h.id === activeQuickTagHotelId);
+        if (!hotel) return;
+        document.getElementById('quick-tag-hotel-name').textContent = hotel.name;
+        const list = document.getElementById('quick-tag-list');
+        list.replaceChildren();
+        for (const tag of state.tags) {
+          const color = getTagColor(tag.colorId);
+          const lbl = createEl('label', 'tag-choice-label');
+          const cb = createEl('input');
+          cb.type = 'checkbox';
+          cb.checked = hotel.tags.includes(tag.id);
+          cb.addEventListener('change', () => {
+            if (cb.checked && !hotel.tags.includes(tag.id)) hotel.tags.push(tag.id);
+            else if (!cb.checked) hotel.tags = hotel.tags.filter(t => t !== tag.id);
+            hotel.status = hotel.tags.includes('Trip เต็ม')
+              ? 'full'
+              : (typeof hotel.priceMin === 'number' ? 'available' : 'tbd');
+            saveState();
+            renderAccommodations();
+          });
+          const dot = createEl('span', 'pill-dot');
+          dot.style.background = color.solid;
+          lbl.append(cb, dot, document.createTextNode(tag.name));
+          list.append(lbl);
+        }
+      }
+
+      function openQuickTagDialog(hotelId) {
+        activeQuickTagHotelId = hotelId;
+        renderQuickTagList();
+        quickTagDialog.showModal();
+      }
+
+      document.getElementById('quick-tag-create-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('quick-new-tag-input');
+        const raw = input.value.trim();
+        if (!raw) return;
+        let tagObj = state.tags.find(t => t.name.toLowerCase() === raw.toLowerCase() || t.id.toLowerCase() === raw.toLowerCase());
+        if (!tagObj) {
+          const color = TAG_COLOR_PALETTE[state.tags.length % TAG_COLOR_PALETTE.length];
+          tagObj = { id: `tag-${Date.now()}`, name: raw, colorId: color.id, system: false };
+          state.tags.push(tagObj);
+        }
+        const hotel = state.hotels.find(h => h.id === activeQuickTagHotelId);
+        if (hotel && !hotel.tags.includes(tagObj.id)) hotel.tags.push(tagObj.id);
+        input.value = '';
+        saveState();
+        renderQuickTagList();
+        renderAccommodations();
+      });
+
+      // ============ Tag Manager Dialog ============
+      const tagManagerDialog = document.getElementById('tag-manager-dialog');
+      const createTagForm = document.getElementById('create-tag-form');
+
+      function renderColorSwatches() {
+        const wrap = document.getElementById('tag-color-swatches');
+        wrap.replaceChildren();
+        TAG_COLOR_PALETTE.forEach((c, i) => {
+          const lbl = createEl('label', 'swatch-radio');
+          lbl.setAttribute('aria-label', c.label);
+          const input = createEl('input');
+          input.type = 'radio';
+          input.name = 'tagColor';
+          input.value = c.id;
+          if (i === 0) input.checked = true;
+          const dot = createEl('span', 'swatch-dot');
+          dot.style.backgroundColor = c.solid;
+          lbl.append(input, dot);
+          wrap.append(lbl);
+        });
+      }
+
+      function renderTagManageList() {
+        const list = document.getElementById('tag-manage-list');
+        list.replaceChildren();
+        for (const tag of state.tags) {
+          const color = getTagColor(tag.colorId);
+          const count = state.hotels.filter(h => h.tags.includes(tag.id)).length;
+          const li = createEl('li', 'tag-manage-item');
+          const left = createEl('div', '');
+          left.style.display = 'flex';
+          left.style.alignItems = 'center';
+          left.style.gap = '0.5rem';
+          const badge = createEl('span', 'tag-badge', tag.name);
+          badge.style.backgroundColor = color.bg;
+          badge.style.color = color.fg;
+          badge.style.borderColor = color.border;
+          const cntText = createEl('span', 'hint', `(${count} ที่พัก)`);
+          left.append(badge, cntText);
+          li.append(left);
+
+          if (!tag.system) {
+            const delBtn = createEl('button', 'btn btn-danger-soft btn-sm', 'ลบ');
+            delBtn.type = 'button';
+            delBtn.addEventListener('click', () => {
+              state.tags = state.tags.filter(t => t.id !== tag.id);
+              state.hotels.forEach(h => {
+                h.tags = h.tags.filter(tid => tid !== tag.id);
+              });
+              if (activeTagFilter === tag.id) activeTagFilter = 'ALL';
+              saveState();
+              renderTagManageList();
+              renderAccommodations();
+            });
+            li.append(delBtn);
+          } else {
+            li.append(createEl('span', 'hint', 'ค่าหลัก'));
+          }
+          list.append(li);
+        }
+      }
+
+      document.getElementById('btn-manage-tags').addEventListener('click', () => {
+        resetFormValidation(createTagForm);
+        renderColorSwatches();
+        renderTagManageList();
+        tagManagerDialog.showModal();
+      });
+
+      createTagForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('new-tag-label-input');
+        const val = nameInput.value.trim();
+        const dup = state.tags.some(t => t.name.toLowerCase() === val.toLowerCase() || t.id.toLowerCase() === val.toLowerCase());
+        if (dup) {
+          nameInput.setCustomValidity('Tag นี้มีอยู่แล้ว');
+        } else {
+          nameInput.setCustomValidity('');
+        }
+        if (!createTagForm.checkValidity()) {
+          nameInput.focus();
+          return;
+        }
+        const selectedColor = createTagForm.querySelector('input[name="tagColor"]:checked')?.value || 'jade';
+        state.tags.push({ id: `tag-${Date.now()}`, name: val, colorId: selectedColor, system: false });
+        saveState();
+        resetFormValidation(createTagForm);
+        renderColorSwatches();
+        renderTagManageList();
+        renderAccommodations();
+        showToast(`เพิ่ม Tag "${val}" แล้ว`);
+      });
+
+      // ============ Media & Map Lightbox ============
+      const mediaDialog = document.getElementById('media-dialog');
+      function openMediaLightbox(imgSrc, titleText, hotel) {
+        document.getElementById('media-dialog-title').textContent = titleText;
+        const img = document.getElementById('media-dialog-img');
+        img.src = imgSrc;
+        img.alt = titleText;
+        document.getElementById('media-dialog-caption').textContent = `${hotel.location} • ${hotel.priceNote || ''}`;
+        document.getElementById('media-dialog-gmap-link').href = buildGoogleMapsUrl(hotel);
+        mediaDialog.showModal();
+      }
+
+      // ============ TAB 2: TOURS RENDERING & CRUD ============
+      const tourDialog = document.getElementById('tour-dialog');
+      const tourForm = document.getElementById('tour-form');
+
+      function renderTours() {
+        document.getElementById('count-tab-tours').textContent = String(state.tours.length);
+        const container = document.getElementById('tours-list');
+        container.replaceChildren();
+        const q = tourSearchQuery.trim().toLowerCase();
+
+        const filtered = state.tours.filter(t => {
+          if (!q) return true;
+          const hay = `${t.name} ${t.route} ${t.duration} ${t.priceText} ${(t.includes || []).join(' ')} ${t.excludes || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!filtered.length) {
+          const empty = createEl('div', 'empty-state');
+          empty.append(createEl('div', '', '🏔️ ไม่พบข้อมูลทัวร์ที่ตรงกับคำค้นหา'));
+          container.append(empty);
+          return;
+        }
+
+        for (const tour of filtered) {
+          const card = createEl('article', 'featured-tour-card');
+          if (!tour.featured) card.style.borderColor = 'var(--jade-600)';
+
+          const top = createEl('div', 'panel-header');
+          top.style.marginBlockEnd = '0';
+          const left = createEl('div', '');
+          const badge = createEl('span', 'vendor-badge', tour.featured ? '⭐ All-In Private Tour (มีล่าม 24 ชม.)' : `🏔️ ทัวร์เพิ่มเอง • ${tour.duration || 'ทริปเฉิงตู'}`);
+          badge.style.backgroundColor = tour.featured ? '#4f46e5' : '#0f766e';
+          const h3 = createEl('h3', 'section-heading', tour.name);
+          h3.style.marginBlockStart = '0.45rem';
+          const priceLine = createEl('div', '', `${tour.duration ? `${tour.duration} • ` : ''}${tour.priceText || ''}`);
+          priceLine.style.fontWeight = '800';
+          priceLine.style.color = tour.featured ? '#4338ca' : 'var(--jade-800)';
+          priceLine.style.marginBlockStart = '0.2rem';
+          left.append(badge, h3, priceLine);
+
+          const actions = createEl('div', 'toolbar-actions');
+          const editBtn = createEl('button', 'btn btn-secondary btn-sm', '✏️ แก้ไข');
+          editBtn.type = 'button';
+          editBtn.addEventListener('click', () => openTourDialog(tour));
+          const delBtn = createEl('button', 'btn btn-danger-soft btn-sm', '🗑️ ลบ');
+          delBtn.type = 'button';
+          delBtn.addEventListener('click', async () => {
+            const ok = await askConfirmation(`ลบข้อมูลทัวร์ "${tour.name}" หรือไม่?`, 'ลบทัวร์');
+            if (ok) {
+              state.tours = state.tours.filter(t => t.id !== tour.id);
+              saveState();
+              renderTours();
+              showToast('ลบข้อมูลทัวร์แล้ว');
+            }
+          });
+          actions.append(editBtn, delBtn);
+          top.append(left, actions);
+          card.append(top);
+
+          if (tour.route) {
+            const routeBox = createEl('div', 'location-box');
+            routeBox.append(createEl('div', 'location-text', `🧭 เส้นทาง: ${tour.route}`));
+            card.append(routeBox);
+          }
+
+          if (Array.isArray(tour.steps) && tour.steps.length) {
+            const timeline = createEl('div', 'route-timeline');
+            for (const st of tour.steps) {
+              const stepCard = createEl('div', 'route-step');
+              stepCard.append(createEl('div', 'route-day', st.day), createEl('div', 'route-desc', st.desc));
+              timeline.append(stepCard);
+            }
+            card.append(timeline);
+          }
+
+          if (Array.isArray(tour.tiers) && tour.tiers.length) {
+            const tblWrap = createEl('div', 'table-wrap');
+            const tbl = createEl('table', 'data-table');
+            const thead = createEl('thead');
+            const hr = createEl('tr');
+            hr.append(createEl('th', '', 'ประเภทรถ'), createEl('th', '', 'ราคาแพ็กเกจ 2 วัน 1 คืน (บาท/ท่าน)'));
+            thead.append(hr);
+            const tbody = createEl('tbody');
+            for (const tier of tour.tiers) {
+              const tr = createEl('tr');
+              const td1 = createEl('td', '', tier.vehicle);
+              td1.style.fontWeight = '700';
+              tr.append(td1, createEl('td', '', tier.rates));
+              tbody.append(tr);
+            }
+            tbl.append(thead, tbody);
+            tblWrap.append(tbl);
+            card.append(tblWrap);
+          }
+
+          const incExc = createEl('div', 'two-col-grid');
+          if (Array.isArray(tour.includes) && tour.includes.length) {
+            const incBox = createEl('div', 'location-box');
+            incBox.style.background = '#f0fdf4';
+            incBox.style.borderColor = '#bbf7d0';
+            const ul = createEl('ul', 'vendor-list');
+            tour.includes.forEach(item => ul.append(createEl('li', '', `✓ ${item}`)));
+            incBox.append(createEl('strong', '', 'รายการที่รวม'), ul);
+            incExc.append(incBox);
+          }
+          if (tour.excludes) {
+            const excBox = createEl('div', 'location-box');
+            excBox.style.background = '#fffbeb';
+            excBox.style.borderColor = '#fde68a';
+            excBox.append(createEl('strong', '', 'ไม่รวม / หมายเหตุ'), createEl('div', 'price-note', tour.excludes));
+            const safeLink = safeExternalUrl(tour.link);
+            if (safeLink) {
+              const linkA = createEl('a', 'gmap-link', '🔗 ดูรายละเอียด / ติดต่อทัวร์ ↗');
+              linkA.href = safeLink;
+              linkA.target = '_blank';
+              linkA.rel = 'noopener noreferrer';
+              excBox.append(linkA);
+            }
+            incExc.append(excBox);
+          }
+          if (incExc.childNodes.length) card.append(incExc);
+
+          container.append(card);
+        }
+      }
+
+      function openTourDialog(tour = null) {
+        resetFormValidation(tourForm);
+        document.getElementById('tour-dialog-title').textContent = tour ? 'แก้ไขข้อมูลทัวร์' : 'เพิ่มข้อมูลทัวร์ใหม่';
+        document.getElementById('tour-id-field').value = tour ? tour.id : '';
+        document.getElementById('tour-name-input').value = tour ? tour.name : '';
+        document.getElementById('tour-duration-input').value = tour ? (tour.duration || '') : '';
+        document.getElementById('tour-price-input').value = tour ? (tour.priceText || '') : '';
+        document.getElementById('tour-route-input').value = tour ? (tour.route || '') : '';
+        document.getElementById('tour-includes-input').value = tour ? (tour.includes || []).join(', ') : '';
+        document.getElementById('tour-excludes-input').value = tour ? (tour.excludes || '') : '';
+        document.getElementById('tour-link-input').value = tour ? (tour.link || '') : '';
+        tourDialog.showModal();
+      }
+
+      tourForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!tourForm.checkValidity()) {
+          const firstInvalid = tourForm.querySelector(':invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        const id = document.getElementById('tour-id-field').value;
+        const name = document.getElementById('tour-name-input').value.trim();
+        const duration = document.getElementById('tour-duration-input').value.trim();
+        const priceText = document.getElementById('tour-price-input').value.trim();
+        const route = document.getElementById('tour-route-input').value.trim();
+        const includes = document.getElementById('tour-includes-input').value
+          .split(/[\n,]/)
+          .map(s => s.trim())
+          .filter(Boolean);
+        const excludes = document.getElementById('tour-excludes-input').value.trim();
+        const link = document.getElementById('tour-link-input').value.trim();
+
+        if (id) {
+          const target = state.tours.find(t => t.id === id);
+          if (target) {
+            Object.assign(target, { name, duration, priceText, route, includes, excludes, link });
+          }
+          showToast('อัปเดตข้อมูลทัวร์แล้ว');
+        } else {
+          state.tours.push({
+            id: `tour-${Date.now()}`,
+            featured: false,
+            name,
+            duration,
+            priceText,
+            route,
+            includes,
+            excludes,
+            link
+          });
+          showToast('เพิ่มข้อมูลทัวร์แล้ว');
+        }
+        saveState();
+        renderTours();
+        tourDialog.close();
+      });
+
+      // ============ TAB 3: CAR RENTALS RENDERING, SIMULATOR & CRUD ============
+      const rentalDialog = document.getElementById('rental-dialog');
+      const rentalForm = document.getElementById('rental-form');
+
+      function computeRentalCosts(rental, pax, days, rate) {
+        const totalNative = Math.round(rental.dailyRate * days);
+        const totalThb = rental.currency === 'CNY' ? Math.round(totalNative * rate) : totalNative;
+        const perPaxThb = Math.round(totalThb / Math.max(1, pax));
+        return { totalNative, totalThb, perPaxThb };
+      }
+
+      function renderRentals() {
+        document.getElementById('count-tab-rentals').textContent = String(state.rentals.length);
+
+        const pax = Math.max(1, parseInt(document.getElementById('sim-pax').value, 10) || state.sim.pax || 6);
+        const days = Math.max(1, parseInt(document.getElementById('sim-days').value, 10) || state.sim.days || 3);
+        const rate = Math.max(1, parseFloat(document.getElementById('sim-rate').value) || state.sim.rate || 5.0);
+        state.sim = { pax, days, rate };
+
+        const q = rentalSearchQuery.trim().toLowerCase();
+        const filtered = state.rentals.filter(r => {
+          if (!q) return true;
+          const hay = `${r.name} ${r.vehicle} ${r.route} ${r.notes} ${r.badge}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        // Simulator Bars
+        const simResults = filtered.map(r => ({ rental: r, ...computeRentalCosts(r, pax, days, rate) }))
+          .sort((a, b) => a.totalThb - b.totalThb);
+        const maxTotalThb = Math.max(1, ...simResults.map(s => s.totalThb));
+
+        const simBars = document.getElementById('sim-bars-container');
+        simBars.replaceChildren();
+        for (const item of simResults) {
+          const pct = Math.max(10, Math.round((item.totalThb / maxTotalThb) * 100));
+          const row = createEl('div', 'sim-bar-row');
+          const meta = createEl('div', 'sim-bar-meta');
+          const leftLabel = createEl('span', '', `${item.rental.name} (${item.rental.currency === 'CNY' ? `${item.totalNative.toLocaleString()} หยวน` : `${item.totalThb.toLocaleString()} บ.`})`);
+          leftLabel.style.color = item.rental.color || '#0f766e';
+          const rightLabel = createEl('span', '', `รวม ~${item.totalThb.toLocaleString()} บ. • ตกคนละ ${item.perPaxThb.toLocaleString()} บ.`);
+          meta.append(leftLabel, rightLabel);
+
+          const track = createEl('div', 'sim-bar-track');
+          const fill = createEl('div', 'sim-bar-fill');
+          fill.style.inlineSize = `${pct}%`;
+          fill.style.backgroundColor = item.rental.color || '#0d9488';
+          track.append(fill);
+
+          row.append(meta, track);
+          simBars.append(row);
+        }
+
+        // Vendor Cards
+        const grid = document.getElementById('rental-cards-grid');
+        grid.replaceChildren();
+        for (const r of filtered) {
+          const calc = computeRentalCosts(r, pax, days, rate);
+          const card = createEl('article', 'vendor-card');
+          card.style.setProperty('--vendor-border', r.color || '#0d9488');
+          card.style.setProperty('--vendor-badge-bg', r.color || '#0f766e');
+          card.style.setProperty('--vendor-soft', r.soft || '#f8fafc');
+          card.style.setProperty('--vendor-accent', r.color || '#0f766e');
+
+          const badge = createEl('span', 'vendor-badge', r.badge || 'ผู้ให้บริการรถเช่า');
+          const header = createEl('div', '');
+          const h3 = createEl('h3', 'card-title', r.name);
+          const sub = createEl('div', 'hint', `${r.vehicle || 'รถเช่าพร้อมคนขับ'} • ${r.route || ''}`);
+          header.append(h3, sub);
+
+          const priceBox = createEl('div', 'vendor-price-box');
+          const big = createEl('div', 'vendor-price-big', `~${calc.totalThb.toLocaleString()} บาท (${days} วัน)`);
+          const per = createEl('div', 'price-note', `เฉลี่ยคนละ ${calc.perPaxThb.toLocaleString()} บ. (${pax} คน) • ${r.packageLabel || ''}`);
+          priceBox.append(big, per);
+
+          const ul = createEl('ul', 'vendor-list');
+          ul.append(
+            createEl('li', '', `• น้ำมัน/จอดรถ: ${r.fuelIncluded || 'ไม่ระบุ'} | ทางด่วน: ${r.tollIncluded || 'ไม่ระบุ'}`),
+            createEl('li', '', `• คนขับ: ${r.driverIncluded || 'ไม่ระบุ'} | เวลา: ${r.hours || 'ไม่ระบุ'}`),
+            createEl('li', '', `• หมายเหตุ: ${r.notes || '-'}`)
+          );
+
+          const footer = createEl('div', 'toolbar-actions');
+          footer.style.marginBlockStart = 'auto';
+          const safeLink = safeExternalUrl(r.link);
+          if (safeLink) {
+            const linkA = createEl('a', 'btn btn-secondary btn-sm', '🔗 ลิงก์ผู้ให้บริการ ↗');
+            linkA.href = safeLink;
+            linkA.target = '_blank';
+            linkA.rel = 'noopener noreferrer';
+            footer.append(linkA);
+          }
+          const editBtn = createEl('button', 'btn btn-secondary btn-sm', '✏️ แก้ไข');
+          editBtn.type = 'button';
+          editBtn.addEventListener('click', () => openRentalDialog(r));
+          const delBtn = createEl('button', 'btn btn-danger-soft btn-sm', '🗑️ ลบ');
+          delBtn.type = 'button';
+          delBtn.addEventListener('click', async () => {
+            const ok = await askConfirmation(`ลบข้อมูลรถเช่า "${r.name}" หรือไม่?`, 'ลบรถเช่า');
+            if (ok) {
+              state.rentals = state.rentals.filter(item => item.id !== r.id);
+              saveState();
+              renderRentals();
+              showToast('ลบข้อมูลรถเช่าแล้ว');
+            }
+          });
+          footer.append(editBtn, delBtn);
+
+          card.append(badge, header, priceBox, ul, footer);
+          grid.append(card);
+        }
+
+        // Matrix Table
+        const matrixBody = document.getElementById('rental-matrix-body');
+        matrixBody.replaceChildren();
+        for (const r of filtered) {
+          const tr = createEl('tr');
+          const tdName = createEl('td', '', r.name);
+          tdName.style.fontWeight = '700';
+          tdName.style.color = r.color || 'var(--ink)';
+          tr.append(
+            tdName,
+            createEl('td', '', r.vehicle || '-'),
+            createEl('td', '', r.packageLabel || `${Math.round(r.dailyRate).toLocaleString()} ${r.currency}/วัน`),
+            createEl('td', '', r.route || '-'),
+            createEl('td', '', r.hours || '-'),
+            createEl('td', '', r.fuelIncluded || '-'),
+            createEl('td', '', r.tollIncluded || '-'),
+            createEl('td', '', r.driverIncluded || '-')
+          );
+          matrixBody.append(tr);
+        }
+
+        // Checklist
+        const checklistEl = document.getElementById('rental-checklist');
+        checklistEl.replaceChildren();
+        for (const item of state.checklist) {
+          const lbl = createEl('label', 'check-item');
+          const cb = createEl('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(item.done);
+          cb.addEventListener('change', () => {
+            item.done = cb.checked;
+            txt.style.textDecoration = cb.checked ? 'line-through' : 'none';
+            saveState();
+          });
+          const txt = createEl('span', '', item.text);
+          txt.style.fontSize = '0.84rem';
+          if (item.done) txt.style.textDecoration = 'line-through';
+          lbl.append(cb, txt);
+          checklistEl.append(lbl);
+        }
+      }
+
+      function openRentalDialog(rental = null) {
+        resetFormValidation(rentalForm);
+        document.getElementById('rental-dialog-title').textContent = rental ? 'แก้ไขข้อมูลรถเช่า' : 'เพิ่มข้อมูลรถเช่าใหม่';
+        document.getElementById('rental-id-field').value = rental ? rental.id : '';
+        document.getElementById('rental-name-input').value = rental ? rental.name : '';
+        document.getElementById('rental-vehicle-input').value = rental ? (rental.vehicle || '') : '';
+        document.getElementById('rental-currency-select').value = rental ? (rental.currency || 'THB') : 'THB';
+        document.getElementById('rental-rate-input').value = rental ? rental.dailyRate : '';
+        document.getElementById('rental-hours-input').value = rental ? (rental.hours || '') : '';
+        document.getElementById('rental-route-input').value = rental ? (rental.route || '') : '';
+        document.getElementById('rental-fuel-select').value = rental ? (rental.fuelIncluded || 'รวมแล้ว') : 'รวมแล้ว';
+        document.getElementById('rental-toll-select').value = rental ? (rental.tollIncluded || 'รวมแล้ว') : 'รวมแล้ว';
+        document.getElementById('rental-driver-select').value = rental ? (rental.driverIncluded || 'รวมอาหาร+ที่พักคนขับ') : 'รวมอาหาร+ที่พักคนขับ';
+        document.getElementById('rental-notes-input').value = rental ? (rental.notes || '') : '';
+        document.getElementById('rental-link-input').value = rental ? (rental.link || '') : '';
+        rentalDialog.showModal();
+      }
+
+      rentalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!rentalForm.checkValidity()) {
+          const firstInvalid = rentalForm.querySelector(':invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        const id = document.getElementById('rental-id-field').value;
+        const name = document.getElementById('rental-name-input').value.trim();
+        const vehicle = document.getElementById('rental-vehicle-input').value.trim() || 'รถเช่าพร้อมคนขับ';
+        const currency = document.getElementById('rental-currency-select').value;
+        const dailyRate = Number(document.getElementById('rental-rate-input').value);
+        const hours = document.getElementById('rental-hours-input').value.trim();
+        const route = document.getElementById('rental-route-input').value.trim();
+        const fuelIncluded = document.getElementById('rental-fuel-select').value;
+        const tollIncluded = document.getElementById('rental-toll-select').value;
+        const driverIncluded = document.getElementById('rental-driver-select').value;
+        const notes = document.getElementById('rental-notes-input').value.trim();
+        const link = document.getElementById('rental-link-input').value.trim();
+        const packageLabel = `${dailyRate.toLocaleString()} ${currency === 'CNY' ? 'หยวน' : 'บาท'}/วัน`;
+
+        if (id) {
+          const target = state.rentals.find(r => r.id === id);
+          if (target) {
+            Object.assign(target, {
+              name, vehicle, currency, dailyRate, packageLabel, hours, route,
+              fuelIncluded, tollIncluded, driverIncluded, notes, link
+            });
+          }
+          showToast('อัปเดตข้อมูลรถเช่าแล้ว');
+        } else {
+          state.rentals.push({
+            id: `r-${Date.now()}`,
+            name,
+            badge: 'ข้อมูลที่เพิ่มเอง',
+            color: '#0f766e',
+            soft: '#f0fdfa',
+            vehicle,
+            currency,
+            dailyRate,
+            packageLabel,
+            route,
+            hours,
+            fuelIncluded,
+            tollIncluded,
+            driverIncluded,
+            notes,
+            link
+          });
+          showToast('เพิ่มข้อมูลรถเช่าแล้ว');
+        }
+        saveState();
+        renderRentals();
+        rentalDialog.close();
+      });
+
+      // ============ Global Controls & Event Listeners ============
+      document.getElementById('hotel-search-input').addEventListener('input', (e) => {
+        hotelSearchQuery = e.target.value;
+        renderAccommodations();
+      });
+
+      document.getElementById('hotel-sort-select').addEventListener('change', (e) => {
+        hotelSortBy = e.target.value;
+        renderAccommodations();
+      });
+
+      document.getElementById('btn-add-hotel').addEventListener('click', () => openHotelDialog());
+      document.getElementById('btn-add-tour').addEventListener('click', () => openTourDialog());
+      document.getElementById('btn-add-rental').addEventListener('click', () => openRentalDialog());
+
+      document.getElementById('btn-filter-budget').addEventListener('click', () => {
+        activeTagFilter = activeTagFilter === 'BUDGET' ? 'ALL' : 'BUDGET';
+        renderAccommodations();
+      });
+
+      document.getElementById('btn-filter-starred').addEventListener('click', () => {
+        activeTagFilter = activeTagFilter === 'STARRED' ? 'ALL' : 'STARRED';
+        renderAccommodations();
+      });
+
+      document.getElementById('btn-clear-filters').addEventListener('click', () => {
+        activeTagFilter = 'ALL';
+        hotelSearchQuery = '';
+        document.getElementById('hotel-search-input').value = '';
+        renderAccommodations();
+      });
+
+      document.getElementById('tour-search-input').addEventListener('input', (e) => {
+        tourSearchQuery = e.target.value;
+        renderTours();
+      });
+
+      document.getElementById('rental-search-input').addEventListener('input', (e) => {
+        rentalSearchQuery = e.target.value;
+        renderRentals();
+      });
+
+      ['sim-pax', 'sim-days', 'sim-rate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          renderRentals();
+          saveState();
+        });
+      });
+
+      // Initial Boot
+      setupDialogs();
+      document.getElementById('sim-pax').value = String(state.sim.pax || 6);
+      document.getElementById('sim-days').value = String(state.sim.days || 3);
+      document.getElementById('sim-rate').value = String(state.sim.rate || 5.0);
+      renderAccommodations();
+      renderTours();
+      renderRentals();
+    })();
+  </script>
+</body>
+</html>

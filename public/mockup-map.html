@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Chengdu Trip Planner – Map View</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--jade:#0f766e;--jade-d:#0a3f38;--jade-l:#f0fdfa;--ink:#0f172a;--mut:#64748b;--bd:#dfe5e0;--amber:#d97706;--rose:#dc2626;--bg:#f4f6f4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Thai','Sukhumvit Set',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,var(--jade-d),var(--jade));color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header small{opacity:.75}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tabs button{border:0;background:rgba(255,255,255,.12);color:#fff;padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.tabs button.on{background:#fff;color:var(--jade-d);font-weight:600}
+.layout{flex:1;display:grid;grid-template-columns:400px 1fr;min-height:0}
+aside{background:#fff;border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0}
+.tools{padding:12px;border-bottom:1px solid var(--bd);display:grid;gap:8px}
+.tools input{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+.chip.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.list{overflow:auto;padding:10px;display:grid;gap:8px;align-content:start}
+.card{border:1.5px solid var(--bd);border-radius:14px;padding:11px 12px;cursor:pointer;transition:.15s;background:#fff}
+.card:hover{border-color:#94a3b8}
+.card.sel{border-color:var(--jade);background:var(--jade-l);box-shadow:0 6px 16px -8px rgba(15,118,110,.5)}
+.card h3{margin:0 0 3px;font-size:13.5px;line-height:1.35}
+.card p{margin:0;font-size:12px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:12px;gap:6px}
+.price{font-weight:700;color:var(--jade)}
+.dist{background:#e0e7ff;color:#3730a3;border-radius:6px;padding:1px 7px;font-weight:600}
+.st{font-size:11px;padding:1px 8px;border-radius:99px}
+.st.available{background:#dcfce7;color:#166534}.st.full{background:#fee2e2;color:#991b1b}.st.tbd{background:#f1f5f9;color:#475569}
+.mapwrap{position:relative;min-height:0}
+#map{position:absolute;inset:0}
+.float{position:absolute;z-index:500;background:#fff;border-radius:14px;box-shadow:0 10px 25px -10px rgba(15,23,42,.35)}
+.detail{left:16px;bottom:16px;width:340px;padding:14px;display:none}
+.detail.show{display:block}
+.detail h2{margin:0 0 4px;font-size:15px}
+.detail .btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--jade);color:#fff;border-color:var(--jade)}
+.ctrl{top:16px;right:16px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.ctrl .btn{border:0;text-align:left}
+.ideas{top:16px;left:16px;padding:12px 14px;width:260px;font-size:12.5px}
+.ideas h4{margin:0 0 6px;font-size:13px}
+.ideas li{margin:3px 0}.ideas ul{margin:0;padding-left:18px;color:var(--mut)}
+.ideas .tag{font-size:10px;background:var(--amber);color:#fff;border-radius:4px;padding:0 5px;margin-left:4px}
+.pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--jade);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:700;font-size:12px}
+.pin.ifs{background:var(--rose);width:42px;height:42px}
+.pin.dim{background:#94a3b8}
+.pin.sel{background:var(--amber);width:42px;height:42px;z-index:9999}
+.note{position:absolute;z-index:500;right:16px;bottom:16px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:6px 10px;font-size:11.5px;max-width:280px}
+@media(max-width:820px){.layout{grid-template-columns:1fr;grid-template-rows:45% 55%}.mapwrap{order:-1}.ideas{display:none}.detail{width:calc(100% - 32px)}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🐼 Chengdu Trip Planner</h1><small>Mockup · Map View (ตัวอย่างฟีเจอร์ใหม่)</small></div>
+  <div class="tabs"><button class="on">🏨 ที่พัก</button><button>🚐 เช่ารถ</button><button>🧮 งบ</button><button>✅ Checklist</button></div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="tools">
+      <input id="q" placeholder="ค้นหาที่พัก…">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="float ideas">
+      <h4>💡 ฟีเจอร์ที่แนะนำเพิ่ม</h4>
+      <ul>
+        <li>วงรัศมี 500 ม./1 กม. จาก IFS <span class="tag">ในมockup</span></li>
+        <li>ระยะทางจาก IFS บนการ์ดทุกใบ <span class="tag">ในมockup</span></li>
+        <li>กรองตามโซน (ในเมือง/สี่ดรุณี/ปี้เผิงโกว) <span class="tag">ในมockup</span></li>
+        <li>สีหมุดตามสถานะ/ราคา</li>
+        <li>เปรียบเทียบ 2–3 ที่พักข้างกัน</li>
+        <li>ปักจุดเที่ยว/ร้านอาหาร/สถานีรถไฟฟ้า</li>
+        <li>เส้นทางเฉิงตู → สี่ดรุณี → ปี้เผิงโกว</li>
+        <li>เปิด Google Maps นำทาง</li>
+        <li>บันทึกพิกัดจริงลง DB (lat/lng)</li>
+      </ul>
+    </div>
+    <div class="float ctrl">
+      <button class="btn" id="home">🏙️ กลับไป IFS เฉิงตู</button>
+      <button class="btn" id="ring">⭕ วงรัศมีจาก IFS: <b id="ringState">เปิด</b></button>
+      <button class="btn" id="fit">🗺️ ดูทั้งหมด</button>
+    </div>
+    <div class="float detail" id="detail"></div>
+    <div class="note">⚠️ พิกัดในม็อกอัปนี้เป็นค่าประมาณ — เวอร์ชันจริงจะเก็บ lat/lng ต่อที่พักใน DB</div>
+  </div>
+</div>
+
+<script>
+const IFS=[30.6573,104.0818];
+const H=[
+ {id:1,n:'Chupin Hotel (Taikouli, Chunxi)',z:'city',p:960,s:'available',c:[30.6578,104.0752],l:'ใกล้ Tianfu Square (East Exit)'},
+ {id:2,n:'The Hidden House (Taikoo Li & Hejiangting)',z:'city',p:1453,s:'available',c:[30.6527,104.0885],l:'ริมแม่น้ำ ใกล้ Dongmen Bridge'},
+ {id:3,n:'Taikoo Li Boutique Hotel Apartment',z:'city',p:783,s:'available',c:[30.6548,104.0845],l:'Lower Dongdajie St'},
+ {id:4,n:'ไหลจู่ ซิงเฉิน (ตรงข้าม IFS Tower 2)',z:'city',p:1485,s:'available',c:[30.6567,104.0812],l:'ติดสถานี Chunxi Road'},
+ {id:5,n:'Anlige New Chinese Apartment',z:'city',p:null,s:'full',c:[30.6553,104.0830],l:'ตรงข้าม Big Panda Screen'},
+ {id:6,n:'จุนคุน สาขา ไทกูหลี่',z:'city',p:null,s:'full',c:[30.6590,104.0860],l:'Hongxing Rd Sec.4'},
+ {id:7,n:'Homeinn Plus Hotel',z:'city',p:1214,s:'available',c:[30.6350,104.0900],l:'ห่างจาก IFS ~3 กม.'},
+ {id:8,n:'Chilling Time Hotel (IFS Branch)',z:'city',p:1029,s:'available',c:[30.6600,104.0795],l:'Zongfu Rd'},
+ {id:15,n:'Nicesoe Hotel (ตรงข้าม IFS)',z:'city',p:568,s:'available',c:[30.6561,104.0826],l:'ตรงข้ามตึก IFS'},
+ {id:16,n:'City Cottage Hotel (Chunxi)',z:'city',p:678,s:'available',c:[30.6538,104.0815],l:'ใกล้จอ 3D & วัดต้าฉือ'},
+ {id:14,n:'ANYEE XINLIANG HOTEL',z:'city',p:777,s:'available',c:[30.6575,104.0775],l:'Nanxin St / Dongdajie'},
+ {id:19,n:'Chang Ping Inn (Four Girls)',z:'four',p:760,s:'available',c:[31.1000,102.8800],l:'ใกล้อุทยานสี่ดรุณี'},
+ {id:20,n:'Mist Island Mountain Lodge',z:'four',p:802,s:'available',c:[31.0950,102.8700],l:'ย่านสี่ดรุณี'},
+ {id:17,n:'Urban Convenience Hotel (Bipenggou)',z:'bip',p:1333,s:'available',c:[31.3350,102.8000],l:'ใกล้ Moon Bay'},
+];
+const ZONES={all:'ทั้งหมด',city:'เมืองเฉิงตู',four:'สี่ดรุณี',bip:'ปี้เผิงโกว'};
+let zone='all',sel=null,ringOn=true,markers={};
+const map=L.map('map',{zoomControl:false}).setView(IFS,16);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+const icon=(cls,t)=>L.divIcon({className:'',html:`<div class="pin ${cls}"><span>${t}</span></div>`,iconSize:[34,34],iconAnchor:[17,34]});
+const ifsM=L.marker(IFS,{icon:L.divIcon({className:'',html:'<div class="pin ifs"><span>IFS</span></div>',iconSize:[42,42],iconAnchor:[21,42]}),zIndexOffset:1000}).addTo(map)
+  .bindPopup('<b>📍 IFS เฉิงตู</b><br>Chengdu IFS · จุดอ้างอิงหลัก');
+const rings=L.layerGroup([500,1000].map(r=>L.circle(IFS,{radius:r,color:'#0f766e',weight:1.5,dashArray:'5 6',fillOpacity:.04}))).addTo(map);
+const km=(a,b)=>map.distance(a,b)/1000;
+const fmt=d=>d<1?Math.round(d*1000)+' ม.':d.toFixed(d<10?1:0)+' กม.';
+H.forEach(h=>{
+  h.d=km(IFS,h.c);
+  markers[h.id]=L.marker(h.c,{icon:icon('dim',h.id)}).addTo(map).on('click',()=>select(h.id,false));
+});
+function visible(){const q=document.getElementById('q').value.toLowerCase();
+  return H.filter(h=>(zone==='all'||h.z===zone)&&h.n.toLowerCase().includes(q)).sort((a,b)=>a.d-b.d)}
+function render(){
+  const v=visible(),ids=new Set(v.map(h=>h.id));
+  document.getElementById('list').innerHTML=v.map(h=>`<div class="card ${sel===h.id?'sel':''}" data-id="${h.id}">
+    <h3>${h.n}</h3><p>${h.l}</p>
+    <div class="row"><span class="price">${h.p?'฿'+h.p.toLocaleString()+'/คืน':'รอเช็กราคา'}</span>
+    <span class="dist">📏 ${fmt(h.d)} จาก IFS</span>
+    <span class="st ${h.s}">${{available:'ว่าง',full:'เต็ม',tbd:'รอเช็ก'}[h.s]}</span></div></div>`).join('')||'<p style="color:#64748b;text-align:center">ไม่พบที่พัก</p>';
+  document.querySelectorAll('.card').forEach(e=>e.onclick=()=>select(+e.dataset.id,true));
+  H.forEach(h=>{const m=markers[h.id];ids.has(h.id)?m.addTo(map):m.remove();
+    m.setIcon(icon(sel===h.id?'sel':'dim',h.id));m.setZIndexOffset(sel===h.id?900:0)});
+}
+function select(id,fly){
+  sel=id;const h=H.find(x=>x.id===id);render();
+  if(fly)map.flyTo(h.c,h.z==='city'?17:13,{duration:.8});
+  const gm=`https://www.google.com/maps/dir/?api=1&origin=${IFS}&destination=${h.c}`;
+  const d=document.getElementById('detail');d.className='float detail show';
+  d.innerHTML=`<h2>📍 ${h.n}</h2><div style="font-size:12.5px;color:#64748b">${h.l}</div>
+   <div class="row"><span class="price">${h.p?'฿'+h.p.toLocaleString()+'/คืน':'รอเช็กราคา'}</span><span class="dist">${fmt(h.d)} จาก IFS</span></div>
+   <div class="btns"><a class="btn p" target="_blank" href="${gm}">🧭 นำทางจาก IFS</a><button class="btn" onclick="fitPair(${h.id})">↔ ดูคู่กับ IFS</button><button class="btn" onclick="resetSel()">✕ ปิด</button></div>`;
+  document.querySelector(`.card[data-id="${id}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function fitPair(id){const h=H.find(x=>x.id===id);map.flyToBounds([IFS,h.c],{padding:[90,90]})}
+function resetSel(){sel=null;document.getElementById('detail').className='float detail';render();goHome()}
+function goHome(){map.flyTo(IFS,16,{duration:.8});ifsM.openPopup()}
+document.getElementById('home').onclick=resetSel;
+document.getElementById('fit').onclick=()=>map.flyToBounds(visible().map(h=>h.c).concat([IFS]),{padding:[60,60]});
+document.getElementById('ring').onclick=()=>{ringOn=!ringOn;ringOn?rings.addTo(map):rings.remove();document.getElementById('ringState').textContent=ringOn?'เปิด':'ปิด'};
+document.getElementById('q').oninput=render;
+document.getElementById('chips').innerHTML=Object.entries(ZONES).map(([k,v])=>`<span class="chip ${k==='all'?'on':''}" data-z="${k}">${v}</span>`).join('');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{zone=c.dataset.z;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render();
+  document.getElementById('fit').click()});
+render();ifsM.openPopup();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เปรียบเทียบ Mockup Map 2 แบบ · Chengdu Trip Planner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root{--jade:#0f766e;--jade-d:#0a3f38;--jade-l:#f0fdfa;--ink:#0f172a;--mut:#64748b;--bd:#dfe5e0;--amber:#d97706;--rose:#dc2626;--bg:#f4f6f4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Thai','Sukhumvit Set',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,var(--jade-d),var(--jade));color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header small{opacity:.82;font-size:12px}
+.actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.hbtn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:12.5px}
+.hbtn:hover{background:rgba(255,255,255,.25)}
+.layout{flex:1;display:grid;grid-template-columns:300px 1fr 1fr;min-height:0}
+aside{background:#fff;border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0}
+.tools{padding:10px;border-bottom:1px solid var(--bd);display:grid;gap:6px}
+.tools input{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:9px;font:inherit;font-size:13px}
+.list{overflow:auto;padding:8px;display:grid;gap:7px;align-content:start}
+.card{border:1.5px solid var(--bd);border-radius:12px;padding:9px 10px;cursor:pointer;background:#fff;transition:.15s}
+.card:hover{border-color:#94a3b8}
+.card.sel{border-color:var(--jade);background:var(--jade-l)}
+.card h3{margin:0 0 2px;font-size:13px;line-height:1.35}
+.card p{margin:0;font-size:11.5px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11.5px}
+.price{font-weight:700;color:var(--jade)}.dist{background:#e0e7ff;color:#3730a3;border-radius:5px;padding:1px 6px;font-weight:600}
+.pane{position:relative;min-height:0;border-right:1px solid var(--bd)}
+.pane:last-child{border-right:0}
+.map{position:absolute;inset:0}
+.badge{position:absolute;top:12px;left:12px;z-index:500;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:7px 11px;box-shadow:0 6px 18px -8px rgba(15,23,42,.25);max-width:calc(100% - 24px)}
+.badge strong{display:block;font-size:13px}.badge span{font-size:11.5px;color:var(--mut)}
+.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#64748b;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);cursor:pointer}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:700;font-size:11px}
+.pin.ifs{background:var(--rose);width:38px;height:38px}
+.pin.sel{background:var(--amber);width:38px;height:38px;z-index:20}
+@media(max-width:960px){.layout{grid-template-columns:1fr;grid-template-rows:220px 1fr 1fr}aside{border-right:0;border-bottom:1px solid var(--bd)}.pane{border-right:0;border-bottom:1px solid var(--bd)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🐼 เปรียบเทียบ Map Prototype 2 แบบ · Chengdu</h1>
+    <small>คลิกที่พักทางซ้ายเพื่อดูการปักหมุดพร้อมกันทั้ง 2 แผนที่ (มุมมองซิงค์กัน)</small>
+  </div>
+  <div class="actions">
+    <button class="hbtn" id="homeBtn">🏙️ กลับไป IFS เฉิงตู</button>
+    <button class="hbtn" id="fitBtn">🗺️ ดูทั้งหมด</button>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="tools"><input id="q" placeholder="ค้นหาที่พัก…"></div>
+    <div class="list" id="list"></div>
+  </aside>
+  <div class="pane">
+    <div id="map1" class="map"></div>
+    <div class="badge">
+      <strong>แบบที่ 1: Leaflet + OpenStreetMap (OSM.de)</strong>
+      <span>รายละเอียดถนน/รถไฟฟ้าครบ มีชื่อจีน + พินอิน · ฟรี ไม่ใช้ API Key</span>
+    </div>
+  </div>
+  <div class="pane">
+    <div id="map2" class="map"></div>
+    <div class="badge">
+      <strong>แบบที่ 2: สไตล์มินิมอลแบบ CARTO Positron</strong>
+      <span>ใช้ OpenFreeMap + MapLibre (เพราะ CARTO ตัวจริงบังคับ API Key) · หมุดเด่น อ่านง่าย</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const IFS=[30.6573,104.0818];
+const H=[
+ {id:1,n:'Chupin Hotel (Taikouli, Chunxi)',p:960,c:[30.6578,104.0752],l:'ใกล้ Tianfu Square (East Exit)'},
+ {id:2,n:'The Hidden House (Hejiangting)',p:1453,c:[30.6527,104.0885],l:'ริมแม่น้ำ ใกล้ Dongmen Bridge'},
+ {id:3,n:'Taikoo Li Boutique Apartment',p:783,c:[30.6548,104.0845],l:'Lower Dongdajie St'},
+ {id:4,n:'ไหลจู่ ซิงเฉิน (ตรงข้าม IFS Tower 2)',p:1485,c:[30.6567,104.0812],l:'ติดสถานี Chunxi Road'},
+ {id:5,n:'Anlige New Chinese Apartment',p:null,c:[30.6553,104.0830],l:'ตรงข้าม Big Panda Screen'},
+ {id:7,n:'Homeinn Plus Hotel',p:1214,c:[30.6350,104.0900],l:'ห่างจาก IFS ~3 กม.'},
+ {id:8,n:'Chilling Time Hotel (IFS)',p:1029,c:[30.6600,104.0795],l:'Zongfu Rd'},
+ {id:15,n:'Nicesoe Hotel (ตรงข้าม IFS)',p:568,c:[30.6561,104.0826],l:'ตรงข้ามตึก IFS'},
+ {id:16,n:'City Cottage Hotel (Chunxi)',p:678,c:[30.6538,104.0815],l:'ใกล้จอ 3D & วัดต้าฉือ'},
+ {id:19,n:'Chang Ping Inn (สี่ดรุณี)',p:760,c:[31.1000,102.8800],l:'ใกล้อุทยานสี่ดรุณี'},
+ {id:17,n:'Urban Convenience (ปี้เผิงโกว)',p:1333,c:[31.3350,102.8000],l:'ใกล้ Moon Bay'},
+];
+
+// --- Map 1: Leaflet + OpenStreetMap (OSM.de) ---
+const m1=L.map('map1',{zoomControl:false}).setView(IFS,15);
+L.control.zoom({position:'bottomright'}).addTo(m1);
+L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(m1);
+const mkIcon=(cls,t)=>L.divIcon({className:'',html:`<div class="pin ${cls}"><span>${t}</span></div>`,iconSize:[30,30],iconAnchor:[15,30]});
+L.marker(IFS,{icon:L.divIcon({className:'',html:'<div class="pin ifs"><span>IFS</span></div>',iconSize:[38,38],iconAnchor:[19,38]}),zIndexOffset:1000})
+  .addTo(m1).bindPopup('<b>📍 IFS เฉิงตู</b><br>จุดอ้างอิงหลัก');
+[500,1000].forEach(r=>L.circle(IFS,{radius:r,color:'#0f766e',weight:1.5,dashArray:'5 6',fillOpacity:.04}).addTo(m1));
+const m1Markers={};
+H.forEach(h=>{
+  h.d=m1.distance(IFS,h.c)/1000;
+  m1Markers[h.id]=L.marker(h.c,{icon:mkIcon('',h.id)}).addTo(m1).on('click',()=>select(h.id));
+});
+
+// --- Map 2: Minimal CARTO-style (MapLibre GL + OpenFreeMap Positron) ---
+const m2=new maplibregl.Map({
+  container:'map2',
+  style:'https://tiles.openfreemap.org/styles/positron',
+  center:[IFS[1],IFS[0]],
+  zoom:14
+});
+m2.addControl(new maplibregl.NavigationControl(),'bottom-right');
+const makePinEl=(cls,txt)=>{const d=document.createElement('div');d.className=`pin ${cls}`;d.innerHTML=`<span>${txt}</span>`;return d;};
+new maplibregl.Marker({element:makePinEl('ifs','IFS'),anchor:'bottom'})
+  .setLngLat([IFS[1],IFS[0]])
+  .setPopup(new maplibregl.Popup({offset:35}).setHTML('<b>📍 IFS เฉิงตู</b><br>จุดอ้างอิงหลัก'))
+  .addTo(m2);
+const m2Markers={};
+H.forEach(h=>{
+  const el=makePinEl('',h.id);
+  el.onclick=()=>select(h.id);
+  m2Markers[h.id]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([h.c[1],h.c[0]]).addTo(m2);
+});
+
+// Sync pan/zoom between Map 1 and Map 2
+let syncing=false;
+m1.on('moveend',()=>{
+  if(syncing)return; syncing=true;
+  const c=m1.getCenter();
+  m2.jumpTo({center:[c.lng,c.lat],zoom:m1.getZoom()-1});
+  syncing=false;
+});
+m2.on('moveend',()=>{
+  if(syncing)return; syncing=true;
+  const c=m2.getCenter();
+  m1.setView([c.lat,c.lng],Math.round(m2.getZoom()+1),{animate:false});
+  syncing=false;
+});
+
+let sel=null;
+const fmt=d=>d<1?Math.round(d*1000)+' ม.':d.toFixed(d<10?1:0)+' กม.';
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const v=H.filter(h=>h.n.toLowerCase().includes(q)).sort((a,b)=>a.d-b.d);
+  document.getElementById('list').innerHTML=v.map(h=>`
+    <div class="card ${sel===h.id?'sel':''}" data-id="${h.id}">
+      <h3>${h.id}. ${h.n}</h3><p>${h.l}</p>
+      <div class="row"><span class="price">${h.p?'฿'+h.p.toLocaleString()+'/คืน':'รอเช็กราคา'}</span>
+      <span class="dist">📏 ${fmt(h.d)}</span></div>
+    </div>`).join('');
+  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>select(+el.dataset.id));
+  H.forEach(h=>{
+    const on=sel===h.id;
+    m1Markers[h.id].setIcon(mkIcon(on?'sel':'',h.id));
+    m1Markers[h.id].setZIndexOffset(on?900:0);
+    m2Markers[h.id].getElement().className=`pin ${on?'sel':''}`;
+  });
+}
+function select(id){
+  sel=id; const h=H.find(x=>x.id===id); render();
+  syncing=true;
+  m1.flyTo(h.c,16,{duration:.6});
+  m2.flyTo({center:[h.c[1],h.c[0]],zoom:15,duration:600});
+  setTimeout(()=>syncing=false,700);
+}
+document.getElementById('homeBtn').onclick=()=>{
+  sel=null; render(); syncing=true;
+  m1.flyTo(IFS,15,{duration:.6});
+  m2.flyTo({center:[IFS[1],IFS[0]],zoom:14,duration:600});
+  setTimeout(()=>syncing=false,700);
+};
+document.getElementById('fitBtn').onclick=()=>{
+  syncing=true;
+  m1.fitBounds(H.map(h=>h.c).concat([IFS]),{padding:[40,40]});
+  setTimeout(()=>{const c=m1.getCenter();m2.jumpTo({center:[c.lng,c.lat],zoom:m1.getZoom()-1});syncing=false;},400);
+};
+document.getElementById('q').oninput=render;
+render();
+</script>
+</body>
+</html>
