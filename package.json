@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@chakra-ui/react": "^3.38.0",
+    "@emotion/react": "^11.14.0",
     "@microsoft/focusgroup-polyfill": "^1.6.0",
     "@netlify/database": "^2.0.3",
     "next": "^16.0.0",

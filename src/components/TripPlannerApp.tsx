@@ -1,6 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Badge,
+  Box,
+  Button,
+  Code,
+  Container,
+  Flex,
+  Heading,
+  HStack,
+  Tabs,
+  Text,
+} from '@chakra-ui/react';
 import { AccommodationsTab } from '@/components/AccommodationsTab';
 import { RentalsTab } from '@/components/RentalsTab';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
@@ -46,14 +58,6 @@ import type {
 
 type StorageMode = 'loading' | 'database' | 'local';
 
-interface TabPanelProps {
-  id: string;
-  labelledBy: string;
-  active: boolean;
-  onActivate: () => void;
-  children: React.ReactNode;
-}
-
 function makeClientId(prefix: string): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
@@ -61,64 +65,16 @@ function makeClientId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 }
 
-function TabPanel({ id, labelledBy, active, onActivate, children }: TabPanelProps) {
-  const panelRef = useRef<HTMLElement>(null);
-  const onActivateRef = useRef(onActivate);
-
-  useEffect(() => {
-    onActivateRef.current = onActivate;
-  }, [onActivate]);
-
-  useEffect(() => {
-    const el = panelRef.current;
-    if (!el) return;
-    if (active) {
-      el.removeAttribute('hidden');
-    } else {
-      el.setAttribute('hidden', 'until-found');
-    }
-  }, [active]);
-
-  useEffect(() => {
-    const el = panelRef.current;
-    if (!el) return;
-    const handleBeforeMatch = () => {
-      onActivateRef.current();
-    };
-    el.addEventListener('beforematch', handleBeforeMatch);
-    return () => el.removeEventListener('beforematch', handleBeforeMatch);
-  }, []);
-
-  return (
-    <section
-      ref={panelRef}
-      id={id}
-      className="tab-panel"
-      role="tabpanel"
-      aria-labelledby={labelledBy}
-      hidden={!active}
-    >
-      {children}
-    </section>
-  );
-}
-
 const TAB_ITEMS: Array<{
   id: ActiveTabId;
-  tabDomId: string;
-  panelId: string;
   label: string;
 }> = [
   {
     id: 'accommodations',
-    tabDomId: 'tab-accommodations',
-    panelId: 'panel-accommodations',
     label: 'ที่พักเฉิงตู & รอบเมือง',
   },
   {
     id: 'rentals',
-    tabDomId: 'tab-rentals',
-    panelId: 'panel-rentals',
     label: 'ข้อมูลรถเช่า & คำนวณงบ',
   },
 ];
@@ -129,7 +85,6 @@ export function TripPlannerApp() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState<string>('');
   const [activeTab, setActiveTab] = useState<ActiveTabId>('accommodations');
-  const [focusGroupReady, setFocusGroupReady] = useState(false);
 
   // Modal states
   const [hotelModalState, setHotelModalState] = useState<{
@@ -170,12 +125,6 @@ export function TripPlannerApp() {
   useEffect(() => {
     storageModeRef.current = storageMode;
   }, [storageMode]);
-
-  const tablistRef = useRef<HTMLDivElement>(null);
-  const tabButtonRefs = useRef<Record<ActiveTabId, HTMLButtonElement | null>>({
-    accommodations: null,
-    rentals: null,
-  });
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -319,82 +268,6 @@ export function TripPlannerApp() {
     },
     [markSyncedNow, showToast, syncFromServer],
   );
-
-  // Focusgroup polyfill + scroll-fade IntersectionObserver fallback
-  useEffect(() => {
-    if (typeof HTMLElement !== 'undefined') {
-      if (Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- detect browser native focusGroup support after SSR mount
-        setFocusGroupReady(true);
-      } else {
-        import('@microsoft/focusgroup-polyfill')
-          .then(({ polyfill }) => {
-            polyfill(tablistRef.current ?? document.body);
-            setFocusGroupReady(true);
-          })
-          .catch(() => {
-            // Arrow-key fallback below remains active if dynamic import fails
-          });
-      }
-    }
-
-    const tablist = tablistRef.current;
-    if (!tablist || typeof CSS === 'undefined' || CSS.supports('animation-timeline', 'scroll()')) {
-      return;
-    }
-
-    const first = tablist.firstElementChild;
-    const last = tablist.lastElementChild;
-    if (!first || !last) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, intersectionRatio } of entries) {
-          tablist.classList.toggle(
-            target === first ? 'more-start' : 'more-end',
-            intersectionRatio < 1,
-          );
-        }
-      },
-      { root: tablist, threshold: 1, rootMargin: '1px' },
-    );
-
-    observer.observe(first);
-    observer.observe(last);
-    return () => observer.disconnect();
-  }, []);
-
-  const selectTab = useCallback((nextTab: ActiveTabId, moveFocus = false) => {
-    setActiveTab(nextTab);
-    const btn = tabButtonRefs.current[nextTab];
-    if (btn) {
-      try {
-        btn.scrollIntoView({
-          block: 'nearest',
-          inline: 'nearest',
-          container: 'nearest',
-        } as ScrollIntoViewOptions);
-      } catch {
-        btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
-      if (moveFocus) btn.focus();
-    }
-  }, []);
-
-  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    if (focusGroupReady) return;
-
-    let targetIdx: number | null = null;
-    if (e.key === 'ArrowRight') targetIdx = (idx + 1) % TAB_ITEMS.length;
-    else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + TAB_ITEMS.length) % TAB_ITEMS.length;
-    else if (e.key === 'Home') targetIdx = 0;
-    else if (e.key === 'End') targetIdx = TAB_ITEMS.length - 1;
-
-    if (targetIdx !== null) {
-      e.preventDefault();
-      selectTab(TAB_ITEMS[targetIdx].id, true);
-    }
-  };
 
   const askConfirmation = useCallback((message: string, okLabel = 'ยืนยัน') => {
     return new Promise<boolean>((resolve) => {
@@ -995,129 +868,212 @@ export function TripPlannerApp() {
         : 'กำลังเชื่อมต่อฐานข้อมูล...';
 
   return (
-    <>
-      <header className="site-header">
-        <div className="header-inner">
-          <div className="header-top">
-            <div>
-              <div className="eyebrow">
-                <span>Chengdu &amp; Western Sichuan Trip Infographic</span>
-              </div>
-              <h1 className="site-title">ศูนย์รวมวางแผนทริปเฉิงตู: ที่พัก และรถเช่า</h1>
-              <p className="site-subtitle">
-                สรุปข้อมูลจากเอกสาร <code>ที่พักเฉิงตู.docx</code> และตารางเปรียบเทียบบริการเดินทาง —
-                ค้นหา กรอง Tag ปักหมุด Google Maps และเพิ่มรายการใหม่ได้ทันที
-              </p>
-            </div>
-
-            <div className="header-sync-bar">
-              <span className="sync-status-pill" aria-live="polite">
-                {syncStatusLabel}
-              </span>
-              <button
-                type="button"
-                className="sync-refresh-btn"
-                disabled={isSyncing}
-                onClick={() =>
-                  void syncFromServer({ silent: false, force: true, showSpinner: true })
-                }
-              >
-                <span>{isSyncing ? 'กำลังซิงก์...' : 'ซิงก์ข้อมูลล่าสุด'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Accessible Single-Row Tablist */}
-          <div className="tabs-bar-wrap">
-            <div
-              ref={tablistRef}
-              id="main-tablist"
-              className="tablist"
-              focusgroup="tablist nomemory"
-              role="tablist"
-              aria-label="หมวดหมู่ข้อมูลทริปเฉิงตู"
+    <Box minH="100dvh" bg="#f4f6f4" color="gray.900" display="flex" flexDirection="column">
+      <Tabs.Root
+        value={activeTab}
+        onValueChange={(details) => setActiveTab(details.value as ActiveTabId)}
+        variant="plain"
+        flex="1"
+        display="flex"
+        flexDirection="column"
+      >
+        <Box
+          as="header"
+          color="white"
+          borderBottomWidth="1px"
+          borderColor="whiteAlpha.200"
+          backgroundImage="radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.28), transparent 45%), radial-gradient(circle at 10% 80%, rgba(245, 158, 11, 0.16), transparent 40%), linear-gradient(135deg, #052e2b 0%, #0a3f38 52%, #134e4a 100%)"
+        >
+          <Container maxW="1320px" pt={6} px={{ base: 4, md: 5 }} pb={0}>
+            <Flex
+              wrap="wrap"
+              align="flex-start"
+              justify="space-between"
+              gap={{ base: 4, md: 6 }}
+              pb={5}
             >
-              {TAB_ITEMS.map((tab, idx) => {
+              <Box>
+                <Badge
+                  display="inline-flex"
+                  alignItems="center"
+                  px={3}
+                  py={1}
+                  rounded="full"
+                  bg="whiteAlpha.200"
+                  color="teal.100"
+                  borderWidth="1px"
+                  borderColor="whiteAlpha.300"
+                  fontSize="xs"
+                  fontWeight="semibold"
+                  letterSpacing="wide"
+                  textTransform="none"
+                  mb={2.5}
+                >
+                  Chengdu &amp; Western Sichuan Trip Infographic
+                </Badge>
+                <Heading
+                  as="h1"
+                  size={{ base: 'xl', md: '2xl' }}
+                  fontWeight="extrabold"
+                  letterSpacing="-0.015em"
+                  lineHeight="1.25"
+                >
+                  ศูนย์รวมวางแผนทริปเฉิงตู: ที่พัก และรถเช่า
+                </Heading>
+                <Text mt={1.5} fontSize="sm" color="whiteAlpha.800" maxW="72ch">
+                  สรุปข้อมูลจากเอกสาร{' '}
+                  <Code
+                    bg="whiteAlpha.200"
+                    color="white"
+                    px={1.5}
+                    py={0.5}
+                    rounded="sm"
+                    fontSize="xs"
+                  >
+                    ที่พักเฉิงตู.docx
+                  </Code>{' '}
+                  และตารางเปรียบเทียบบริการเดินทาง — ค้นหา กรอง Tag ปักหมุด Google Maps
+                  และเพิ่มรายการใหม่ได้ทันที
+                </Text>
+              </Box>
+
+              <HStack gap={2.5} flexWrap="wrap" align="center">
+                <Badge
+                  aria-live="polite"
+                  px={3}
+                  py={1.5}
+                  rounded="full"
+                  bg="whiteAlpha.200"
+                  color="white"
+                  borderWidth="1px"
+                  borderColor="whiteAlpha.300"
+                  fontSize="xs"
+                  fontWeight="medium"
+                  textTransform="none"
+                >
+                  {syncStatusLabel}
+                </Badge>
+                <Button
+                  size="sm"
+                  rounded="full"
+                  variant="outline"
+                  color="white"
+                  borderColor="whiteAlpha.400"
+                  bg="whiteAlpha.100"
+                  _hover={{ bg: 'whiteAlpha.250', borderColor: 'whiteAlpha.600' }}
+                  disabled={isSyncing}
+                  onClick={() =>
+                    void syncFromServer({ silent: false, force: true, showSpinner: true })
+                  }
+                >
+                  {isSyncing ? 'กำลังซิงก์...' : 'ซิงก์ข้อมูลล่าสุด'}
+                </Button>
+              </HStack>
+            </Flex>
+
+            <Tabs.List
+              aria-label="หมวดหมู่ข้อมูลทริปเฉิงตู"
+              display="flex"
+              gap={2}
+              overflowX="auto"
+              borderBottom="none"
+              pb={0}
+            >
+              {TAB_ITEMS.map((tab) => {
                 const isSelected = activeTab === tab.id;
                 return (
-                  <button
+                  <Tabs.Trigger
                     key={tab.id}
-                    ref={(el) => {
-                      tabButtonRefs.current[tab.id] = el;
+                    value={tab.id}
+                    px={{ base: 4, md: 5 }}
+                    py={3}
+                    roundedTop="xl"
+                    roundedBottom="none"
+                    fontWeight="bold"
+                    fontSize="sm"
+                    whiteSpace="nowrap"
+                    bg={isSelected ? '#f4f6f4' : 'whiteAlpha.150'}
+                    color={isSelected ? 'jade.900' : 'whiteAlpha.900'}
+                    _hover={{
+                      bg: isSelected ? '#f4f6f4' : 'whiteAlpha.250',
+                      color: isSelected ? 'jade.900' : 'white',
                     }}
-                    type="button"
-                    role="tab"
-                    id={tab.tabDomId}
-                    className="tab-btn"
-                    aria-selected={isSelected}
-                    focusgroupstart={isSelected ? '' : undefined}
-                    tabIndex={focusGroupReady ? undefined : isSelected ? 0 : -1}
-                    onClick={() => selectTab(tab.id)}
-                    onFocus={() => selectTab(tab.id)}
-                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    transition="all 0.15s ease"
                   >
-                    <span>{tab.label}</span>
-                    <span className="tab-count">{tabCounts[tab.id]}</span>
-                  </button>
+                    <HStack gap={2}>
+                      <Text as="span">{tab.label}</Text>
+                      <Badge
+                        px={2}
+                        py={0.5}
+                        rounded="full"
+                        fontSize="xs"
+                        fontWeight="bold"
+                        bg={isSelected ? 'jade.100' : 'whiteAlpha.250'}
+                        color={isSelected ? 'jade.800' : 'white'}
+                      >
+                        {tabCounts[tab.id]}
+                      </Badge>
+                    </HStack>
+                  </Tabs.Trigger>
                 );
               })}
-            </div>
-          </div>
-        </div>
-      </header>
+            </Tabs.List>
+          </Container>
+        </Box>
 
-      <main className="main-shell">
-        <TabPanel
-          id="panel-accommodations"
-          labelledBy="tab-accommodations"
-          active={activeTab === 'accommodations'}
-          onActivate={() => selectTab('accommodations')}
-        >
-          <AccommodationsTab
-            hotels={state.hotels}
-            tags={state.tags}
-            onToggleStar={handleToggleStar}
-            onOpenAddHotel={() => setHotelModalState({ open: true, hotel: null })}
-            onOpenEditHotel={(hotel) => setHotelModalState({ open: true, hotel })}
-            onOpenManageTags={() => setTagManagerOpen(true)}
-            onOpenQuickTag={(hotelId) => setQuickTagHotelId(hotelId)}
-            onDeleteHotel={handleDeleteHotel}
-            onOpenLightbox={(src, title, hotel) =>
-              setLightboxData({
-                imageSrc: src,
-                title,
-                caption: `${hotel.location} • ${hotel.priceNote || ''}`,
-                googleMapsUrl: buildGoogleMapsUrl(hotel),
-              })
-            }
-          />
-        </TabPanel>
+        <Container as="main" maxW="1320px" flex="1" py={{ base: 4, md: 6 }} px={{ base: 3, md: 5 }}>
+          <Tabs.Content value="accommodations" p={0}>
+            <AccommodationsTab
+              hotels={state.hotels}
+              tags={state.tags}
+              onToggleStar={handleToggleStar}
+              onOpenAddHotel={() => setHotelModalState({ open: true, hotel: null })}
+              onOpenEditHotel={(hotel) => setHotelModalState({ open: true, hotel })}
+              onOpenManageTags={() => setTagManagerOpen(true)}
+              onOpenQuickTag={(hotelId) => setQuickTagHotelId(hotelId)}
+              onDeleteHotel={handleDeleteHotel}
+              onOpenLightbox={(src, title, hotel) =>
+                setLightboxData({
+                  imageSrc: src,
+                  title,
+                  caption: `${hotel.location} • ${hotel.priceNote || ''}`,
+                  googleMapsUrl: buildGoogleMapsUrl(hotel),
+                })
+              }
+            />
+          </Tabs.Content>
 
-        <TabPanel
-          id="panel-rentals"
-          labelledBy="tab-rentals"
-          active={activeTab === 'rentals'}
-          onActivate={() => selectTab('rentals')}
-        >
-          <RentalsTab
-            rentals={state.rentals}
-            checklist={state.checklist}
-            sim={state.sim}
-            onUpdateSim={handleUpdateSim}
-            onToggleChecklist={handleToggleChecklist}
-            onOpenAddRental={() => setRentalModalState({ open: true, rental: null })}
-            onOpenEditRental={(rental) => setRentalModalState({ open: true, rental })}
-            onDeleteRental={handleDeleteRental}
-          />
-        </TabPanel>
-      </main>
+          <Tabs.Content value="rentals" p={0}>
+            <RentalsTab
+              rentals={state.rentals}
+              checklist={state.checklist}
+              sim={state.sim}
+              onUpdateSim={handleUpdateSim}
+              onToggleChecklist={handleToggleChecklist}
+              onOpenAddRental={() => setRentalModalState({ open: true, rental: null })}
+              onOpenEditRental={(rental) => setRentalModalState({ open: true, rental })}
+              onDeleteRental={handleDeleteRental}
+            />
+          </Tabs.Content>
+        </Container>
+      </Tabs.Root>
 
-      <footer className="site-footer">
+      <Box
+        as="footer"
+        textAlign="center"
+        py={6}
+        px={4}
+        fontSize="xs"
+        color="gray.500"
+        borderTopWidth="1px"
+        borderColor="gray.200"
+        bg="white"
+      >
         Chengdu Trip Infographic Planner •{' '}
         {storageMode === 'database'
           ? 'เชื่อมต่อ Netlify Database — ข้อมูลที่พักและ Tag ซิงก์ร่วมกันทุกคน'
           : 'โหมดบันทึกในเครื่อง (localStorage)'}
-      </footer>
+      </Box>
 
       {/* Modals */}
       <HotelModal
@@ -1163,9 +1119,29 @@ export function TripPlannerApp() {
         onResolve={handleConfirmResolve}
       />
 
-      <div className="toast-status" role="status" aria-live="polite" hidden={!toastMsg}>
-        {toastMsg || ''}
-      </div>
-    </>
+      {toastMsg ? (
+        <Box
+          role="status"
+          aria-live="polite"
+          position="fixed"
+          bottom={5}
+          left="50%"
+          transform="translateX(-50%)"
+          zIndex={1400}
+          bg="jade.900"
+          color="white"
+          px={5}
+          py={2.5}
+          rounded="full"
+          shadow="lg"
+          fontSize="sm"
+          fontWeight="medium"
+          borderWidth="1px"
+          borderColor="jade.700"
+        >
+          {toastMsg}
+        </Box>
+      ) : null}
+    </Box>
   );
 }
