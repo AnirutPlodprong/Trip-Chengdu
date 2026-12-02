@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>วางแผนการเที่ยวเฉิงตู — Ant Design Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============ Ant Design v5 Design Tokens ============ */
+    :root {
+      --ant-primary: #1677ff;
+      --ant-primary-hover: #4096ff;
+      --ant-primary-active: #0958d9;
+      --ant-primary-bg: #e6f4ff;
+      --ant-primary-border: #91caff;
+
+      --ant-success: #52c41a;
+      --ant-success-bg: #f6ffed;
+      --ant-success-border: #b7eb8f;
+
+      --ant-warning: #faad14;
+      --ant-warning-bg: #fffbe6;
+      --ant-warning-border: #ffe58f;
+
+      --ant-error: #ff4d4f;
+      --ant-error-bg: #fff2f0;
+      --ant-error-border: #ffccc7;
+
+      --ant-bg-layout: #f5f5f5;
+      --ant-bg-container: #ffffff;
+      --ant-bg-elevated: #ffffff;
+      --ant-bg-subtle: #fafafa;
+
+      --ant-text: rgba(0, 0, 0, 0.88);
+      --ant-text-secondary: rgba(0, 0, 0, 0.65);
+      --ant-text-tertiary: rgba(0, 0, 0, 0.45);
+      --ant-text-quaternary: rgba(0, 0, 0, 0.25);
+
+      --ant-border: #d9d9d9;
+      --ant-border-secondary: #f0f0f0;
+
+      --ant-radius-sm: 4px;
+      --ant-radius: 6px;
+      --ant-radius-lg: 8px;
+
+      --ant-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+      --ant-shadow-modal: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      --ant-shadow-toast: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans Thai', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5714285714;
+      color: var(--ant-text);
+      background-color: var(--ant-bg-layout);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: -0.15em;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 13px;
+      height: 13px;
+    }
+
+    .icon-md {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ============ Ant Design Page Header ============ */
+    .ant-layout-header {
+      background: var(--ant-bg-container);
+      border-bottom: 1px solid var(--ant-border-secondary);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 24px 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 14px;
+    }
+
+    .header-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ant-text);
+    }
+
+    .site-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ant-text-tertiary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Ant Tabs */
+    .ant-tabs-nav {
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .ant-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0 12px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ant-text-secondary);
+      background: transparent;
+      border: none;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .ant-tab.disabled {
+      color: var(--ant-text-quaternary);
+      cursor: not-allowed;
+    }
+
+    .ant-tab.active {
+      color: var(--ant-primary);
+      font-weight: 600;
+    }
+
+    .ant-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--ant-primary);
+    }
+
+    .ant-badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--ant-bg-layout);
+      color: var(--ant-text-secondary);
+    }
+
+    .ant-tab.active .ant-badge-count {
+      background: var(--ant-primary-bg);
+      color: var(--ant-primary);
+    }
+
+    /* ============ Ant Design Buttons ============ */
+    .ant-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 4px 15px;
+      font-size: 14px;
+      font-weight: 400;
+      border-radius: var(--ant-radius);
+      border: 1px solid var(--ant-border);
+      background: var(--ant-bg-container);
+      color: var(--ant-text);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+      transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+      white-space: nowrap;
+    }
+
+    .ant-btn:hover {
+      color: var(--ant-primary-hover);
+      border-color: var(--ant-primary-hover);
+    }
+
+    .ant-btn-primary {
+      background: var(--ant-primary);
+      border-color: var(--ant-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+    }
+
+    .ant-btn-primary:hover {
+      background: var(--ant-primary-hover);
+      border-color: var(--ant-primary-hover);
+      color: #ffffff;
+    }
+
+    .ant-btn-sm {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: var(--ant-radius-sm);
+    }
+
+    .ant-btn-dashed {
+      border-style: dashed;
+      background: var(--ant-bg-container);
+      color: var(--ant-text-secondary);
+    }
+
+    .ant-btn-dashed:hover {
+      color: var(--ant-primary);
+      border-color: var(--ant-primary);
+    }
+
+    .ant-btn-text {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      color: var(--ant-text-secondary);
+      padding: 0 8px;
+    }
+
+    .ant-btn-text:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--ant-text);
+      border-color: transparent;
+    }
+
+    .ant-btn-link {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      color: var(--ant-primary);
+      padding: 0 6px;
+      text-decoration: none;
+    }
+
+    .ant-btn-link:hover {
+      color: var(--ant-primary-hover);
+      background: var(--ant-primary-bg);
+      border-color: transparent;
+    }
+
+    .ant-btn-dangerous {
+      color: var(--ant-error);
+    }
+
+    .ant-btn-dangerous:hover {
+      color: #ff7875;
+      border-color: #ff7875;
+      background: var(--ant-error-bg);
+    }
+
+    .ant-btn-text.ant-btn-dangerous:hover {
+      border-color: transparent;
+      background: var(--ant-error-bg);
+      color: var(--ant-error);
+    }
+
+    /* ============ Ant Design Tags ============ */
+    .ant-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 7px;
+      height: 22px;
+      font-size: 12px;
+      line-height: 20px;
+      border-radius: var(--ant-radius-sm);
+      border: 1px solid var(--ant-border);
+      background: var(--ant-bg-subtle);
+      color: var(--ant-text);
+      white-space: nowrap;
+    }
+
+    .ant-tag-blue {
+      color: #0958d9;
+      background: #e6f4ff;
+      border-color: #91caff;
+    }
+
+    .ant-tag-geekblue {
+      color: #1d39c4;
+      background: #f0f5ff;
+      border-color: #adc6ff;
+    }
+
+    .ant-tag-orange {
+      color: #d46b08;
+      background: #fff7e6;
+      border-color: #ffd591;
+    }
+
+    .ant-tag-cyan {
+      color: #08979c;
+      background: #e6fffb;
+      border-color: #87e8de;
+    }
+
+    .ant-tag-green {
+      color: #389e0d;
+      background: #f6ffed;
+      border-color: #b7eb8f;
+    }
+
+    .ant-tag-default {
+      color: var(--ant-text-secondary);
+      background: var(--ant-bg-subtle);
+      border-color: var(--ant-border);
+    }
+
+    /* Checkable Tag (Filters) */
+    .ant-tag-checkable {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: var(--ant-radius-sm);
+      border: 1px solid var(--ant-border-secondary);
+      background: var(--ant-bg-subtle);
+      color: var(--ant-text-secondary);
+      transition: all 0.2s;
+    }
+
+    .ant-tag-checkable:hover {
+      color: var(--ant-primary);
+      border-color: var(--ant-primary-border);
+    }
+
+    .ant-tag-checkable.checked {
+      background: var(--ant-primary);
+      border-color: var(--ant-primary);
+      color: #ffffff;
+    }
+
+    /* ============ Main Layout ============ */
+    .main-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 32px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .split-layout.overview-active {
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    @media (max-width: 1024px) {
+      .main-shell {
+        padding: 16px;
+      }
+      .header-inner {
+        padding: 12px 16px 0;
+      }
+      .split-layout,
+      .split-layout.overview-active {
+        grid-template-columns: 1fr;
+      }
+      .pool-card-wrap {
+        position: static !important;
+        max-height: none !important;
+      }
+    }
+
+    /* ============ Ant Card ============ */
+    .ant-card {
+      background: var(--ant-bg-container);
+      border: 1px solid var(--ant-border-secondary);
+      border-radius: var(--ant-radius-lg);
+      box-shadow: var(--ant-shadow-sm);
+    }
+
+    .pool-card-wrap {
+      position: sticky;
+      top: 124px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 144px);
+      overflow: hidden;
+    }
+
+    .ant-card-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--ant-border-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ant-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ant-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pool-filters {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ant-border-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--ant-bg-container);
+    }
+
+    /* Ant Input */
+    .ant-input-affix-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--ant-border);
+      border-radius: var(--ant-radius);
+      background: var(--ant-bg-container);
+      padding: 0 11px;
+      height: 32px;
+      transition: all 0.2s;
+    }
+
+    .ant-input-affix-wrapper:hover {
+      border-color: var(--ant-primary-hover);
+    }
+
+    .ant-input-affix-wrapper:focus-within {
+      border-color: var(--ant-primary);
+      box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+    }
+
+    .ant-input-prefix {
+      color: var(--ant-text-quaternary);
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ant-input-affix-wrapper input {
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      color: var(--ant-text-tertiary);
+      font-weight: 500;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pool-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--ant-border-secondary);
+      font-size: 12px;
+      color: var(--ant-text-secondary);
+    }
+
+    .ant-checkbox-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ant-checkbox-wrapper input[type="checkbox"] {
+      accent-color: var(--ant-primary);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .pool-list {
+      padding: 12px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      background: var(--ant-bg-subtle);
+    }
+
+    /* ============ Place Item Card (Pool) ============ */
+    .place-item {
+      background: var(--ant-bg-container);
+      border: 1px solid var(--ant-border-secondary);
+      border-radius: var(--ant-radius-lg);
+      padding: 12px;
+      cursor: grab;
+      transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .place-item:hover {
+      border-color: var(--ant-primary-border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .place-item:active {
+      cursor: grabbing;
+    }
+
+    .place-item.dragging {
+      opacity: 0.45;
+    }
+
+    .place-item.is-scheduled {
+      background: #fafcff;
+      border-style: dashed;
+      border-color: var(--ant-border);
+    }
+
+    .place-item-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .drag-handle {
+      color: var(--ant-text-quaternary);
+      padding-top: 3px;
+      cursor: grab;
+      display: inline-flex;
+    }
+
+    .place-item-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ant-text);
+      line-height: 1.4;
+    }
+
+    .place-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 6px;
+    }
+
+    .place-desc {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--ant-text-secondary);
+      line-height: 1.5;
+    }
+
+    .place-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--ant-border-secondary);
+    }
+
+    .place-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ============ Right Panel: Day Planner ============ */
+    .planner-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .planner-toolbar {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Ant Design Segmented Control */
+    .ant-segmented {
+      display: inline-flex;
+      padding: 2px;
+      background: rgba(0, 0, 0, 0.06);
+      border-radius: var(--ant-radius);
+    }
+
+    .ant-segmented-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border: none;
+      border-radius: var(--ant-radius-sm);
+      background: transparent;
+      color: var(--ant-text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .ant-segmented-item:hover {
+      color: var(--ant-text);
+    }
+
+    .ant-segmented-item.selected {
+      background: var(--ant-bg-container);
+      color: var(--ant-text);
+      font-weight: 600;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .trip-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ant-text-secondary);
+    }
+
+    .ant-divider-vertical {
+      width: 1px;
+      height: 12px;
+      background: var(--ant-border);
+      display: inline-block;
+    }
+
+    /* Day Selector Pills */
+    .day-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .day-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 112px;
+      padding: 8px 12px;
+      border-radius: var(--ant-radius);
+      border: 1px solid var(--ant-border-secondary);
+      background: var(--ant-bg-subtle);
+      text-align: left;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .day-tab-btn:hover {
+      border-color: var(--ant-primary-border);
+      background: var(--ant-primary-bg);
+    }
+
+    .day-tab-btn.active {
+      background: var(--ant-primary);
+      border-color: var(--ant-primary);
+      color: #ffffff;
+    }
+
+    .day-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .day-tab-count {
+      font-size: 11px;
+      padding: 0 6px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--ant-text-secondary);
+    }
+
+    .day-tab-btn.active .day-tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .day-tab-date {
+      font-size: 12px;
+      color: var(--ant-text-tertiary);
+      margin-top: 2px;
+    }
+
+    .day-tab-btn.active .day-tab-date {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ============ Active Day Header Card ============ */
+    .day-header-card {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .day-header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .day-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-title-input {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ant-text);
+      border: 1px solid transparent;
+      border-radius: var(--ant-radius);
+      padding: 4px 8px;
+      margin-left: -8px;
+      background: transparent;
+      width: 100%;
+      max-width: 560px;
+      transition: all 0.2s;
+    }
+
+    .day-title-input:hover {
+      border-color: var(--ant-border);
+      background: var(--ant-bg-subtle);
+    }
+
+    .day-title-input:focus {
+      outline: none;
+      border-color: var(--ant-primary);
+      background: var(--ant-bg-container);
+      box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+    }
+
+    /* ============ Period Cards ============ */
+    .periods-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .period-card {
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .period-card.drag-over {
+      border-color: var(--ant-primary);
+      box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.18);
+    }
+
+    .period-head {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--ant-border-secondary);
+      background: var(--ant-bg-subtle);
+      border-radius: var(--ant-radius-lg) var(--ant-radius-lg) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .period-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .period-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-morning { background: #faad14; }
+    .dot-afternoon { background: #1677ff; }
+    .dot-evening { background: #fa8c16; }
+    .dot-night { background: #531dab; }
+
+    .period-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ant-text);
+    }
+
+    .period-range {
+      font-size: 12px;
+      color: var(--ant-text-tertiary);
+    }
+
+    .period-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 76px;
+    }
+
+    .ant-empty-drop {
+      border: 1px dashed var(--ant-border);
+      border-radius: var(--ant-radius);
+      padding: 18px 16px;
+      text-align: center;
+      color: var(--ant-text-tertiary);
+      font-size: 13px;
+      background: var(--ant-bg-subtle);
+      transition: all 0.2s;
+    }
+
+    .period-card.drag-over .ant-empty-drop {
+      border-color: var(--ant-primary);
+      background: var(--ant-primary-bg);
+      color: var(--ant-primary);
+    }
+
+    /* ============ Scheduled Item Card ============ */
+    .sched-item {
+      background: var(--ant-bg-container);
+      border: 1px solid var(--ant-border-secondary);
+      border-left: 3px solid var(--ant-primary);
+      border-radius: var(--ant-radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: grab;
+      transition: all 0.2s;
+    }
+
+    .sched-item:hover {
+      border-color: var(--ant-primary-border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .sched-item.dragging {
+      opacity: 0.4;
+    }
+
+    .sched-item.border-chengdu { border-left-color: #1677ff; }
+    .sched-item.border-siguniang { border-left-color: #2f54eb; }
+    .sched-item.border-bipenggou { border-left-color: #fa8c16; }
+    .sched-item.border-xiling { border-left-color: #13c2c2; }
+    .sched-item.border-other { border-left-color: #8c8c8c; }
+
+    .sched-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .sched-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sched-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--ant-radius-sm);
+      background: var(--ant-primary-bg);
+      border: 1px solid var(--ant-primary-border);
+      color: var(--ant-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .time-badge.empty {
+      background: var(--ant-bg-subtle);
+      border-color: var(--ant-border);
+      color: var(--ant-text-tertiary);
+    }
+
+    .sched-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ant-text);
+    }
+
+    .transit-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--ant-radius-sm);
+      background: var(--ant-warning-bg);
+      border: 1px solid var(--ant-warning-border);
+      color: #ad6800;
+      font-size: 12px;
+      align-self: flex-start;
+    }
+
+    .sched-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ant-text-secondary);
+    }
+
+    .sched-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--ant-border-secondary);
+    }
+
+    .sched-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ============ Overview Grid ============ */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .ov-col {
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ov-col.drag-over {
+      border-color: var(--ant-primary);
+      box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.18);
+    }
+
+    .ov-head {
+      padding: 12px 14px;
+      background: var(--ant-bg-subtle);
+      border-bottom: 1px solid var(--ant-border-secondary);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .ov-head:hover {
+      background: var(--ant-primary-bg);
+    }
+
+    .ov-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ant-primary);
+      font-weight: 600;
+    }
+
+    .ov-head-title {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ant-text);
+      line-height: 1.4;
+    }
+
+    .ov-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 180px;
+    }
+
+    .ov-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ov-group-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ant-text-tertiary);
+    }
+
+    .ov-item {
+      background: var(--ant-bg-container);
+      border: 1px solid var(--ant-border-secondary);
+      border-left: 3px solid var(--ant-primary);
+      border-radius: var(--ant-radius-sm);
+      padding: 8px 10px;
+      cursor: grab;
+      transition: all 0.2s;
+    }
+
+    .ov-item:hover {
+      border-color: var(--ant-primary-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .ov-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ant-text);
+      line-height: 1.35;
+    }
+
+    .ov-item-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ant-text-secondary);
+    }
+
+    .ov-item-transit {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #ad6800;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    /* ============ Ant Design Modals ============ */
+    .ant-modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .ant-modal-mask.open {
+      display: flex;
+    }
+
+    .ant-modal {
+      background: var(--ant-bg-elevated);
+      border-radius: var(--ant-radius-lg);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--ant-shadow-modal);
+      animation: antModalIn 0.16s cubic-bezier(0.08, 0.82, 0.17, 1);
+    }
+
+    @keyframes antModalIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .ant-modal-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--ant-border-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ant-modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ant-text);
+    }
+
+    .ant-modal-close {
+      border: none;
+      background: transparent;
+      color: var(--ant-text-tertiary);
+      width: 28px;
+      height: 28px;
+      border-radius: var(--ant-radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ant-modal-close:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--ant-text);
+    }
+
+    .ant-modal-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ant-form-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ant-form-item label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ant-text);
+    }
+
+    .ant-input,
+    .ant-select,
+    .ant-textarea {
+      width: 100%;
+      padding: 5px 11px;
+      border: 1px solid var(--ant-border);
+      border-radius: var(--ant-radius);
+      background: var(--ant-bg-container);
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .ant-input,
+    .ant-select {
+      height: 32px;
+    }
+
+    .ant-input:hover,
+    .ant-select:hover,
+    .ant-textarea:hover {
+      border-color: var(--ant-primary-hover);
+    }
+
+    .ant-input:focus,
+    .ant-select:focus,
+    .ant-textarea:focus {
+      outline: none;
+      border-color: var(--ant-primary);
+      box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ant-modal-footer {
+      padding: 12px 24px 16px;
+      border-top: 1px solid var(--ant-border-secondary);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .quick-pick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .quick-pick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--ant-border-secondary);
+      border-radius: var(--ant-radius);
+      background: var(--ant-bg-container);
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .quick-pick-row:hover {
+      border-color: var(--ant-primary-border);
+      background: var(--ant-primary-bg);
+    }
+
+    /* ============ Ant Design Message (Top Center Toast) ============ */
+    .ant-message {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -12px);
+      background: var(--ant-bg-elevated);
+      color: var(--ant-text);
+      padding: 9px 16px;
+      border-radius: var(--ant-radius-lg);
+      box-shadow: var(--ant-shadow-toast);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 2000;
+    }
+
+    .ant-message.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .ant-message-icon {
+      color: var(--ant-success);
+      display: inline-flex;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ant Design Page Header -->
+  <header class="ant-layout-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-title-group">
+          <div class="header-title-row">
+            <h1 class="site-title">ศูนย์รวมวางแผนทริปเฉิงตู</h1>
+            <span class="ant-tag ant-tag-blue">Prototype Mockup</span>
+          </div>
+          <p class="site-subtitle">
+            จัดการคลังสถานที่เที่ยวทางซ้าย แล้วลากวาง (Drag &amp; Drop) หรือกดจัดลงแต่ละวันและช่วงเวลา เช้า / บ่าย / เย็น / ค่ำ ทางขวา
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <span class="ant-tag ant-tag-default" id="saveStatusTag">บันทึกอัตโนมัติในเบราว์เซอร์</span>
+          <button type="button" class="ant-btn" id="resetDemoBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7"/><path d="M2.5 12V8.5H6"/></svg>
+            <span>รีเซ็ตข้อมูลตัวอย่าง</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ant Design Tabs -->
+      <nav class="ant-tabs-nav" role="tablist">
+        <button type="button" class="ant-tab disabled" disabled>
+          <span>ที่พักเฉิงตู &amp; รอบเมือง</span>
+          <span class="ant-badge-count">14</span>
+        </button>
+        <button type="button" class="ant-tab disabled" disabled>
+          <span>ข้อมูลรถเช่า &amp; คำนวณงบ</span>
+          <span class="ant-badge-count">4</span>
+        </button>
+        <button type="button" class="ant-tab active" role="tab" aria-selected="true">
+          <span>วางแผนการเที่ยว</span>
+          <span class="ant-badge-count" id="tabScheduledCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <div class="split-layout" id="splitLayout">
+      <!-- LEFT: Places Pool -->
+      <aside class="ant-card pool-card-wrap" aria-label="คลังสถานที่เที่ยว">
+        <div class="ant-card-head">
+          <h2 class="ant-card-title">
+            <span>คลังที่เที่ยว</span>
+            <span class="ant-tag ant-tag-blue" id="poolCountTag">0</span>
+          </h2>
+          <button type="button" class="ant-btn ant-btn-primary ant-btn-sm" id="openAddPlaceBtn">
+            <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+            <span>เพิ่มที่เที่ยว</span>
+          </button>
+        </div>
+
+        <div class="pool-filters">
+          <div class="ant-input-affix-wrapper">
+            <span class="ant-input-prefix">
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            </span>
+            <input type="text" id="placeSearchInput" placeholder="ค้นหาชื่อสถานที่, โซน หรือโน้ต..." />
+          </div>
+
+          <div class="filter-section">
+            <span class="filter-label">โซนพื้นที่</span>
+            <div class="tag-group" id="zoneFilterRow"></div>
+          </div>
+
+          <div class="filter-section">
+            <span class="filter-label">หมวดหมู่</span>
+            <div class="tag-group" id="catFilterRow"></div>
+          </div>
+
+          <div class="pool-meta-row">
+            <label class="ant-checkbox-wrapper">
+              <input type="checkbox" id="hideScheduledCheck" />
+              <span>ซ่อนที่จัดลงแผนแล้ว</span>
+            </label>
+            <span id="poolUnassignedInfo"></span>
+          </div>
+        </div>
+
+        <div class="pool-list" id="poolList"></div>
+      </aside>
+
+      <!-- RIGHT: Day Planner -->
+      <section class="planner-col" aria-label="ตารางแผนการเที่ยวรายวัน">
+        <div class="ant-card planner-toolbar">
+          <div class="toolbar-top">
+            <div class="ant-segmented" role="group" aria-label="สลับมุมมองตาราง">
+              <button type="button" class="ant-segmented-item selected" id="viewDayBtn">
+                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M5 1.8v2.4M11 1.8v2.4M2 6.5h12"/></svg>
+                <span>ทีละวัน (Day View)</span>
+              </button>
+              <button type="button" class="ant-segmented-item" id="viewOverviewBtn">
+                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="5" height="5" rx="1"/><rect x="9" y="2.5" width="5" height="5" rx="1"/><rect x="2" y="9.5" width="5" height="5" rx="1"/><rect x="9" y="9.5" width="5" height="5" rx="1"/></svg>
+                <span>ภาพรวมทุกวัน (Overview)</span>
+              </button>
+            </div>
+            <div class="trip-summary" id="tripStats"></div>
+          </div>
+
+          <div class="day-tabs" id="dayTabsRow"></div>
+        </div>
+
+        <div id="plannerContent"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal: Add / Edit Place -->
+  <div class="ant-modal-mask" id="placeModal">
+    <div class="ant-modal" role="dialog" aria-modal="true" aria-labelledby="placeModalTitle">
+      <div class="ant-modal-header">
+        <h3 class="ant-modal-title" id="placeModalTitle">เพิ่มสถานที่เที่ยวใหม่</h3>
+        <button type="button" class="ant-modal-close" data-close-modal="placeModal" aria-label="ปิด">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <form id="placeForm">
+        <div class="ant-modal-body">
+          <input type="hidden" id="placeIdInput" />
+          <div class="ant-form-item">
+            <label for="placeNameInput">ชื่อสถานที่ *</label>
+            <input type="text" class="ant-input" id="placeNameInput" required placeholder="เช่น ศูนย์อนุรักษ์หมีแพนด้าเฉิงตู" />
+          </div>
+          <div class="form-grid-2">
+            <div class="ant-form-item">
+              <label for="placeZoneInput">โซนพื้นที่</label>
+              <select class="ant-select" id="placeZoneInput"></select>
+            </div>
+            <div class="ant-form-item">
+              <label for="placeCatInput">หมวดหมู่</label>
+              <select class="ant-select" id="placeCatInput"></select>
+            </div>
+          </div>
+          <div class="ant-form-item">
+            <label for="placeMapsInput">ลิงก์ Google Maps (เว้นว่างได้ ระบบจะสร้างลิงก์ค้นหาให้อัตโนมัติ)</label>
+            <input type="url" class="ant-input" id="placeMapsInput" placeholder="https://maps.google.com/..." />
+          </div>
+          <div class="ant-form-item">
+            <label for="placeNoteInput">โน้ตสั้นๆ / ไฮไลต์</label>
+            <textarea class="ant-textarea" id="placeNoteInput" rows="2" placeholder="เช่น ควรไปเช้าๆ คนไม่เยอะ, มีกระเช้าขึ้นยอดเขา"></textarea>
+          </div>
+        </div>
+        <div class="ant-modal-footer">
+          <button type="button" class="ant-btn" data-close-modal="placeModal">ยกเลิก</button>
+          <button type="submit" class="ant-btn ant-btn-primary">บันทึกสถานที่</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Assign / Edit Scheduled Item -->
+  <div class="ant-modal-mask" id="scheduleModal">
+    <div class="ant-modal" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+      <div class="ant-modal-header">
+        <h3 class="ant-modal-title" id="scheduleModalTitle">จัดลงแผนการเที่ยว</h3>
+        <button type="button" class="ant-modal-close" data-close-modal="scheduleModal" aria-label="ปิด">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <form id="scheduleForm">
+        <div class="ant-modal-body">
+          <input type="hidden" id="schedModeInput" />
+          <input type="hidden" id="schedItemIdInput" />
+          <input type="hidden" id="schedPlaceIdInput" />
+
+          <div style="padding: 10px 12px; background: var(--ant-primary-bg); border: 1px solid var(--ant-primary-border); border-radius: var(--ant-radius);">
+            <div style="font-size: 12px; color: var(--ant-primary); font-weight: 500;">สถานที่ที่เลือก</div>
+            <div id="schedPlacePreview" style="font-size: 14px; font-weight: 600; color: var(--ant-text); margin-top: 2px;"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="ant-form-item">
+              <label for="schedDaySelect">เลือกวัน</label>
+              <select class="ant-select" id="schedDaySelect"></select>
+            </div>
+            <div class="ant-form-item">
+              <label for="schedPeriodSelect">ช่วงเวลา</label>
+              <select class="ant-select" id="schedPeriodSelect"></select>
+            </div>
+          </div>
+
+          <div class="ant-form-item">
+            <label for="schedTimeInput">เวลาเพิ่มเติม (ไม่บังคับ)</label>
+            <input type="text" class="ant-input" id="schedTimeInput" placeholder="เช่น 08:30–11:30 หรือ 19:00" />
+          </div>
+
+          <div class="ant-form-item">
+            <label for="schedTransitInput">โน้ตการเดินทาง / เวลาขับรถ (ไม่บังคับ)</label>
+            <input type="text" class="ant-input" id="schedTransitInput" placeholder="เช่น ขับรถจากเฉิงตู ~3.5 ชม. หรือ รถไฟใต้ดินสาย 2" />
+          </div>
+        </div>
+        <div class="ant-modal-footer">
+          <button type="button" class="ant-btn" data-close-modal="scheduleModal">ยกเลิก</button>
+          <button type="submit" class="ant-btn ant-btn-primary">บันทึกลงตาราง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Pick from Pool into a Period -->
+  <div class="ant-modal-mask" id="quickPickModal">
+    <div class="ant-modal" role="dialog" aria-modal="true" aria-labelledby="quickPickTitle">
+      <div class="ant-modal-header">
+        <h3 class="ant-modal-title" id="quickPickTitle">เลือกที่เที่ยวจากคลัง</h3>
+        <button type="button" class="ant-modal-close" data-close-modal="quickPickModal" aria-label="ปิด">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div class="ant-modal-body">
+        <div class="ant-input-affix-wrapper">
+          <span class="ant-input-prefix">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          </span>
+          <input type="text" id="quickPickSearch" placeholder="พิมพ์ค้นหาชื่อสถานที่..." />
+        </div>
+        <div class="quick-pick-list" id="quickPickList"></div>
+      </div>
+      <div class="ant-modal-footer">
+        <button type="button" class="ant-btn" data-close-modal="quickPickModal">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ant Design Message Toast -->
+  <div class="ant-message" id="toastEl" role="status" aria-live="polite">
+    <span class="ant-message-icon">
+      <svg class="icon-md" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm2.97 5.03-3.5 3.5a.75.75 0 0 1-1.06 0l-1.5-1.5a.75.75 0 1 1 1.06-1.06l.97.97 2.97-2.97a.75.75 0 1 1 1.06 1.06z"/></svg>
+    </span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'chengdu_itinerary_mockup_antd_v2';
+
+    // Crisp Ant Design outline SVGs (zero emojis)
+    const SVG = {
+      grip: `<svg class="icon" viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.1"/><circle cx="10.5" cy="3.5" r="1.1"/><circle cx="5.5" cy="8" r="1.1"/><circle cx="10.5" cy="8" r="1.1"/><circle cx="5.5" cy="12.5" r="1.1"/><circle cx="10.5" cy="12.5" r="1.1"/></svg>`,
+      pin: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14s4.5-4.1 4.5-7.5a4.5 4.5 0 1 0-9 0C3.5 9.9 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.5"/></svg>`,
+      clock: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.3"/></svg>`,
+      transit: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="11" height="7" rx="1.5"/><path d="M2.5 8h11M5 11v1.5M11 11v1.5M5 6h.01M11 6h.01"/></svg>`,
+      edit: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 2.8a1.5 1.5 0 0 1 2.1 2.1L6 12.2 3 13l.8-3 7.4-7.2z"/></svg>`,
+      trash: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M6 4.5V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M4.5 4.5l.6 8.5a1 1 0 0 0 1 .9h3.8a1 1 0 0 0 1-.9l.6-8.5"/></svg>`,
+      plus: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>`,
+      up: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5V3.5M4.5 7 8 3.5 11.5 7"/></svg>`,
+      down: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9"/></svg>`,
+      close: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>`,
+      ext: `<svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5H3.5v9h9v-3M9.5 2.5h4v4M13.5 2.5l-6 6"/></svg>`,
+    };
+
+    const ZONES = [
+      { id: 'เมืองเฉิงตู', label: 'เมืองเฉิงตู', tagCls: 'ant-tag-blue', borderCls: 'border-chengdu' },
+      { id: 'สี่ดรุณี', label: 'สี่ดรุณี', tagCls: 'ant-tag-geekblue', borderCls: 'border-siguniang' },
+      { id: 'ปี้เผิงโกว', label: 'ปี้เผิงโกว', tagCls: 'ant-tag-orange', borderCls: 'border-bipenggou' },
+      { id: 'เขาหิมะซีหลิง', label: 'เขาหิมะซีหลิง', tagCls: 'ant-tag-cyan', borderCls: 'border-xiling' },
+      { id: 'อื่นๆ', label: 'อื่นๆ', tagCls: 'ant-tag-default', borderCls: 'border-other' },
+    ];
+
+    const CATEGORIES = [
+      { id: 'ธรรมชาติ', label: 'ธรรมชาติ' },
+      { id: 'แลนด์มาร์ก', label: 'แลนด์มาร์ก' },
+      { id: 'อาหาร & คาเฟ่', label: 'อาหาร & คาเฟ่' },
+      { id: 'ช้อปปิ้ง', label: 'ช้อปปิ้ง' },
+      { id: 'เดินทาง', label: 'เดินทาง' },
+    ];
+
+    const PERIODS = [
+      { id: 'morning', label: 'เช้า', hint: '07:00 – 12:00', dotCls: 'dot-morning' },
+      { id: 'afternoon', label: 'บ่าย', hint: '12:00 – 17:00', dotCls: 'dot-afternoon' },
+      { id: 'evening', label: 'เย็น', hint: '17:00 – 20:00', dotCls: 'dot-evening' },
+      { id: 'night', label: 'ค่ำ', hint: '20:00 เป็นต้นไป', dotCls: 'dot-night' },
+    ];
+
+    function makeDefaultState() {
+      return {
+        places: [
+          {
+            id: 'p-tfu',
+            name: 'สนามบินเฉิงตูเทียนฝู่ (TFU)',
+            zone: 'เมืองเฉิงตู',
+            category: 'เดินทาง',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chengdu+Tianfu+International+Airport',
+            note: 'จุดรับ-ส่งเข้าเมือง นั่ง Metro Line 18 หรือรถเช่ารับเข้าโรงแรม ~1 ชม.',
+          },
+          {
+            id: 'p-ifs',
+            name: 'ตึก IFS หมีแพนด้าปีนตึก & ถนนชุนซี (Chunxi Road)',
+            zone: 'เมืองเฉิงตู',
+            category: 'ช้อปปิ้ง',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chengdu+IFS+Chunxi+Road',
+            note: 'ถ่ายรูปหมีแพนด้าดาดฟ้าชั้น 7 และเดินช้อปปิ้งย่านใจกลางเมือง',
+          },
+          {
+            id: 'p-taikooli',
+            name: 'Taikoo Li Chengdu & วัดต้าฉือ (Daci Temple)',
+            zone: 'เมืองเฉิงตู',
+            category: 'แลนด์มาร์ก',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Taikoo+Li+Chengdu',
+            note: 'คอมมูนิตี้มอลล์สไตล์จีนโมเดิร์น ถ่ายรูปจอ 3D แพนด้าช่วงเย็น',
+          },
+          {
+            id: 'p-hotpot',
+            name: 'หม่าล่าหม้อไฟเฉิงตู (ย่านชุนซี / Taikoo Li)',
+            zone: 'เมืองเฉิงตู',
+            category: 'อาหาร & คาเฟ่',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chunxi+Road+Hotpot+Chengdu',
+            note: 'แนะนำร้าน Shu Daxia หรือ Xiaolongkan สั่งซุป 2 ช่อง (หม่าล่า + กระดูกหมู)',
+          },
+          {
+            id: 'p-shuangqiao',
+            name: 'อุทยานสี่ดรุณี — หุบเขาซวงเฉียวโกว (Shuangqiaogou)',
+            zone: 'สี่ดรุณี',
+            category: 'ธรรมชาติ',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shuangqiaogou+Siguniang+Mountain',
+            note: 'เส้นทางเที่ยวง่ายที่สุด นั่งรถอุทยานขึ้นไปบนสุดแล้วทยอยลงทีละจุด วิวภูเขาหิมะ',
+          },
+          {
+            id: 'p-maobiliang',
+            name: 'จุดชมวิวเหมาปี๋เหลียง (Maobiliang Viewpoint)',
+            zone: 'สี่ดรุณี',
+            category: 'แลนด์มาร์ก',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Maobiliang+Siguniang+Mountain',
+            note: 'จุดแวะถ่ายรูปยอดเขาสี่ดรุณีทั้ง 4 ยอดแบบพาโนรามาช่วงแสงเย็น',
+          },
+          {
+            id: 'p-bipenggou',
+            name: 'อุทยานปี้เผิงโกว (Bipenggou Scenic Area)',
+            zone: 'ปี้เผิงโกว',
+            category: 'ธรรมชาติ',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bipenggou+Sichuan',
+            note: 'ทะเลสาบน้ำใสสะท้อนภูเขาหิมะและลานหิมะ เผื่อเวลาเดินและนั่งรถกอล์ฟทั้งวัน',
+          },
+          {
+            id: 'p-panda',
+            name: 'ศูนย์อนุรักษ์หมีแพนด้าเฉิงตู (Chengdu Research Base)',
+            zone: 'เมืองเฉิงตู',
+            category: 'แลนด์มาร์ก',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chengdu+Research+Base+of+Giant+Panda+Breeding',
+            note: 'ควรไปถึงก่อน 08:30 ช่วงเช้าหมีแพนด้าออกมาทานไผ่คึกคัก',
+          },
+          {
+            id: 'p-kuanzhai',
+            name: 'ซอยกว้างซอยแคบ (Kuanzhai Alley)',
+            zone: 'เมืองเฉิงตู',
+            category: 'แลนด์มาร์ก',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kuanzhai+Alley+Chengdu',
+            note: 'ถนนโบราณสไตล์เสฉวน มีร้านชา ของฝาก และสตรีทฟู้ด',
+          },
+          {
+            id: 'p-jinli',
+            name: 'ถนนโบราณจินหลี่ (Jinli Ancient Street)',
+            zone: 'เมืองเฉิงตู',
+            category: 'อาหาร & คาเฟ่',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jinli+Ancient+Street+Chengdu',
+            note: 'เปิดโคมไฟสีแดงตอนค่ำ เหมาะเดินเล่นหาของกินช่วงเย็นถึงค่ำ',
+          },
+          {
+            id: 'p-skp',
+            name: 'Chengdu SKP น้ำพุไม้ไผ่ (Bamboo Fountain)',
+            zone: 'เมืองเฉิงตู',
+            category: 'แลนด์มาร์ก',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chengdu+SKP',
+            note: 'จุดเช็กอินน้ำพุแท่งไม้ไผ่เปลี่ยนสีตอนกลางคืน (เปิดไฟประมาณ 19:00–22:00)',
+          },
+          {
+            id: 'p-xiling',
+            name: 'ภูเขาหิมะซีหลิง (Xiling Snow Mountain)',
+            zone: 'เขาหิมะซีหลิง',
+            category: 'ธรรมชาติ',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Xiling+Snow+Mountain+Chengdu',
+            note: 'ตัวเลือกเสริมสำหรับเล่นสกีหรือกระเช้าชมทะเลหมอก (ใกล้เฉิงตู ~2.5 ชม.)',
+          },
+          {
+            id: 'p-dujiangyan',
+            name: 'สะพานหนานเฉียว & เขื่อนตูเจียงเยี่ยน (Dujiangyan)',
+            zone: 'เมืองเฉิงตู',
+            category: 'แลนด์มาร์ก',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dujiangyan+Nanqiao+Bridge',
+            note: 'แวะขากลับจากปี้เผิงโกว ถ่ายรูปน้ำสีฟ้า (Blue Tears) ตอนเปิดไฟกลางคืน',
+          },
+          {
+            id: 'p-popmart',
+            name: 'ช้อปปิ้ง Pop Mart & ของฝากหมีแพนด้า',
+            zone: 'เมืองเฉิงตู',
+            category: 'ช้อปปิ้ง',
+            mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pop+Mart+Chunxi+Road+Chengdu',
+            note: 'ซื้อของฝากก่อนกลับไทย ย่าน Chunxi Road / ตึก IFS',
+          },
+        ],
+        days: [
+          {
+            id: 'd1',
+            dateLabel: '14 ม.ค. 2027',
+            title: 'ถึงเฉิงตู · เช็กอินและเดินเล่นย่านชุนซี',
+            items: [
+              {
+                id: 's1',
+                placeId: 'p-tfu',
+                period: 'afternoon',
+                timeNote: '13:30–15:00',
+                transitNote: 'รถรับสนามบินเข้าโรงแรมย่านชุนซี ~1 ชม.',
+              },
+              {
+                id: 's2',
+                placeId: 'p-ifs',
+                period: 'evening',
+                timeNote: '16:30–18:30',
+                transitNote: 'เดินจากโรงแรม ~5 นาที',
+              },
+              {
+                id: 's3',
+                placeId: 'p-hotpot',
+                period: 'night',
+                timeNote: '19:30–21:00',
+                transitNote: 'เดินในย่าน Taikoo Li',
+              },
+            ],
+          },
+          {
+            id: 'd2',
+            dateLabel: '15 ม.ค. 2027',
+            title: 'ออกเดินทางสู่สี่ดรุณี · ซวงเฉียวโกว',
+            items: [
+              {
+                id: 's4',
+                placeId: 'p-shuangqiao',
+                period: 'morning',
+                timeNote: '07:00–15:30',
+                transitNote: 'รถเช่าเหมาคันจากเฉิงตู → สี่ดรุณี ~3.5–4 ชม.',
+              },
+              {
+                id: 's5',
+                placeId: 'p-maobiliang',
+                period: 'evening',
+                timeNote: '17:00–18:00',
+                transitNote: 'แวะจุดชมวิวก่อนเข้าที่พักสี่ดรุณี ~15 นาที',
+              },
+            ],
+          },
+          {
+            id: 'd3',
+            dateLabel: '16 ม.ค. 2027',
+            title: 'อุทยานปี้เผิงโกว เต็มวัน',
+            items: [
+              {
+                id: 's6',
+                placeId: 'p-bipenggou',
+                period: 'morning',
+                timeNote: '08:30–15:30',
+                transitNote: 'เดินทางจากสี่ดรุณี → ปี้เผิงโกว ~3.5 ชม.',
+              },
+            ],
+          },
+          {
+            id: 'd4',
+            dateLabel: '17 ม.ค. 2027',
+            title: 'กลับเข้าเมืองเฉิงตู · เดินเล่นย่านเมืองเก่า',
+            items: [
+              {
+                id: 's7',
+                placeId: 'p-dujiangyan',
+                period: 'afternoon',
+                timeNote: '13:30–16:00',
+                transitNote: 'แวะระหว่างทางกลับเข้าเมืองเฉิงตู (~2.5 ชม. จากปี้เผิงโกว)',
+              },
+              {
+                id: 's8',
+                placeId: 'p-taikooli',
+                period: 'evening',
+                timeNote: '18:00–20:00',
+                transitNote: 'กลับถึงโรงแรมในเมืองเฉิงตู',
+              },
+            ],
+          },
+          {
+            id: 'd5',
+            dateLabel: '18 ม.ค. 2027',
+            title: 'หมีแพนด้า · ช้อปปิ้งเก็บตก และเดินทางกลับ',
+            items: [
+              {
+                id: 's9',
+                placeId: 'p-panda',
+                period: 'morning',
+                timeNote: '08:00–11:30',
+                transitNote: 'เรียก Didi หรือรถไฟใต้ดิน ~35 นาที',
+              },
+              {
+                id: 's10',
+                placeId: 'p-popmart',
+                period: 'afternoon',
+                timeNote: '13:00–15:30',
+                transitNote: 'รถไฟใต้ดินกลับย่านชุนซี เก็บกระเป๋าเตรียมไปสนามบิน',
+              },
+            ],
+          },
+        ],
+      };
+    }
+
+    // ============ State ============
+    let state = loadState();
+    let activeDayId = state.days[0]?.id || null;
+    let viewMode = 'day';
+    let filterZone = 'ALL';
+    let filterCat = 'ALL';
+    let searchQuery = '';
+    let hideScheduled = false;
+    let dragPayload = null;
+    let quickPickTarget = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.places) && Array.isArray(parsed.days)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Failed to load state', e);
+      }
+      return makeDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const tag = document.getElementById('saveStatusTag');
+        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        tag.textContent = `บันทึกในเครื่องแล้ว (${now})`;
+      } catch (e) {
+        console.warn('Failed to save state', e);
+      }
+    }
+
+    function uid(prefix) {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function getZoneInfo(zoneId) {
+      return ZONES.find((z) => z.id === zoneId) || ZONES[ZONES.length - 1];
+    }
+
+    function getCatInfo(catId) {
+      return CATEGORIES.find((c) => c.id === catId) || { id: catId, label: catId };
+    }
+
+    function getPeriodInfo(periodId) {
+      return PERIODS.find((p) => p.id === periodId) || PERIODS[0];
+    }
+
+    function getPlaceById(placeId) {
+      return state.places.find((p) => p.id === placeId) || null;
+    }
+
+    function findPlaceSchedules(placeId) {
+      const results = [];
+      state.days.forEach((day, idx) => {
+        day.items.forEach((item) => {
+          if (item.placeId === placeId) {
+            results.push({
+              dayIndex: idx + 1,
+              dayId: day.id,
+              periodLabel: getPeriodInfo(item.period).label,
+            });
+          }
+        });
+      });
+      return results;
+    }
+
+    function getMapsUrl(place) {
+      if (place.mapsUrl && place.mapsUrl.trim()) return place.mapsUrl.trim();
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name + ' ' + place.zone + ' Sichuan')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    // ============ Render Filters ============
+    function renderFilters() {
+      const zoneRow = document.getElementById('zoneFilterRow');
+      zoneRow.innerHTML = [
+        `<button type="button" class="ant-tag-checkable ${filterZone === 'ALL' ? 'checked' : ''}" data-zone="ALL">ทั้งหมด</button>`,
+        ...ZONES.filter((z) => z.id !== 'อื่นๆ' || state.places.some((p) => p.zone === 'อื่นๆ')).map(
+          (z) => `<button type="button" class="ant-tag-checkable ${filterZone === z.id ? 'checked' : ''}" data-zone="${escapeHtml(z.id)}">${escapeHtml(z.label)}</button>`
+        ),
+      ].join('');
+
+      zoneRow.querySelectorAll('.ant-tag-checkable').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterZone = btn.dataset.zone;
+          renderFilters();
+          renderPool();
+        });
+      });
+
+      const catRow = document.getElementById('catFilterRow');
+      catRow.innerHTML = [
+        `<button type="button" class="ant-tag-checkable ${filterCat === 'ALL' ? 'checked' : ''}" data-cat="ALL">ทั้งหมด</button>`,
+        ...CATEGORIES.map(
+          (c) => `<button type="button" class="ant-tag-checkable ${filterCat === c.id ? 'checked' : ''}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+        ),
+      ].join('');
+
+      catRow.querySelectorAll('.ant-tag-checkable').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterCat = btn.dataset.cat;
+          renderFilters();
+          renderPool();
+        });
+      });
+    }
+
+    // ============ Render Pool ============
+    function renderPool() {
+      const poolEl = document.getElementById('poolList');
+      const q = searchQuery.trim().toLowerCase();
+
+      let unassignedTotal = 0;
+      state.places.forEach((p) => {
+        if (findPlaceSchedules(p.id).length === 0) unassignedTotal++;
+      });
+
+      const filtered = state.places.filter((place) => {
+        const schedules = findPlaceSchedules(place.id);
+        if (hideScheduled && schedules.length > 0) return false;
+        if (filterZone !== 'ALL' && place.zone !== filterZone) return false;
+        if (filterCat !== 'ALL' && place.category !== filterCat) return false;
+        if (q) {
+          const hay = `${place.name} ${place.zone} ${place.category} ${place.note}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('poolCountTag').textContent = `${filtered.length}/${state.places.length}`;
+      document.getElementById('poolUnassignedInfo').textContent = `ยังไม่จัดลงวัน ${unassignedTotal} แห่ง`;
+
+      if (filtered.length === 0) {
+        poolEl.innerHTML = `
+          <div style="text-align:center; padding: 32px 16px; color: var(--ant-text-tertiary); font-size: 13px;">
+            ไม่พบสถานที่ที่ตรงกับเงื่อนไข<br/>
+            <button type="button" class="ant-btn ant-btn-sm" style="margin-top:10px;" id="clearFiltersBtn">ล้างตัวกรอง</button>
+          </div>
+        `;
+        const clr = document.getElementById('clearFiltersBtn');
+        if (clr) {
+          clr.addEventListener('click', () => {
+            filterZone = 'ALL';
+            filterCat = 'ALL';
+            searchQuery = '';
+            hideScheduled = false;
+            document.getElementById('placeSearchInput').value = '';
+            document.getElementById('hideScheduledCheck').checked = false;
+            renderFilters();
+            renderPool();
+          });
+        }
+        return;
+      }
+
+      poolEl.innerHTML = filtered
+        .map((place) => {
+          const z = getZoneInfo(place.zone);
+          const c = getCatInfo(place.category);
+          const schedules = findPlaceSchedules(place.id);
+          const isSched = schedules.length > 0;
+          const schedTags = schedules
+            .map((s) => `<span class="ant-tag ant-tag-green">Day ${s.dayIndex} · ${escapeHtml(s.periodLabel)}</span>`)
+            .join('');
+
+          return `
+            <article class="place-item ${isSched ? 'is-scheduled' : ''}" draggable="true" data-place-id="${escapeHtml(place.id)}">
+              <div class="place-item-head">
+                <span class="drag-handle" title="ลากไปวางในตารางด้านขวา">${SVG.grip}</span>
+                <h3 class="place-item-title">${escapeHtml(place.name)}</h3>
+              </div>
+              <div class="place-tags">
+                <span class="ant-tag ${z.tagCls}">${escapeHtml(z.label)}</span>
+                <span class="ant-tag ant-tag-default">${escapeHtml(c.label)}</span>
+                ${schedTags}
+              </div>
+              ${place.note ? `<p class="place-desc">${escapeHtml(place.note)}</p>` : ''}
+              <div class="place-foot">
+                <a class="ant-btn ant-btn-link ant-btn-sm" href="${escapeHtml(getMapsUrl(place))}" target="_blank" rel="noopener noreferrer">
+                  ${SVG.pin}<span>Maps</span>${SVG.ext}
+                </a>
+                <div class="place-foot-actions">
+                  <button type="button" class="ant-btn ant-btn-text ant-btn-sm" data-edit-place="${escapeHtml(place.id)}" title="แก้ไข">${SVG.edit}</button>
+                  <button type="button" class="ant-btn ant-btn-text ant-btn-dangerous ant-btn-sm" data-del-place="${escapeHtml(place.id)}" title="ลบ">${SVG.trash}</button>
+                  <button type="button" class="ant-btn ant-btn-sm" data-assign-place="${escapeHtml(place.id)}">
+                    ${SVG.plus}<span>จัดลงวัน</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      poolEl.querySelectorAll('.place-item').forEach((card) => {
+        card.addEventListener('dragstart', (e) => {
+          dragPayload = { type: 'pool', placeId: card.dataset.placeId };
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'copyMove';
+          e.dataTransfer.setData('text/plain', card.dataset.placeId);
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          dragPayload = null;
+          clearDragHighlights();
+        });
+      });
+
+      poolEl.querySelectorAll('[data-assign-place]').forEach((btn) => {
+        btn.addEventListener('click', () => openAssignModal(btn.dataset.assignPlace));
+      });
+      poolEl.querySelectorAll('[data-edit-place]').forEach((btn) => {
+        btn.addEventListener('click', () => openPlaceModal(btn.dataset.editPlace));
+      });
+      poolEl.querySelectorAll('[data-del-place]').forEach((btn) => {
+        btn.addEventListener('click', () => deletePlace(btn.dataset.delPlace));
+      });
+    }
+
+    // ============ Render Toolbar & Day Tabs ============
+    function renderToolbar() {
+      const totalScheduled = state.days.reduce((sum, d) => sum + d.items.length, 0);
+      document.getElementById('tabScheduledCount').textContent = totalScheduled;
+
+      document.getElementById('tripStats').innerHTML = `
+        <span>รวม <strong>${state.days.length}</strong> วัน</span>
+        <span class="ant-divider-vertical"></span>
+        <span>จัดลงแผนแล้ว <strong>${totalScheduled}</strong> จุด</span>
+        <span class="ant-divider-vertical"></span>
+        <span>คลังทั้งหมด <strong>${state.places.length}</strong> แห่ง</span>
+      `;
+
+      document.getElementById('viewDayBtn').classList.toggle('selected', viewMode === 'day');
+      document.getElementById('viewOverviewBtn').classList.toggle('selected', viewMode === 'overview');
+      document.getElementById('splitLayout').classList.toggle('overview-active', viewMode === 'overview');
+
+      const dayTabsRow = document.getElementById('dayTabsRow');
+      if (viewMode === 'overview') {
+        dayTabsRow.innerHTML = `
+          <span style="font-size: 13px; color: var(--ant-text-secondary);">
+            ลากการ์ดจากคลังซ้าย หรือลากข้ามวันได้เลย · คลิกที่หัวการ์ดของแต่ละวันเพื่อเข้าไปแก้ไขละเอียด
+          </span>
+          <button type="button" class="ant-btn ant-btn-dashed" id="addDayBtn" style="margin-left:auto;">
+            ${SVG.plus}<span>เพิ่มวัน</span>
+          </button>
+        `;
+      } else {
+        dayTabsRow.innerHTML = [
+          ...state.days.map((day, idx) => {
+            const isActive = day.id === activeDayId;
+            return `
+              <button type="button" class="day-tab-btn ${isActive ? 'active' : ''}" data-select-day="${escapeHtml(day.id)}">
+                <div class="day-tab-top">
+                  <span>Day ${idx + 1}</span>
+                  <span class="day-tab-count">${day.items.length} จุด</span>
+                </div>
+                <span class="day-tab-date">${escapeHtml(day.dateLabel)}</span>
+              </button>
+            `;
+          }),
+          `<button type="button" class="ant-btn ant-btn-dashed" id="addDayBtn" style="height:52px; padding:0 14px;">${SVG.plus}<span>เพิ่มวัน</span></button>`,
+        ].join('');
+
+        dayTabsRow.querySelectorAll('[data-select-day]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeDayId = btn.dataset.selectDay;
+            renderPlanner();
+          });
+        });
+      }
+
+      const addBtn = document.getElementById('addDayBtn');
+      if (addBtn) addBtn.addEventListener('click', addDay);
+    }
+
+    // ============ Render Planner ============
+    function renderPlanner() {
+      if (!state.days.some((d) => d.id === activeDayId)) {
+        activeDayId = state.days[0]?.id || null;
+      }
+      renderToolbar();
+
+      const container = document.getElementById('plannerContent');
+      if (viewMode === 'overview') {
+        renderOverview(container);
+      } else {
+        renderDayView(container);
+      }
+    }
+
+    function renderDayView(container) {
+      const dayIdx = state.days.findIndex((d) => d.id === activeDayId);
+      const day = state.days[dayIdx];
+      if (!day) {
+        container.innerHTML = `<div class="ant-card" style="padding:32px; text-align:center;">ยังไม่มีวันในแผน</div>`;
+        return;
+      }
+
+      const zonesInDay = [...new Set(day.items.map((it) => getPlaceById(it.placeId)?.zone).filter(Boolean))];
+      const zoneTagsHtml = zonesInDay
+        .map((zId) => {
+          const z = getZoneInfo(zId);
+          return `<span class="ant-tag ${z.tagCls}">${escapeHtml(z.label)}</span>`;
+        })
+        .join('');
+
+      container.innerHTML = `
+        <div class="ant-card day-header-card" style="margin-bottom: 16px;">
+          <div class="day-header-main">
+            <div class="day-header-meta">
+              <span class="ant-tag ant-tag-blue">Day ${dayIdx + 1} · ${escapeHtml(day.dateLabel)}</span>
+              ${zoneTagsHtml || '<span style="font-size:12px; color:var(--ant-text-tertiary);">ยังไม่มีสถานที่ในวันนี้</span>'}
+            </div>
+            <input
+              type="text"
+              class="day-title-input"
+              id="dayTitleInput"
+              value="${escapeHtml(day.title)}"
+              placeholder="ตั้งชื่อธีมของวันนี้..."
+              aria-label="ชื่อหัวข้อของวันนี้"
+            />
+          </div>
+          <div>
+            ${
+              state.days.length > 1
+                ? `<button type="button" class="ant-btn ant-btn-dangerous ant-btn-sm" id="deleteDayBtn">${SVG.trash}<span>ลบ Day ${dayIdx + 1}</span></button>`
+                : ''
+            }
+          </div>
+        </div>
+
+        <div class="periods-list">
+          ${PERIODS.map((period) => renderPeriodSection(day, period)).join('')}
+        </div>
+      `;
+
+      const titleInput = document.getElementById('dayTitleInput');
+      titleInput.addEventListener('change', () => {
+        day.title = titleInput.value.trim() || `แผนเที่ยววันที่ ${dayIdx + 1}`;
+        saveState();
+        showToast('บันทึกชื่อวันแล้ว');
+      });
+
+      const delDayBtn = document.getElementById('deleteDayBtn');
+      if (delDayBtn) delDayBtn.addEventListener('click', () => deleteDay(day.id));
+
+      container.querySelectorAll('[data-quick-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => openQuickPickModal(day.id, btn.dataset.quickPick));
+      });
+      container.querySelectorAll('[data-edit-sched]').forEach((btn) => {
+        btn.addEventListener('click', () => openEditScheduleModal(day.id, btn.dataset.editSched));
+      });
+      container.querySelectorAll('[data-del-sched]').forEach((btn) => {
+        btn.addEventListener('click', () => removeScheduledItem(day.id, btn.dataset.delSched));
+      });
+      container.querySelectorAll('[data-move-up]').forEach((btn) => {
+        btn.addEventListener('click', () => moveItemWithinPeriod(day.id, btn.dataset.moveUp, -1));
+      });
+      container.querySelectorAll('[data-move-down]').forEach((btn) => {
+        btn.addEventListener('click', () => moveItemWithinPeriod(day.id, btn.dataset.moveDown, 1));
+      });
+
+      container.querySelectorAll('.sched-item').forEach((card) => {
+        card.addEventListener('dragstart', (e) => {
+          dragPayload = { type: 'scheduled', fromDayId: day.id, itemId: card.dataset.itemId };
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', card.dataset.itemId);
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          dragPayload = null;
+          clearDragHighlights();
+        });
+      });
+
+      container.querySelectorAll('.period-card').forEach((zoneEl) => {
+        const targetPeriod = zoneEl.dataset.period;
+        zoneEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zoneEl.classList.add('drag-over');
+        });
+        zoneEl.addEventListener('dragleave', (e) => {
+          if (!zoneEl.contains(e.relatedTarget)) zoneEl.classList.remove('drag-over');
+        });
+        zoneEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zoneEl.classList.remove('drag-over');
+          handleDropIntoPeriod(day.id, targetPeriod);
+        });
+      });
+    }
+
+    function renderPeriodSection(day, period) {
+      const items = day.items.filter((it) => it.period === period.id);
+      return `
+        <section class="ant-card period-card" data-period="${period.id}">
+          <div class="period-head">
+            <div class="period-title-wrap">
+              <span class="period-dot ${period.dotCls}"></span>
+              <span class="period-name">${period.label}</span>
+              <span class="period-range">${period.hint}</span>
+              ${items.length ? `<span class="ant-badge-count">${items.length}</span>` : ''}
+            </div>
+            <button type="button" class="ant-btn ant-btn-sm" data-quick-pick="${period.id}">
+              ${SVG.plus}<span>เลือกจากคลัง</span>
+            </button>
+          </div>
+          <div class="period-body">
+            ${
+              items.length === 0
+                ? `<div class="ant-empty-drop">ลากสถานที่จากคลังด้านซ้ายมาวางช่วง <strong>${period.label}</strong> หรือกด "เลือกจากคลัง"</div>`
+                : items.map((item, idx) => renderScheduledCard(item, idx, items.length)).join('')
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderScheduledCard(item, idx, totalInPeriod) {
+      const place = getPlaceById(item.placeId);
+      if (!place) return '';
+      const z = getZoneInfo(place.zone);
+      const c = getCatInfo(place.category);
+
+      return `
+        <article class="sched-item ${z.borderCls}" draggable="true" data-item-id="${escapeHtml(item.id)}">
+          <div class="sched-top">
+            <span class="drag-handle" title="ลากย้ายช่วงเวลาได้">${SVG.grip}</span>
+            <div class="sched-body">
+              <div class="sched-meta-row">
+                <button type="button" class="time-badge ${item.timeNote ? '' : 'empty'}" data-edit-sched="${escapeHtml(item.id)}" title="คลิกเพื่อแก้ไขเวลา">
+                  ${SVG.clock}
+                  <span>${item.timeNote ? escapeHtml(item.timeNote) : 'ระบุเวลา'}</span>
+                </button>
+                <span class="ant-tag ${z.tagCls}">${escapeHtml(z.label)}</span>
+                <span class="ant-tag ant-tag-default">${escapeHtml(c.label)}</span>
+              </div>
+              <h4 class="sched-title">${escapeHtml(place.name)}</h4>
+            </div>
+          </div>
+
+          ${
+            item.transitNote
+              ? `<div class="transit-alert">${SVG.transit}<span>${escapeHtml(item.transitNote)}</span></div>`
+              : ''
+          }
+
+          ${place.note ? `<p class="sched-note">${escapeHtml(place.note)}</p>` : ''}
+
+          <div class="sched-foot">
+            <a class="ant-btn ant-btn-link ant-btn-sm" href="${escapeHtml(getMapsUrl(place))}" target="_blank" rel="noopener noreferrer">
+              ${SVG.pin}<span>เปิด Google Maps</span>${SVG.ext}
+            </a>
+            <div class="sched-actions">
+              ${idx > 0 ? `<button type="button" class="ant-btn ant-btn-text ant-btn-sm" data-move-up="${escapeHtml(item.id)}" title="เลื่อนขึ้น">${SVG.up}</button>` : ''}
+              ${idx < totalInPeriod - 1 ? `<button type="button" class="ant-btn ant-btn-text ant-btn-sm" data-move-down="${escapeHtml(item.id)}" title="เลื่อนลง">${SVG.down}</button>` : ''}
+              <button type="button" class="ant-btn ant-btn-sm" data-edit-sched="${escapeHtml(item.id)}">
+                ${SVG.edit}<span>เวลา / การเดินทาง</span>
+              </button>
+              <button type="button" class="ant-btn ant-btn-text ant-btn-dangerous ant-btn-sm" data-del-sched="${escapeHtml(item.id)}" title="เอาออกจากวัน">
+                ${SVG.close}<span>เอาออก</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderOverview(container) {
+      container.innerHTML = `
+        <div class="overview-grid">
+          ${state.days
+            .map((day, idx) => {
+              const groupsHtml = PERIODS.map((p) => {
+                const pItems = day.items.filter((it) => it.period === p.id);
+                if (pItems.length === 0) return '';
+                return `
+                  <div class="ov-group">
+                    <div class="ov-group-label">
+                      <span class="period-dot ${p.dotCls}"></span>
+                      <span>${p.label}</span>
+                    </div>
+                    ${pItems
+                      .map((it) => {
+                        const place = getPlaceById(it.placeId);
+                        if (!place) return '';
+                        const z = getZoneInfo(place.zone);
+                        return `
+                          <div class="ov-item ${z.borderCls}" draggable="true" data-ov-day="${escapeHtml(day.id)}" data-ov-item="${escapeHtml(it.id)}">
+                            <div class="ov-item-name">${escapeHtml(place.name)}</div>
+                            <div class="ov-item-meta">
+                              ${it.timeNote ? `<span style="display:inline-flex; align-items:center; gap:3px;">${SVG.clock} ${escapeHtml(it.timeNote)}</span>` : ''}
+                              <span class="ant-tag ${z.tagCls}" style="height:18px; line-height:16px; font-size:11px; padding:0 5px;">${escapeHtml(z.label)}</span>
+                            </div>
+                            ${it.transitNote ? `<div class="ov-item-transit">${SVG.transit}<span>${escapeHtml(it.transitNote)}</span></div>` : ''}
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                `;
+              }).join('');
+
+              return `
+                <div class="ant-card ov-col" data-ov-drop-day="${escapeHtml(day.id)}">
+                  <div class="ov-head" data-jump-day="${escapeHtml(day.id)}" title="คลิกเพื่อแก้ไขละเอียด">
+                    <div class="ov-head-top">
+                      <span>Day ${idx + 1} · ${escapeHtml(day.dateLabel)}</span>
+                      <span>${day.items.length} จุด</span>
+                    </div>
+                    <div class="ov-head-title">${escapeHtml(day.title)}</div>
+                  </div>
+                  <div class="ov-body">
+                    ${
+                      day.items.length === 0
+                        ? `<div class="ant-empty-drop" style="padding:20px 10px;">ลากที่เที่ยวมาวางใน Day ${idx + 1}</div>`
+                        : groupsHtml
+                    }
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-jump-day]').forEach((el) => {
+        el.addEventListener('click', () => {
+          activeDayId = el.dataset.jumpDay;
+          viewMode = 'day';
+          renderPlanner();
+        });
+      });
+
+      container.querySelectorAll('.ov-item').forEach((itemEl) => {
+        itemEl.addEventListener('dragstart', (e) => {
+          dragPayload = {
+            type: 'scheduled',
+            fromDayId: itemEl.dataset.ovDay,
+            itemId: itemEl.dataset.ovItem,
+          };
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        itemEl.addEventListener('dragend', () => {
+          dragPayload = null;
+          clearDragHighlights();
+        });
+      });
+
+      container.querySelectorAll('.ov-col').forEach((colEl) => {
+        const targetDayId = colEl.dataset.ovDropDay;
+        colEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          colEl.classList.add('drag-over');
+        });
+        colEl.addEventListener('dragleave', (e) => {
+          if (!colEl.contains(e.relatedTarget)) colEl.classList.remove('drag-over');
+        });
+        colEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          colEl.classList.remove('drag-over');
+          handleDropIntoPeriod(targetDayId, null);
+        });
+      });
+    }
+
+    function clearDragHighlights() {
+      document.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+    }
+
+    // ============ Drag & Drop ============
+    function handleDropIntoPeriod(targetDayId, targetPeriod) {
+      if (!dragPayload) return;
+      const targetDay = state.days.find((d) => d.id === targetDayId);
+      if (!targetDay) return;
+
+      if (dragPayload.type === 'pool') {
+        const place = getPlaceById(dragPayload.placeId);
+        if (!place) return;
+        const periodToUse = targetPeriod || 'morning';
+        targetDay.items.push({
+          id: uid('s'),
+          placeId: place.id,
+          period: periodToUse,
+          timeNote: '',
+          transitNote: '',
+        });
+        saveState();
+        renderPool();
+        renderPlanner();
+        showToast(`เพิ่ม "${place.name}" ลงช่วง${getPeriodInfo(periodToUse).label}แล้ว`);
+      } else if (dragPayload.type === 'scheduled') {
+        const fromDay = state.days.find((d) => d.id === dragPayload.fromDayId);
+        if (!fromDay) return;
+        const idx = fromDay.items.findIndex((it) => it.id === dragPayload.itemId);
+        if (idx === -1) return;
+        const [moved] = fromDay.items.splice(idx, 1);
+        if (targetPeriod) moved.period = targetPeriod;
+        targetDay.items.push(moved);
+        saveState();
+        renderPool();
+        renderPlanner();
+        const place = getPlaceById(moved.placeId);
+        showToast(`ย้าย "${place?.name || 'รายการ'}" เรียบร้อย`);
+      }
+    }
+
+    // ============ CRUD ============
+    function addDay() {
+      const nextNum = state.days.length + 1;
+      const startDay = 14 + state.days.length;
+      const newDay = {
+        id: uid('d'),
+        dateLabel: `${startDay} ม.ค. 2027`,
+        title: `แผนเที่ยววันที่ ${nextNum}`,
+        items: [],
+      };
+      state.days.push(newDay);
+      activeDayId = newDay.id;
+      saveState();
+      renderPlanner();
+      showToast(`เพิ่ม Day ${nextNum} แล้ว`);
+    }
+
+    function deleteDay(dayId) {
+      if (state.days.length <= 1) return;
+      const idx = state.days.findIndex((d) => d.id === dayId);
+      if (idx === -1) return;
+      if (!confirm(`ต้องการลบ Day ${idx + 1} (${state.days[idx].title}) ใช่หรือไม่?\nสถานที่ข้างในจะยังอยู่ในคลังที่เที่ยว`)) return;
+      state.days.splice(idx, 1);
+      activeDayId = state.days[Math.max(0, idx - 1)]?.id || null;
+      saveState();
+      renderPool();
+      renderPlanner();
+      showToast('ลบวันออกจากแผนแล้ว');
+    }
+
+    function removeScheduledItem(dayId, itemId) {
+      const day = state.days.find((d) => d.id === dayId);
+      if (!day) return;
+      const item = day.items.find((it) => it.id === itemId);
+      const place = item ? getPlaceById(item.placeId) : null;
+      day.items = day.items.filter((it) => it.id !== itemId);
+      saveState();
+      renderPool();
+      renderPlanner();
+      showToast(`เอา "${place?.name || 'รายการ'}" ออกจากวันแล้ว`);
+    }
+
+    function moveItemWithinPeriod(dayId, itemId, direction) {
+      const day = state.days.find((d) => d.id === dayId);
+      if (!day) return;
+      const target = day.items.find((it) => it.id === itemId);
+      if (!target) return;
+      const samePeriodIndices = [];
+      day.items.forEach((it, idx) => {
+        if (it.period === target.period) samePeriodIndices.push(idx);
+      });
+      const posInPeriod = samePeriodIndices.findIndex((idx) => day.items[idx].id === itemId);
+      const swapWith = posInPeriod + direction;
+      if (swapWith < 0 || swapWith >= samePeriodIndices.length) return;
+
+      const idxA = samePeriodIndices[posInPeriod];
+      const idxB = samePeriodIndices[swapWith];
+      [day.items[idxA], day.items[idxB]] = [day.items[idxB], day.items[idxA]];
+      saveState();
+      renderPlanner();
+    }
+
+    function deletePlace(placeId) {
+      const place = getPlaceById(placeId);
+      if (!place) return;
+      if (!confirm(`ลบ "${place.name}" ออกจากคลังและตารางทั้งหมด?`)) return;
+      state.places = state.places.filter((p) => p.id !== placeId);
+      state.days.forEach((d) => {
+        d.items = d.items.filter((it) => it.placeId !== placeId);
+      });
+      saveState();
+      renderPool();
+      renderPlanner();
+      showToast('ลบสถานที่แล้ว');
+    }
+
+    // ============ Modals ============
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function populateSelects() {
+      const zoneSel = document.getElementById('placeZoneInput');
+      zoneSel.innerHTML = ZONES.map((z) => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.label)}</option>`).join('');
+
+      const catSel = document.getElementById('placeCatInput');
+      catSel.innerHTML = CATEGORIES.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join('');
+
+      const periodSel = document.getElementById('schedPeriodSelect');
+      periodSel.innerHTML = PERIODS.map((p) => `<option value="${p.id}">${p.label} (${p.hint})</option>`).join('');
+    }
+
+    function populateDaySelect(selectedDayId) {
+      const daySel = document.getElementById('schedDaySelect');
+      daySel.innerHTML = state.days
+        .map(
+          (d, i) =>
+            `<option value="${escapeHtml(d.id)}" ${d.id === selectedDayId ? 'selected' : ''}>Day ${i + 1} (${escapeHtml(d.dateLabel)}) — ${escapeHtml(d.title)}</option>`
+        )
+        .join('');
+    }
+
+    function openPlaceModal(editPlaceId = null) {
+      const isEdit = Boolean(editPlaceId);
+      document.getElementById('placeModalTitle').textContent = isEdit ? 'แก้ไขสถานที่เที่ยว' : 'เพิ่มสถานที่เที่ยวใหม่';
+      if (isEdit) {
+        const place = getPlaceById(editPlaceId);
+        if (!place) return;
+        document.getElementById('placeIdInput').value = place.id;
+        document.getElementById('placeNameInput').value = place.name;
+        document.getElementById('placeZoneInput').value = place.zone;
+        document.getElementById('placeCatInput').value = place.category;
+        document.getElementById('placeMapsInput').value = place.mapsUrl || '';
+        document.getElementById('placeNoteInput').value = place.note || '';
+      } else {
+        document.getElementById('placeForm').reset();
+        document.getElementById('placeIdInput').value = '';
+      }
+      openModal('placeModal');
+      document.getElementById('placeNameInput').focus();
+    }
+
+    function openAssignModal(placeId) {
+      const place = getPlaceById(placeId);
+      if (!place) return;
+      document.getElementById('scheduleModalTitle').textContent = 'จัดสถานที่ลงแผนการเที่ยว';
+      document.getElementById('schedModeInput').value = 'assign';
+      document.getElementById('schedItemIdInput').value = '';
+      document.getElementById('schedPlaceIdInput').value = place.id;
+      document.getElementById('schedPlacePreview').textContent = place.name;
+      populateDaySelect(activeDayId);
+      document.getElementById('schedPeriodSelect').value = 'morning';
+      document.getElementById('schedTimeInput').value = '';
+      document.getElementById('schedTransitInput').value = '';
+      openModal('scheduleModal');
+    }
+
+    function openEditScheduleModal(dayId, itemId) {
+      const day = state.days.find((d) => d.id === dayId);
+      const item = day?.items.find((it) => it.id === itemId);
+      const place = item ? getPlaceById(item.placeId) : null;
+      if (!item || !place) return;
+
+      document.getElementById('scheduleModalTitle').textContent = 'แก้ไขเวลาและโน้ตการเดินทาง';
+      document.getElementById('schedModeInput').value = `edit:${dayId}`;
+      document.getElementById('schedItemIdInput').value = item.id;
+      document.getElementById('schedPlaceIdInput').value = place.id;
+      document.getElementById('schedPlacePreview').textContent = place.name;
+      populateDaySelect(dayId);
+      document.getElementById('schedPeriodSelect').value = item.period;
+      document.getElementById('schedTimeInput').value = item.timeNote || '';
+      document.getElementById('schedTransitInput').value = item.transitNote || '';
+      openModal('scheduleModal');
+    }
+
+    function openQuickPickModal(dayId, period) {
+      quickPickTarget = { dayId, period };
+      const dayIdx = state.days.findIndex((d) => d.id === dayId);
+      const pInfo = getPeriodInfo(period);
+      document.getElementById('quickPickTitle').textContent = `เลือกที่เที่ยวลง Day ${dayIdx + 1} · ช่วง${pInfo.label}`;
+      document.getElementById('quickPickSearch').value = '';
+      renderQuickPickList('');
+      openModal('quickPickModal');
+      document.getElementById('quickPickSearch').focus();
+    }
+
+    function renderQuickPickList(query) {
+      const listEl = document.getElementById('quickPickList');
+      const q = query.trim().toLowerCase();
+      const items = state.places.filter((p) => {
+        if (!q) return true;
+        return `${p.name} ${p.zone} ${p.category} ${p.note}`.toLowerCase().includes(q);
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--ant-text-tertiary); font-size:13px;">ไม่พบสถานที่</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map((p) => {
+          const z = getZoneInfo(p.zone);
+          const scheds = findPlaceSchedules(p.id);
+          return `
+            <button type="button" class="quick-pick-row" data-pick-place="${escapeHtml(p.id)}">
+              <div>
+                <div style="font-weight:600; font-size:13px; color:var(--ant-text);">${escapeHtml(p.name)}</div>
+                <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+                  <span class="ant-tag ${z.tagCls}">${escapeHtml(z.label)}</span>
+                  ${scheds.length ? `<span class="ant-tag ant-tag-green">จัดแล้ว (${scheds.map((s) => 'D' + s.dayIndex).join(', ')})</span>` : ''}
+                </div>
+              </div>
+              <span style="color:var(--ant-primary); font-weight:600; font-size:13px; white-space:nowrap;">เพิ่ม</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-pick-place]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!quickPickTarget) return;
+          const day = state.days.find((d) => d.id === quickPickTarget.dayId);
+          const place = getPlaceById(btn.dataset.pickPlace);
+          if (!day || !place) return;
+          day.items.push({
+            id: uid('s'),
+            placeId: place.id,
+            period: quickPickTarget.period,
+            timeNote: '',
+            transitNote: '',
+          });
+          saveState();
+          renderPool();
+          renderPlanner();
+          closeModal('quickPickModal');
+          showToast(`เพิ่ม "${place.name}" ลงช่วง${getPeriodInfo(quickPickTarget.period).label}แล้ว`);
+        });
+      });
+    }
+
+    // ============ Events ============
+    document.getElementById('openAddPlaceBtn').addEventListener('click', () => openPlaceModal(null));
+
+    document.getElementById('placeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('placeIdInput').value;
+      const name = document.getElementById('placeNameInput').value.trim();
+      if (!name) return;
+
+      const payload = {
+        name,
+        zone: document.getElementById('placeZoneInput').value,
+        category: document.getElementById('placeCatInput').value,
+        mapsUrl: document.getElementById('placeMapsInput').value.trim(),
+        note: document.getElementById('placeNoteInput').value.trim(),
+      };
+
+      if (id) {
+        const idx = state.places.findIndex((p) => p.id === id);
+        if (idx !== -1) state.places[idx] = { ...state.places[idx], ...payload };
+        showToast('อัปเดตข้อมูลสถานที่แล้ว');
+      } else {
+        state.places.unshift({ id: uid('p'), ...payload });
+        showToast(`เพิ่ม "${name}" เข้าคลังแล้ว`);
+      }
+
+      saveState();
+      closeModal('placeModal');
+      renderFilters();
+      renderPool();
+      renderPlanner();
+    });
+
+    document.getElementById('scheduleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mode = document.getElementById('schedModeInput').value;
+      const itemId = document.getElementById('schedItemIdInput').value;
+      const placeId = document.getElementById('schedPlaceIdInput').value;
+      const targetDayId = document.getElementById('schedDaySelect').value;
+      const period = document.getElementById('schedPeriodSelect').value;
+      const timeNote = document.getElementById('schedTimeInput').value.trim();
+      const transitNote = document.getElementById('schedTransitInput').value.trim();
+
+      const targetDay = state.days.find((d) => d.id === targetDayId);
+      if (!targetDay) return;
+
+      if (mode.startsWith('edit:')) {
+        const origDayId = mode.slice(5);
+        const origDay = state.days.find((d) => d.id === origDayId);
+        if (origDay) {
+          const idx = origDay.items.findIndex((it) => it.id === itemId);
+          if (idx !== -1) {
+            const [item] = origDay.items.splice(idx, 1);
+            item.period = period;
+            item.timeNote = timeNote;
+            item.transitNote = transitNote;
+            targetDay.items.push(item);
+          }
+        }
+        showToast('อัปเดตรายการในตารางแล้ว');
+      } else {
+        targetDay.items.push({
+          id: uid('s'),
+          placeId,
+          period,
+          timeNote,
+          transitNote,
+        });
+        activeDayId = targetDayId;
+        showToast('จัดลงตารางเรียบร้อย');
+      }
+
+      saveState();
+      closeModal('scheduleModal');
+      renderPool();
+      renderPlanner();
+    });
+
+    document.getElementById('placeSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPool();
+    });
+
+    document.getElementById('hideScheduledCheck').addEventListener('change', (e) => {
+      hideScheduled = e.target.checked;
+      renderPool();
+    });
+
+    document.getElementById('quickPickSearch').addEventListener('input', (e) => {
+      renderQuickPickList(e.target.value);
+    });
+
+    document.getElementById('viewDayBtn').addEventListener('click', () => {
+      viewMode = 'day';
+      renderPlanner();
+    });
+
+    document.getElementById('viewOverviewBtn').addEventListener('click', () => {
+      viewMode = 'overview';
+      renderPlanner();
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      if (!confirm('รีเซ็ตข้อมูลกลับไปเป็นข้อมูลตัวอย่างเริ่มต้นทั้งหมด?')) return;
+      state = makeDefaultState();
+      activeDayId = state.days[0].id;
+      saveState();
+      renderFilters();
+      renderPool();
+      renderPlanner();
+      showToast('รีเซ็ตข้อมูลตัวอย่างเรียบร้อย');
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    document.querySelectorAll('.ant-modal-mask').forEach((mask) => {
+      mask.addEventListener('click', (e) => {
+        if (e.target === mask) mask.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.ant-modal-mask.open').forEach((el) => el.classList.remove('open'));
+      }
+    });
+
+    // ============ Init ============
+    populateSelects();
+    renderFilters();
+    renderPool();
+    renderPlanner();
+  </script>
+</body>
+</html>
