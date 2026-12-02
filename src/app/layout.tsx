@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Noto_Sans_Thai, Plus_Jakarta_Sans } from 'next/font/google';
+import { Provider } from '@/components/ui/provider';
 import './globals.css';
 
 const notoSansThai = Noto_Sans_Thai({
@@ -28,8 +29,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" className={`${notoSansThai.variable} ${plusJakartaSans.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="th"
+      className={`${notoSansThai.variable} ${plusJakartaSans.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
+        <Provider>{children}</Provider>
+      </body>
     </html>
   );
 }
