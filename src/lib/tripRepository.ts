@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { DatabaseConnection } from '@netlify/database';
-import { DEFAULT_SIM, TAG_COLOR_PALETTE } from '@/data/tripDefaults';
+import { DEFAULT_ITINERARY, DEFAULT_SIM, TAG_COLOR_PALETTE } from '@/data/tripDefaults';
 import { HttpError } from '@/lib/apiHelpers';
 import { withTransaction, type DbQueryClient } from '@/lib/db';
 import { computeHotelStatus, safeExternalUrl, safeImageSrc } from '@/lib/tripUtils';
@@ -8,6 +8,13 @@ import type {
   ChecklistItem,
   CurrencyCode,
   HotelItem,
+  ItineraryCategory,
+  ItineraryDay,
+  ItineraryPeriod,
+  ItineraryPlace,
+  ItineraryScheduledItem,
+  ItineraryState,
+  ItineraryZone,
   RentalItem,
   RentalPricingUnit,
   SimConfig,
@@ -280,25 +287,27 @@ async function findOrCreateTag(
 
 /** Loads the complete `TripState` from Postgres. */
 export async function getFullTripState(db: DatabaseConnection): Promise<TripState> {
-  const [tagRows, hotelRows, hotelTagRows, rentalRows, checklistRows, simRows] = await Promise.all([
-    db.sql<TagRow>`SELECT id, name, color_id, sort_order FROM tags ORDER BY sort_order ASC, created_at ASC`,
-    db.sql<HotelRow>`
-      SELECT id, sort_order, name, location, map_query, map_url, price_min, price_max,
-             price_note, status, booking_url, photos, map_image, starred, is_custom
-      FROM hotels
-      ORDER BY is_custom DESC, CASE WHEN is_custom THEN -sort_order ELSE sort_order END ASC, created_at DESC
-    `,
-    db.sql<HotelTagRow>`SELECT hotel_id, tag_id FROM hotel_tags ORDER BY sort_order ASC, created_at ASC`,
-    db.sql<RentalRow>`
-      SELECT id, sort_order, name, badge, color, soft, vehicle, currency, pricing_unit,
-             daily_rate, package_label, route, hours, fuel_included, toll_included,
-             driver_included, notes, link
-      FROM rentals
-      ORDER BY sort_order ASC, created_at ASC
-    `,
-    db.sql<ChecklistRow>`SELECT id, sort_order, text, done FROM checklist_items ORDER BY sort_order ASC`,
-    db.sql<SettingRow>`SELECT value FROM trip_settings WHERE key = 'sim' LIMIT 1`,
-  ]);
+  const [tagRows, hotelRows, hotelTagRows, rentalRows, checklistRows, simRows, itineraryRows] =
+    await Promise.all([
+      db.sql<TagRow>`SELECT id, name, color_id, sort_order FROM tags ORDER BY sort_order ASC, created_at ASC`,
+      db.sql<HotelRow>`
+        SELECT id, sort_order, name, location, map_query, map_url, price_min, price_max,
+               price_note, status, booking_url, photos, map_image, starred, is_custom
+        FROM hotels
+        ORDER BY is_custom DESC, CASE WHEN is_custom THEN -sort_order ELSE sort_order END ASC, created_at DESC
+      `,
+      db.sql<HotelTagRow>`SELECT hotel_id, tag_id FROM hotel_tags ORDER BY sort_order ASC, created_at ASC`,
+      db.sql<RentalRow>`
+        SELECT id, sort_order, name, badge, color, soft, vehicle, currency, pricing_unit,
+               daily_rate, package_label, route, hours, fuel_included, toll_included,
+               driver_included, notes, link
+        FROM rentals
+        ORDER BY sort_order ASC, created_at ASC
+      `,
+      db.sql<ChecklistRow>`SELECT id, sort_order, text, done FROM checklist_items ORDER BY sort_order ASC`,
+      db.sql<SettingRow>`SELECT value FROM trip_settings WHERE key = 'sim' LIMIT 1`,
+      db.sql<SettingRow>`SELECT value FROM trip_settings WHERE key = 'itinerary' LIMIT 1`,
+    ]);
 
   const tagsByHotel = new Map<string, string[]>();
   for (const row of hotelTagRows) {
@@ -314,6 +323,12 @@ export async function getFullTripState(db: DatabaseConnection): Promise<TripStat
     rate: Math.max(0.1, Number(simRaw.rate) || DEFAULT_SIM.rate),
   };
 
+  const itineraryRaw = itineraryRows[0]?.value as Partial<ItineraryState> | undefined;
+  const itinerary: ItineraryState =
+    itineraryRaw && Array.isArray(itineraryRaw.places) && Array.isArray(itineraryRaw.days)
+      ? sanitizeItineraryState(itineraryRaw)
+      : structuredClone(DEFAULT_ITINERARY);
+
   const checklist: ChecklistItem[] = checklistRows.map((row) => ({
     id: row.id,
     text: row.text,
@@ -326,6 +341,7 @@ export async function getFullTripState(db: DatabaseConnection): Promise<TripStat
     rentals: rentalRows.map(mapRentalRow),
     checklist,
     sim,
+    itinerary,
   };
 }
 
@@ -799,6 +815,139 @@ export async function updateSimConfig(
   await db.sql`
     INSERT INTO trip_settings (key, value, updated_at)
     VALUES ('sim', ${JSON.stringify(next)}::jsonb, NOW())
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()
+  `;
+  return next;
+}
+
+const VALID_ITINERARY_ZONES: readonly ItineraryZone[] = [
+  'เมืองเฉิงตู',
+  'สี่ดรุณี',
+  'ปี้เผิงโกว',
+  'เขาหิมะซีหลิง',
+  'อื่นๆ',
+];
+
+const VALID_ITINERARY_CATEGORIES: readonly ItineraryCategory[] = [
+  'ธรรมชาติ',
+  'แลนด์มาร์ก',
+  'อาหาร & คาเฟ่',
+  'ช้อปปิ้ง',
+  'เดินทาง',
+];
+
+const VALID_ITINERARY_PERIODS: readonly ItineraryPeriod[] = [
+  'morning',
+  'afternoon',
+  'evening',
+  'night',
+];
+
+function sanitizeItineraryState(input: Partial<ItineraryState>): ItineraryState {
+  const rawPlaces = Array.isArray(input.places) ? input.places : [];
+  const places: ItineraryPlace[] = [];
+  const seenPlaceIds = new Set<string>();
+
+  for (const raw of rawPlaces) {
+    if (!raw || typeof raw !== 'object') continue;
+    const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+    if (!name) continue;
+    const id =
+      typeof raw.id === 'string' && raw.id.trim().length > 0
+        ? raw.id.trim()
+        : `p-${crypto.randomUUID().slice(0, 8)}`;
+    if (seenPlaceIds.has(id)) continue;
+    seenPlaceIds.add(id);
+
+    const zone = VALID_ITINERARY_ZONES.includes(raw.zone as ItineraryZone)
+      ? (raw.zone as ItineraryZone)
+      : 'อื่นๆ';
+    const category = VALID_ITINERARY_CATEGORIES.includes(raw.category as ItineraryCategory)
+      ? (raw.category as ItineraryCategory)
+      : 'แลนด์มาร์ก';
+
+    places.push({
+      id,
+      name,
+      zone,
+      category,
+      mapsUrl: safeExternalUrl(raw.mapsUrl),
+      note: typeof raw.note === 'string' ? raw.note.trim() : '',
+    });
+  }
+
+  const rawDays = Array.isArray(input.days) ? input.days : [];
+  const days: ItineraryDay[] = [];
+  const seenDayIds = new Set<string>();
+
+  for (let i = 0; i < rawDays.length; i += 1) {
+    const rawDay = rawDays[i];
+    if (!rawDay || typeof rawDay !== 'object') continue;
+    const dayId =
+      typeof rawDay.id === 'string' && rawDay.id.trim().length > 0
+        ? rawDay.id.trim()
+        : `d-${crypto.randomUUID().slice(0, 8)}`;
+    if (seenDayIds.has(dayId)) continue;
+    seenDayIds.add(dayId);
+
+    const items: ItineraryScheduledItem[] = [];
+    const seenItemIds = new Set<string>();
+    const rawItems = Array.isArray(rawDay.items) ? rawDay.items : [];
+
+    for (const rawItem of rawItems) {
+      if (!rawItem || typeof rawItem !== 'object') continue;
+      const placeId = typeof rawItem.placeId === 'string' ? rawItem.placeId.trim() : '';
+      if (!placeId || !seenPlaceIds.has(placeId)) continue;
+      const itemId =
+        typeof rawItem.id === 'string' && rawItem.id.trim().length > 0
+          ? rawItem.id.trim()
+          : `s-${crypto.randomUUID().slice(0, 8)}`;
+      if (seenItemIds.has(itemId)) continue;
+      seenItemIds.add(itemId);
+
+      const period = VALID_ITINERARY_PERIODS.includes(rawItem.period as ItineraryPeriod)
+        ? (rawItem.period as ItineraryPeriod)
+        : 'morning';
+
+      items.push({
+        id: itemId,
+        placeId,
+        period,
+        timeNote: typeof rawItem.timeNote === 'string' ? rawItem.timeNote.trim() : '',
+        transitNote: typeof rawItem.transitNote === 'string' ? rawItem.transitNote.trim() : '',
+      });
+    }
+
+    days.push({
+      id: dayId,
+      dateLabel:
+        typeof rawDay.dateLabel === 'string' && rawDay.dateLabel.trim()
+          ? rawDay.dateLabel.trim()
+          : `Day ${i + 1}`,
+      title:
+        typeof rawDay.title === 'string' && rawDay.title.trim()
+          ? rawDay.title.trim()
+          : `แผนเที่ยววันที่ ${i + 1}`,
+      items,
+    });
+  }
+
+  return { places, days };
+}
+
+/** Persists the shared trip itinerary (places bucket + day schedules). */
+export async function updateItineraryState(
+  db: DatabaseConnection,
+  input: Partial<ItineraryState>,
+): Promise<ItineraryState> {
+  if (!Array.isArray(input.places) || !Array.isArray(input.days)) {
+    throw new HttpError(400, 'ข้อมูลแผนการเที่ยวไม่ถูกต้อง');
+  }
+  const next = sanitizeItineraryState(input);
+
+  await db.sql`
+    INSERT INTO trip_settings (key, value, updated_at)
+    VALUES ('itinerary', ${JSON.stringify(next)}::jsonb, NOW())
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()
   `;
   return next;

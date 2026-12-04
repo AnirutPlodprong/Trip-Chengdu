@@ -14,6 +14,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import { AccommodationsTab } from '@/components/AccommodationsTab';
+import { ItineraryTab } from '@/components/ItineraryTab';
 import { RentalsTab } from '@/components/RentalsTab';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import { HotelModal, type HotelFormValues } from '@/components/modals/HotelModal';
@@ -35,6 +36,7 @@ import {
   apiToggleChecklist,
   apiToggleHotelTag,
   apiUpdateHotel,
+  apiUpdateItinerary,
   apiUpdateRental,
   apiUpdateSim,
   apiUpdateTag,
@@ -50,6 +52,7 @@ import {
 import type {
   ActiveTabId,
   HotelItem,
+  ItineraryState,
   RentalItem,
   SimConfig,
   TagItem,
@@ -76,6 +79,10 @@ const TAB_ITEMS: Array<{
   {
     id: 'rentals',
     label: 'ข้อมูลรถเช่า & คำนวณงบ',
+  },
+  {
+    id: 'itinerary',
+    label: 'วางแผนการเที่ยว',
   },
 ];
 
@@ -851,6 +858,32 @@ export function TripPlannerApp() {
     [askConfirmation, commitLocalState, runDbMutation, showToast],
   );
 
+  const handleUpdateItinerary = useCallback(
+    (nextItinerary: ItineraryState, toastMessage?: string) => {
+      commitLocalState((prev) => ({
+        ...prev,
+        itinerary: nextItinerary,
+      }));
+
+      if (storageModeRef.current === 'database') {
+        void runDbMutation(
+          () => apiUpdateItinerary(nextItinerary),
+          ({ itinerary }) => {
+            setState((prev) => ({
+              ...prev,
+              itinerary,
+            }));
+          },
+        );
+      }
+
+      if (toastMessage) {
+        showToast(toastMessage);
+      }
+    },
+    [commitLocalState, runDbMutation, showToast],
+  );
+
   const quickTagHotel = quickTagHotelId
     ? state.hotels.find((h) => h.id === quickTagHotelId) ?? null
     : null;
@@ -858,6 +891,7 @@ export function TripPlannerApp() {
   const tabCounts: Record<ActiveTabId, number> = {
     accommodations: state.hotels.length,
     rentals: state.rentals.length,
+    itinerary: state.itinerary.days.reduce((sum, d) => sum + d.items.length, 0),
   };
 
   const syncStatusLabel =
@@ -918,7 +952,7 @@ export function TripPlannerApp() {
                   letterSpacing="-0.015em"
                   lineHeight="1.25"
                 >
-                  ศูนย์รวมวางแผนทริปเฉิงตู: ที่พัก และรถเช่า
+                  ศูนย์รวมวางแผนทริปเฉิงตู: ที่พัก รถเช่า และแผนการเที่ยว
                 </Heading>
                 <Text mt={1.5} fontSize="sm" color="whiteAlpha.800" maxW="72ch">
                   สรุปข้อมูลจากเอกสาร{' '}
@@ -1053,6 +1087,14 @@ export function TripPlannerApp() {
               onOpenAddRental={() => setRentalModalState({ open: true, rental: null })}
               onOpenEditRental={(rental) => setRentalModalState({ open: true, rental })}
               onDeleteRental={handleDeleteRental}
+            />
+          </Tabs.Content>
+
+          <Tabs.Content value="itinerary" p={0}>
+            <ItineraryTab
+              itinerary={state.itinerary}
+              onChangeItinerary={handleUpdateItinerary}
+              onAskConfirm={askConfirmation}
             />
           </Tabs.Content>
         </Container>

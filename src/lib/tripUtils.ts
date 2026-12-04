@@ -1,6 +1,7 @@
 import {
   DEFAULT_CHECKLIST,
   DEFAULT_HOTELS,
+  DEFAULT_ITINERARY,
   DEFAULT_RENTALS,
   DEFAULT_SIM,
   DEFAULT_TAGS,
@@ -22,6 +23,7 @@ export function cloneDefaultState(): TripState {
     rentals: structuredClone(DEFAULT_RENTALS),
     checklist: structuredClone(DEFAULT_CHECKLIST),
     sim: { ...DEFAULT_SIM },
+    itinerary: structuredClone(DEFAULT_ITINERARY),
   };
 }
 
@@ -41,6 +43,13 @@ export function loadTripState(): TripState {
           pricingUnit: r.pricingUnit === 'per_person' ? ('per_person' as const) : ('per_day' as const),
         }))
       : def.rentals;
+    const loadedItinerary =
+      parsed.itinerary &&
+      typeof parsed.itinerary === 'object' &&
+      Array.isArray(parsed.itinerary.places) &&
+      Array.isArray(parsed.itinerary.days)
+        ? parsed.itinerary
+        : def.itinerary;
     return {
       hotels: Array.isArray(parsed.hotels) ? parsed.hotels : def.hotels,
       tags: loadedTags,
@@ -50,6 +59,7 @@ export function loadTripState(): TripState {
         parsed.sim && typeof parsed.sim === 'object'
           ? { ...def.sim, ...parsed.sim }
           : def.sim,
+      itinerary: loadedItinerary,
     };
   } catch {
     return cloneDefaultState();

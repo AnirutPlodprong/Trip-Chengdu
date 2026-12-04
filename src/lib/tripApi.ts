@@ -1,6 +1,7 @@
 import type {
   ChecklistItem,
   HotelItem,
+  ItineraryState,
   RentalItem,
   SimConfig,
   TagItem,
@@ -135,5 +136,14 @@ export function apiUpdateSim(sim: SimConfig): Promise<{ sim: SimConfig }> {
   return requestJson<{ sim: SimConfig }>('/api/sim', {
     method: 'PATCH',
     body: JSON.stringify(sim),
+  });
+}
+
+export function apiUpdateItinerary(
+  itinerary: ItineraryState,
+): Promise<{ itinerary: ItineraryState }> {
+  return requestJson<{ itinerary: ItineraryState }>('/api/itinerary', {
+    method: 'PUT',
+    body: JSON.stringify(itinerary),
   });
 }

@@ -71,12 +71,48 @@ export interface SimConfig {
   rate: number;
 }
 
+export type ItineraryPeriod = 'morning' | 'afternoon' | 'evening' | 'night';
+
+export type ItineraryZone = 'เมืองเฉิงตู' | 'สี่ดรุณี' | 'ปี้เผิงโกว' | 'เขาหิมะซีหลิง' | 'อื่นๆ';
+
+export type ItineraryCategory = 'ธรรมชาติ' | 'แลนด์มาร์ก' | 'อาหาร & คาเฟ่' | 'ช้อปปิ้ง' | 'เดินทาง';
+
+export interface ItineraryPlace {
+  id: string;
+  name: string;
+  zone: ItineraryZone;
+  category: ItineraryCategory;
+  mapsUrl: string;
+  note: string;
+}
+
+export interface ItineraryScheduledItem {
+  id: string;
+  placeId: string;
+  period: ItineraryPeriod;
+  timeNote: string;
+  transitNote: string;
+}
+
+export interface ItineraryDay {
+  id: string;
+  dateLabel: string;
+  title: string;
+  items: ItineraryScheduledItem[];
+}
+
+export interface ItineraryState {
+  places: ItineraryPlace[];
+  days: ItineraryDay[];
+}
+
 export interface TripState {
   hotels: HotelItem[];
   tags: TagItem[];
   rentals: RentalItem[];
   checklist: ChecklistItem[];
   sim: SimConfig;
+  itinerary: ItineraryState;
 }
 
 export type TagFilterId = 'STARRED' | 'BUDGET' | (string & {});
@@ -85,4 +121,4 @@ export type TagMatchMode = 'OR' | 'AND';
 
 export type HotelSortBy = 'default' | 'price-asc' | 'price-desc' | 'starred' | 'name-asc';
 
-export type ActiveTabId = 'accommodations' | 'rentals';
+export type ActiveTabId = 'accommodations' | 'rentals' | 'itinerary';
